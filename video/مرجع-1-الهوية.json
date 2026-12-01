@@ -17,6 +17,7 @@
     "labs": 8,
     "calculators": 8,
     "quiz_questions": 35,
+    "glossary_terms": 55,
     "automated_tests": 248,
     "worked_examples": 32,
     "plan_coverage_percent": 100,
@@ -211,15 +212,15 @@
       "frames_per_beat": 15,
       "scene_cuts_frames": [
         150,
-        360,
-        630,
-        900,
-        1260,
-        1530,
-        1680,
+        405,
+        690,
+        945,
+        1275,
+        1500,
+        1650,
         1800
       ],
-      "climax_frame": 1125,
+      "climax_frame": 1095,
       "source": "promptsmotion.com / prompt-motion.com conventions"
     },
     "transitions": "each scene is born from the previous one (wire -> logo -> coverage wires -> card -> phone screen); plain fade only as last resort, max 8 frames"

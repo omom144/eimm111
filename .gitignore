@@ -10,3 +10,4 @@ video/remotion/node_modules/
 video/remotion/out/
 video/remotion/public/audio/
 video/*.mp4
+video/remotion/build/
