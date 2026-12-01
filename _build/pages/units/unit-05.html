@@ -1,0 +1,118 @@
+<!--{"title":"الوحدة 5: مقسّم الجهد ومقسّم التيار","desc":"قاعدة مقسّم الجهد ومقسّم التيار، تصميم مقسّم جهد، وأثر التحميل على جهد الخرج — أمثلة محلولة ومحاكاة تفاعلية.","section":"units","id":"unit-05","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+  <h3>مقسّم الجهد (Voltage Divider)</h3>
+  <div class="two-col">
+    <div>
+      <p>عند توصيل مقاومتين على التوالي مع مصدر، يتوزع جهد المصدر عليهما <b>بنسبة قيمتيهما</b>: المقاومة الأكبر تأخذ جهداً أكبر. من قانون أوم: <span class="m"><var>I</var> = <var>V</var><sub>in</sub> / (<var>R</var><sub>1</sub> + <var>R</var><sub>2</sub>)</span>، ومنه الجهد على <span class="m"><var>R</var><sub>2</sub></span>:</p>
+      <div class="eq"><var class="c-v">V</var><sub>out</sub><span class="op">=</span><var class="c-v">V</var><sub>in</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>2</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
+      <p>وبصورة عامة لعدة مقاومات على التوالي: <span class="m"><var>V</var><sub>x</sub> = <var>E</var> · <var>R</var><sub>x</sub> / <var>R</var><sub>T</sub></span>. ميزة القاعدة أنها تعطي الجهد مباشرة <b>دون حساب التيار</b>.</p>
+      <p><b>تطبيقات:</b> الحصول على جهد أصغر من المصدر، والمقاومة المتغيرة (البوتنشيوميتر) التي تعمل مقسّم جهد قابلاً للضبط، ودوائر الحساسات التي ستدرسها في مقرر «حساسات ومبدلات».</p>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 260 260" class="ckt" role="img" aria-label="مقسم جهد: مصدر 12 فولت ومقاومتان 1 و2 كيلو أوم والخرج 8 فولت على المقاومة السفلية">
+        <path d="M50 130 V30 H170 V230 H50 Z" class="wire live"/>
+        <path d="M170 170 H230" class="wire"/><path d="M170 230 H230" class="wire"/>
+        <rect x="32" y="120" width="36" height="20" fill="var(--surface-2)"/>
+        <line x1="35" y1="124" x2="65" y2="124" class="src-long"/><line x1="42" y1="136" x2="58" y2="136" class="src-short"/>
+        <text x="28" y="135" class="lbl v" text-anchor="end" direction="ltr">12 V</text>
+        <rect x="159" y="55" width="22" height="50" rx="2" class="res"/><text x="190" y="85" class="lbl r" text-anchor="start" direction="ltr">R₁ 1 kΩ</text>
+        <rect x="159" y="150" width="22" height="50" rx="2" class="res"/><text x="140" y="180" class="lbl r" text-anchor="end" direction="ltr">R₂ 2 kΩ</text>
+        <circle cx="170" cy="130" r="4.5" class="node"/>
+        <circle cx="230" cy="170" r="5" class="comp" style="fill:var(--surface)"/><circle cx="230" cy="230" r="5" class="comp" style="fill:var(--surface)"/>
+        <path d="M244 175 V225" stroke="var(--v)" stroke-width="2"/><text x="248" y="205" class="lbl v" text-anchor="start" direction="ltr" font-size="13">8 V</text>
+        <text x="215" y="160" class="lbl sm" direction="ltr">Vout</text>
+      </svg>
+      <figcaption><span class="m">12 × 2k/(1k + 2k) = 8 V</span></figcaption>
+    </figure>
+  </div>
+
+  <h3>أثر التحميل (Loading Effect)</h3>
+  <p>القاعدة السابقة صحيحة عندما يكون الخرج <b>مفتوحاً</b>. إذا وصلنا حِملاً <span class="m"><var>R</var><sub>L</sub></span> على الخرج فإنه يصبح على التوازي مع <span class="m"><var>R</var><sub>2</sub></span>، فتقل المقاومة السفلية المكافئة <b>وينخفض جهد الخرج</b>. القاعدة العملية: ليبقى الخرج قريباً من قيمته المصممة اجعل <span class="m"><var>R</var><sub>L</sub></span> أكبر بكثير من <span class="m"><var>R</var><sub>2</sub></span> (عشرة أضعاف على الأقل).</p>
+
+  <h3>مقسّم التيار (Current Divider)</h3>
+  <p>عند تفرّع تيار كلي <span class="m"><var>I</var><sub>T</sub></span> إلى مقاومتين على التوازي، يمر <b>التيار الأكبر في المقاومة الأصغر</b>. لأن الجهد واحد على الفرعين، فإن:</p>
+  <div class="eq-grid">
+    <div class="eq sm"><var class="c-i">I</var><sub>1</sub><span class="op">=</span><var class="c-i">I</var><sub>T</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>2</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
+    <div class="eq sm"><var class="c-i">I</var><sub>2</sub><span class="op">=</span><var class="c-i">I</var><sub>T</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>1</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
+  </div>
+  <div class="callout warn">{{icon:info}}<p>انتبه: في مقسّم التيار يظهر في البسط <b>مقاومة الفرع الآخر</b> وليس مقاومة الفرع نفسه، بعكس مقسّم الجهد. ولأكثر من فرعين استخدم المواصلة: <span class="m"><var>I</var><sub>x</sub> = <var>I</var><sub>T</sub> · <var>G</var><sub>x</sub> / <var>G</var><sub>T</sub></span>.</p></div>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}المعادلات</h2>
+  <div class="eq-grid">
+    <div class="eq-card"><div class="eq sm"><var>V</var><sub>x</sub> = <var>E</var> · <var>R</var><sub>x</sub> / <var>R</var><sub>T</sub></div><dl><dt>V<sub>x</sub></dt><dd>جهد المقاومة <span class="m">R<sub>x</sub></span> في التوالي (V)</dd><dt>R<sub>T</sub></dt><dd>مجموع مقاومات التوالي (Ω)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>I</var><sub>x</sub> = <var>I</var><sub>T</sub> · <var>G</var><sub>x</sub> / <var>G</var><sub>T</sub></div><dl><dt>I<sub>x</sub></dt><dd>تيار الفرع x في التوازي (A)</dd><dt>G</dt><dd>المواصلة <span class="m">1/R</span> (S)</dd></dl></div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>مقسّم جهد</div>
+    <p><span class="m"><var>V</var><sub>in</sub> = 12 V</span>، <span class="m"><var>R</var><sub>1</sub> = 1 kΩ</span>، <span class="m"><var>R</var><sub>2</sub> = 2 kΩ</span>. احسب <span class="m"><var>V</var><sub>out</sub></span> على <span class="m"><var>R</var><sub>2</sub></span>.</p>
+    <ol class="steps">
+      <li><span class="m"><var>V</var><sub>out</sub> = 12 × 2 / (1 + 2)</span> (يمكن ترك الكيلو لأنها تختصر)</li>
+      <li class="final"><span class="m c-v"><var>V</var><sub>out</sub> = 8 V</span>، والباقي <span class="m">4 V</span> على <span class="m"><var>R</var><sub>1</sub></span> (تحقق: 8 + 4 = 12 ✓)</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>أثر التحميل</div>
+    <p>في المثال السابق وصلنا حِملاً <span class="m"><var>R</var><sub>L</sub> = 2 kΩ</span> على الخرج. ما جهد الخرج الجديد؟</p>
+    <ol class="steps">
+      <li><span class="m"><var>R</var><sub>2</sub> ∥ <var>R</var><sub>L</sub> = (2 × 2)/(2 + 2) = 1 kΩ</span></li>
+      <li><span class="m"><var>V</var><sub>out</sub> = 12 × 1 / (1 + 1)</span></li>
+      <li class="final"><span class="m c-v"><var>V</var><sub>out</sub> = 6 V</span>: انخفض الخرج من 8 إلى 6 فولت بسبب التحميل.</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>تصميم مقسّم جهد</div>
+    <p>نريد <span class="m">5 V</span> من مصدر <span class="m">12 V</span> باستخدام <span class="m"><var>R</var><sub>2</sub> = 1 kΩ</span> في الأسفل. ما قيمة <span class="m"><var>R</var><sub>1</sub></span>؟</p>
+    <ol class="steps">
+      <li><span class="m">5 = 12 × 1 / (<var>R</var><sub>1</sub> + 1)</span> ⇒ <span class="m"><var>R</var><sub>1</sub> + 1 = 12/5 = 2.4</span></li>
+      <li class="final"><span class="m c-r"><var>R</var><sub>1</sub> = 1.4 kΩ</span>. عملياً نختار أقرب قيمة قياسية أو نستخدم مقاومة متغيرة.</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>مقسّم تيار</div>
+    <p>تيار كلي <span class="m">30 mA</span> يتفرع إلى <span class="m"><var>R</var><sub>1</sub> = 1 kΩ</span> و<span class="m"><var>R</var><sub>2</sub> = 2 kΩ</span> على التوازي. احسب تيار كل فرع.</p>
+    <ol class="steps">
+      <li><span class="m"><var>I</var><sub>1</sub> = 30 × 2/(1 + 2) = 20 mA</span></li>
+      <li><span class="m"><var>I</var><sub>2</sub> = 30 × 1/(1 + 2) = 10 mA</span></li>
+      <li class="final">المقاومة الأصغر أخذت التيار الأكبر، و <span class="m">20 + 10 = 30 mA ✓</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: مقسّم جهد بمقاومة متغيرة</h2>
+  <p>حرّك ذراع المقاومة المتغيرة لتغيير نسبة التقسيم، ثم فعّل الحِمل ولاحظ انخفاض الجهد.</p>
+  <div data-widget="divider"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>عكس البسط في مقسّم التيار:</b> <span class="m"><var>I</var><sub>1</sub></span> يُضرب في <span class="m"><var>R</var><sub>2</sub></span> (المقاومة المقابلة).</li>
+    <li><b>تطبيق مقسّم الجهد على مقاومات غير متوالية:</b> القاعدة تشترط أن يمر نفس التيار في المقاومات.</li>
+    <li><b>إهمال الحِمل:</b> جهاز القياس أو الدائرة الموصولة على الخرج تغيّر الجهد إذا كانت مقاومتها قريبة من قيم المقسّم.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-05"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 5.7 (Voltage Divider Rule), Ch. 6.6 (Current Divider Rule), Ch. 7 (loading).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 2.5–2.6.</li>
+  </ol>
+</section>
+</div>

@@ -1,0 +1,69 @@
+<!--{"title":"التجربة 8: نظرية ثفنن ونورتن ونقل أقصى قدرة","desc":"معمل افتراضي: قياس جهد الدائرة المفتوحة وتيار القصر لاستنتاج مكافئ ثفنن ونورتن، ورسم منحنى قدرة الحمل للتحقق من نظرية نقل أقصى قدرة.","section":"labs","id":"lab-08","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدر قدرة مستمر (12 V).</li>
+    <li>ملتيميتر رقمي.</li>
+    <li>مقاومات: <span class="m">R₁</span> و<span class="m">R₂</span> (470 Ω – 2.2 kΩ)، ومقاومة متغيرة كحِمل (حتى 2 kΩ).</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li>قياس «تيار القصر» يكون بالأميتر بين a وb، وهذا آمن هنا لأن R₁ تحدّ التيار (<span class="m">12 V / 1 kΩ = 12 mA</span>). <b>لا تقصر طرفي المصدر نفسه أبداً.</b></li>
+    <li>لا تضبط مقاومة الحِمل المتغيرة على صفر إلا ضمن خطوة قياس القصر.</li>
+    <li>تأكد أن قدرة المقاومة المتغيرة تتحمل التيار.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>مصدر 12 V مع R₁ على التوالي وR₂ بين الطرفين a وb، والحِمل R<sub>L</sub> يوصل بين a وb.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <div data-sim="thevenin"></div>
+  <h3 style="margin-top:18px">الجزء الأول: مكافئ ثفنن ونورتن</h3>
+  <p>في وضع «مفتوح» اقرأ <span class="m">V<sub>oc</sub></span>، وفي وضع «قصر» اقرأ <span class="m">I<sub>sc</sub></span>، ثم اكتب القيم:</p>
+  <div data-thevenin-check></div>
+  <h3 style="margin-top:18px">الجزء الثاني: جدول قراءات منحنى القدرة</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>صِل الدائرة دون حِمل، وقِس الجهد بين a وb: هذا <span class="m">V<sub>Th</sub> = V<sub>oc</sub></span>.</li>
+    <li>صِل الأميتر بين a وb وقِس تيار القصر: هذا <span class="m">I<sub>N</sub> = I<sub>sc</sub></span>.</li>
+    <li>احسب <span class="m">R<sub>Th</sub> = V<sub>oc</sub> / I<sub>sc</sub></span>، وقارنها بـ <span class="m">R₁ ∥ R₂</span> (المصدر مستبدل بقصر).</li>
+    <li>صِل الحِمل المتغير، وسجّل <span class="m">V<sub>L</sub></span> و<span class="m">I<sub>L</sub></span> لعدة قيم من <span class="m">R<sub>L</sub></span> (مثلاً 200 حتى 2000 Ω).</li>
+    <li>احسب القدرة لكل قيمة وارسم <span class="m">P</span> مقابل <span class="m">R<sub>L</sub></span>.</li>
+    <li>حدد قيمة <span class="m">R<sub>L</sub></span> التي أعطت أكبر قدرة، وقارنها بـ <span class="m">R<sub>Th</sub></span>، وقارن القدرة العظمى بـ <span class="m">V<sub>Th</sub>²/(4R<sub>Th</sub>)</span>.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>عند أي قيمة لـ <span class="m">R<sub>L</sub></span> كانت القدرة أكبر ما يمكن؟ وهل تطابق النظرية؟
+      <details><summary>إجابة مقترحة</summary><p>عند <span class="m">R<sub>L</sub> ≈ R<sub>Th</sub></span> (حوالي 500 Ω عندما R₁ = R₂ = 1 kΩ)، وهذا يطابق نظرية نقل أقصى قدرة.</p></details></li>
+    <li>ما الكفاءة عند نقطة أقصى قدرة؟ ولماذا لا تُصمم شبكات الكهرباء عليها؟
+      <details><summary>إجابة مقترحة</summary><p>50%، أي نصف القدرة يضيع داخل المصدر. شبكات الطاقة تحتاج كفاءة عالية، فتكون مقاومة الحِمل أكبر بكثير من مقاومة المصدر.</p></details></li>
+    <li>كيف تحوّل مكافئ ثفنن الذي حصلت عليه إلى مكافئ نورتن؟
+      <details><summary>إجابة مقترحة</summary><p>مصدر تيار <span class="m">I<sub>N</sub> = V<sub>Th</sub>/R<sub>Th</sub></span> على التوازي مع <span class="m">R<sub>N</sub> = R<sub>Th</sub></span>.</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Sec. 9.3–9.5 (Thévenin, Norton, Maximum Power Transfer; experimental procedures).</li>
+  </ol>
+</section>
+</div>

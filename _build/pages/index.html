@@ -1,0 +1,103 @@
+<!--{"title":"هندسة كهربائية (1) — موقع تعليمي تفاعلي | EIMM 111","desc":"موقع تعليمي تفاعلي لمقرر هندسة كهربائية (1) EIMM 111 — دوائر التيار المستمر: 7 وحدات نظرية و8 تجارب في معمل افتراضي، حاسبات هندسية، مساعد ذكي واختبارات.","section":"home","scripts":["hero"]}-->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">تخصص {{SPECIALIZATION}} · <span dir="ltr">{{COURSE_CODE}}</span></p>
+      <h1>{{COURSE_NAME}}<br><span class="accent">دوائر التيار المستمر</span></h1>
+      <p class="lead">من تعريف الشحنة والتيار إلى نظرية ثفنن: تشرح، تحسب، وتجرّب بنفسك في معمل افتراضي يتحرك فيه التيار فعلياً داخل الأسلاك. المحتوى كله مأخوذ من الخطة التدريبية المعتمدة.</p>
+      <div class="hero-meta">
+        <span>{{UNITS_COUNT}} وحدات نظرية</span><span>{{LABS_COUNT}} تجارب عملية</span><span>3 ساعات معتمدة</span><span>الفصل التدريبي الأول</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="units/unit-01.html">ابدأ الوحدة الأولى {{icon:arrow-left}}</a>
+        <a class="btn" href="plan.html">{{icon:map}} خريطة تغطية الخطة</a>
+      </div>
+    </div>
+    <div class="hero-circuit">
+      <svg id="hero-svg" class="ckt hero-ckt" viewBox="-50 0 570 330" role="img" aria-labelledby="hero-title">
+        <title id="hero-title">دائرة كهربائية بسيطة: مصدر جهد مستمر ومفتاح ومقاومة ومصباح وأميتر، يمر فيها التيار عند غلق المفتاح</title>
+        <path id="h-loop" class="wire" d="M60 165 V55 H460 V275 H60 Z"/>
+        <g id="h-dots"></g>
+        <!-- source E on the left, + at top -->
+        <g class="h-comp" style="transform-box:fill-box;transform-origin:center">
+          <rect x="38" y="156" width="44" height="18" fill="var(--bg)"/>
+          <line x1="43" y1="158" x2="77" y2="158" class="src-long"/>
+          <line x1="51" y1="172" x2="69" y2="172" class="src-short"/>
+          <text x="86" y="152" class="lbl v" text-anchor="start" direction="ltr">+</text>
+          <text x="30" y="170" class="lbl v" text-anchor="end" direction="ltr">E = 12 V</text>
+        </g>
+        <!-- switch S on the top -->
+        <g class="h-comp" style="transform-box:fill-box;transform-origin:center">
+          <rect x="133" y="25" width="64" height="34" fill="var(--bg)"/>
+          <circle cx="135" cy="55" r="4" class="node"/>
+          <circle cx="195" cy="55" r="4" class="comp" style="fill:var(--surface)"/>
+          <line id="h-lever" x1="135" y1="55" x2="195" y2="55" class="comp-line" style="transform-box:view-box;transform-origin:135px 55px;transform:rotate(-30deg)"/>
+          <text x="165" y="22" class="lbl" direction="ltr">S</text>
+        </g>
+        <!-- resistor R on the top -->
+        <g class="h-comp" style="transform-box:fill-box;transform-origin:center">
+          <rect x="296" y="44" width="64" height="22" rx="2" class="res"/>
+          <text x="328" y="33" class="lbl r" direction="ltr">R = 18 Ω</text>
+        </g>
+        <!-- lamp on the right -->
+        <g class="h-comp" style="transform-box:fill-box;transform-origin:center">
+          <circle id="h-glow" cx="460" cy="165" r="38" class="lamp-glow"/>
+          <circle cx="460" cy="165" r="19" class="lamp-body"/>
+          <path d="M447 152 L473 178 M473 152 L447 178" class="comp-line"/>
+          <text x="486" y="160" class="lbl" text-anchor="start" direction="ltr">L</text>
+          <text x="486" y="180" class="lbl sm" text-anchor="start" direction="ltr">6 Ω</text>
+        </g>
+        <!-- ammeter on the bottom -->
+        <g class="h-comp" style="transform-box:fill-box;transform-origin:center">
+          <circle cx="260" cy="275" r="19" class="meter"/>
+          <text x="260" y="281" class="meter-txt" text-anchor="middle">A</text>
+          <text id="h-reading" x="260" y="318" class="lbl i" direction="ltr">I = 0 A</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats reveal" aria-label="أرقام الموقع">
+    <div class="stat"><b class="c-v">{{UNITS_COUNT}}</b><span>وحدات نظرية</span></div>
+    <div class="stat"><b class="c-i">{{LABS_COUNT}}</b><span>تجارب في المعمل الافتراضي</span></div>
+    <div class="stat"><b class="c-r">8</b><span>حاسبات هندسية</span></div>
+    <div class="stat"><b class="c-p" dir="ltr">60+</b><span>سؤالاً يجيب عنها المساعد</span></div>
+  </div>
+
+  <section class="block reveal progress-card" data-overall aria-labelledby="prog-h">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="prog-h" style="margin:0;font-size:1.1rem">تقدّمك في المقرر</h2>
+      <b class="num" data-overall-text>0%</b>
+    </div>
+    <div class="progress-bar"><span></span></div>
+    <p class="muted small" style="margin:0">يُحفظ التقدّم في متصفحك فقط (بدون تسجيل دخول). زيارة الوحدة واجتياز اختبارها وإنجاز تجاربها يرفع النسبة. <button type="button" class="btn btn-ghost btn-sm" data-reset-progress>مسح التقدّم</button></p>
+  </section>
+
+  <div class="section-head" id="units">
+    <h2>الوحدات النظرية</h2>
+    <p>بترتيب وصف المقرر في الخطة</p>
+  </div>
+  <div class="grid cols-3" data-stagger>
+{{UNIT_CARDS}}
+  </div>
+
+  <div class="section-head" id="labs">
+    <h2>المعمل الافتراضي</h2>
+    <p>محاكاة تفاعلية لكل تحقيق عملي في الخطة</p>
+  </div>
+  <div class="grid cols-4" data-stagger>
+{{LAB_CARDS}}
+  </div>
+
+  <div class="section-head"><h2>ماذا يميّز هذا الموقع؟</h2></div>
+  <div class="grid cols-3" data-stagger style="margin-bottom:28px">
+    <div class="card stagger-item feature">{{icon:map}}<div><h3>تغطية كاملة للخطة</h3><p>كل عبارة في وصف المقرر لها وحدة وتجربة واختبار. <a href="plan.html">شاهد خريطة التغطية</a>.</p></div></div>
+    <div class="card stagger-item feature">{{icon:flask}}<div><h3>معمل يتحرك فيه التيار</h3><p>غيّر الجهد والمقاومة وشاهد سرعة الشحنات تتغير لحظياً، وسجّل قراءاتك ليتحقق منها الموقع.</p></div></div>
+    <div class="card stagger-item feature">{{icon:chat}}<div><h3>اسأل المدرّب</h3><p>مساعد يفهم الأسئلة العربية ويحل مسائل قانون أوم والقدرة مباشرة، ويعمل حتى دون إنترنت. <a href="ask.html">جرّبه</a>.</p></div></div>
+    <div class="card stagger-item feature">{{icon:calc}}<div><h3>حاسبات هندسية</h3><p>قانون أوم والقدرة، المقاومة المكافئة، كود الألوان، المقسّمات، مقاومة الموصل، وأقصى قدرة. <a href="tools.html">افتح الحاسبات</a>.</p></div></div>
+    <div class="card stagger-item feature">{{icon:shield}}<div><h3>السلامة أولاً</h3><p>بطاقة سلامة في كل تجربة، وصفحة كاملة لقواعد العمل الآمن في معمل الكهرباء. <a href="safety.html">اقرأ القواعد</a>.</p></div></div>
+    <div class="card stagger-item feature">{{icon:ai}}<div><h3>بُني بالذكاء الاصطناعي، بشفافية</h3><p>توثيق صادق لما ولّده الذكاء الاصطناعي، وكيف تحققنا من كل معادلة ومثال. <a href="ai.html">كيف بنينا الموقع؟</a></p></div></div>
+  </div>
+</div>

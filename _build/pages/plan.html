@@ -1,0 +1,103 @@
+<!--{"title":"خريطة تغطية الخطة التدريبية","desc":"كيف يغطي الموقع كل عبارة في وصف مقرر هندسة كهربائية (1) EIMM 111 من الخطة التدريبية المعتمدة: الوحدة، النشاط التفاعلي، المعمل الافتراضي، والاختبار.","section":"plan","scripts":[]}-->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">خريطة التغطية</span></nav>
+    <p class="eyebrow">الالتزام بالخطة التدريبية</p>
+    <h1>خريطة تغطية الخطة</h1>
+    <p class="lead" style="color:var(--text-2);max-width:46em">هذه الصفحة للمحكّم والمدرب: كل عبارة في وصف المقرر الرسمي لها صفحة شرح، ونشاط تفاعلي، وتجربة في المعمل الافتراضي، واختبار.</p>
+  </div>
+</section>
+
+<div class="wrap content">
+  <div class="stats reveal">
+    <div class="stat"><b class="c-ok">100%</b><span>تغطية عبارات الوصف</span></div>
+    <div class="stat"><b class="c-v">{{UNITS_COUNT}}</b><span>وحدات نظرية</span></div>
+    <div class="stat"><b class="c-i">{{LABS_COUNT}}</b><span>تجارب عملية</span></div>
+    <div class="stat"><b class="c-p">35</b><span>سؤال تقويم + اختبار شامل</span></div>
+  </div>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:book}}بطاقة المقرر من الخطة</h2>
+    <div class="table-wrap"><table class="data">
+      <tbody>
+        <tr><th>اسم المقرر</th><td>{{COURSE_NAME}} — <span dir="ltr">Electric Engineering -1</span></td></tr>
+        <tr><th>رمز المقرر</th><td><span dir="ltr">{{COURSE_CODE}}</span> ({{COURSE_CODE_AR}})</td></tr>
+        <tr><th>الساعات</th><td>3 ساعات معتمدة — محاضرة 2، عملي 2 (4 ساعات اتصال أسبوعياً)</td></tr>
+        <tr><th>الفصل التدريبي</th><td>الأول</td></tr>
+        <tr><th>التخصص / القسم</th><td>{{SPECIALIZATION}} / التقنية الإلكترونية</td></tr>
+        <tr><th>المرجع</th><td>{{PLAN_TITLE}}</td></tr>
+        <tr><th>مقررات تعتمد عليه</th><td>عناصر إلكترونية (121 الكت)، هندسة كهربائية (2) (112 اجدق)، حساسات ومبدلات (223 الكت)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:map}}وصف المقرر مفككاً ومربوطاً بالموقع</h2>
+    <p class="muted small">النص الرسمي من الخطة (ص 9). كل عبارة مظللة رابط إلى الصفحة التي تغطيها.</p>
+    <blockquote class="plan-desc">
+      من خلال هذا المقرر يتم التدريب على مبادئ وأسس ونظريات دوائر التيار المستمر وتحليلها، حيث يتم
+      <a class="pm" href="units/unit-01.html">التعرف على المفاهيم الأساسية في الكهرباء والكميات الكهربائية<sup>و1</sup></a>،
+      ثم التدريب على القوانين الأساسية مثل
+      <a class="pm" href="units/unit-02.html">قوانين أوم<sup>و2</sup></a> و<a class="pm" href="units/unit-03.html">كيرشوف<sup>و3</sup></a>
+      و<a class="pm" href="units/unit-04.html">قوانين القدرة<sup>و4</sup></a> و<a class="pm" href="units/unit-05.html">مقسم الجهد والتيار<sup>و5</sup></a>
+      و<a class="pm lab" href="#labs">تحقيقها عملياً من خلال توصيل المقاومات بطرق مختلفة وعمل القياسات اللازمة<sup>ت1–6</sup></a>،
+      بعد ذلك يتعلم المتدرب <a class="pm" href="units/unit-07.html">نظريات<sup>و7</sup></a> و<a class="pm" href="units/unit-06.html">طرق تحليل الدوائر الكهربائية<sup>و6</sup></a>
+      و<a class="pm lab" href="#labs">يتأكد من تحقيقها عملياً<sup>ت7–8</sup></a>.
+    </blockquote>
+    <div class="callout info">{{icon:info}}<p><b>ملاحظة للمحكّم:</b> مقرر {{COURSE_NAME}} مقرر مشترك (رمز «اجدق»)، والخطة التفصيلية للتخصص تتضمن <b>وصفه</b> فقط دون تفصيل وحداته. لذلك بُنيت الوحدات على عبارات الوصف الرسمي <b>بالترتيب نفسه</b>، وقُدّمت «طرق التحليل» على «النظريات» لأن النظريات تُبنى عليها. وبُنيت التجارب على أجهزة «معمل هندسة كهربائية» المذكورة في ملحق التجهيزات (ص 79).</p></div>
+  </section>
+
+  <section class="block reveal" id="units-map">
+    <h2 class="block-title">{{icon:book}}الجانب النظري: العبارة ← الصفحة ← النشاط ← المعمل ← الاختبار</h2>
+    <div class="table-wrap"><table class="data stack">
+      <thead><tr><th>عبارة الخطة</th><th>الصفحة النظرية</th><th>التفاعل</th><th>المعمل الافتراضي</th><th>الاختبار</th><th>الحالة</th></tr></thead>
+      <tbody>
+{{COVERAGE_TABLE}}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="block reveal" id="labs">
+    <h2 class="block-title">{{icon:flask}}الجانب العملي: التجارب والجدارات</h2>
+    <div class="table-wrap"><table class="data stack">
+      <thead><tr><th>التجربة</th><th>الجدارة المستهدفة</th><th>الوحدات</th><th>الحالة</th></tr></thead>
+      <tbody>
+{{LAB_COVERAGE_TABLE}}
+      </tbody>
+    </table></div>
+    <p class="muted small">كل تجربة فيها: هدف وجدارة، أدوات، بطاقة سلامة، مخطط توصيل بالرموز القياسية IEC، محاكاة تفاعلية، جدول قراءات يتحقق منه الموقع، خطوات تنفيذ، أسئلة مناقشة، ومصادر.</p>
+  </section>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:tool}}أجهزة المعمل في الخطة ← استخدامها في الموقع</h2>
+    <div class="two-col">
+      <div>
+        <p class="small muted">من ملحق تجهيزات «معمل هندسة كهربائية» (ص 79):</p>
+        <ul>{{EQUIPMENT}}</ul>
+      </div>
+      <div>
+        <p class="small muted">الأجهزة المحاكاة في المعمل الافتراضي:</p>
+        <ul>
+          <li><b>الملتيميتر:</b> فولتميتر وأميتر وأوميتر في كل التجارب، مع محاكاة أخطاء التوصيل (التجربة 1).</li>
+          <li><b>مصدر القدرة المستمر:</b> متغير في التجارب 2 و4 و5 و6، ومصدران في التجربة 7.</li>
+          <li><b>المقاومات الثابتة والمتغيرة:</b> بقيم قياسية وسماحية واقعية، ومقاومة متغيرة في التجربة 6 والوحدة 5.</li>
+          <li class="muted"><b>مولد الدوال وراسم الإشارة والمكثفات والملفات:</b> تخص دوائر التيار المتردد في مقرر «هندسة كهربائية (2)»، فلم تُدرج حفاظاً على حدود المقرر.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:steps}}مكونات داعمة لكل الوحدات</h2>
+    <div class="table-wrap"><table class="data stack">
+      <thead><tr><th>المكوّن</th><th>ماذا يقدّم</th><th>الرابط</th></tr></thead>
+      <tbody>
+        <tr><td data-th="المكوّن">الحاسبات الهندسية</td><td data-th="ماذا يقدّم">8 حاسبات ضمن حدود المقرر: أوم والقدرة، المكافئة، كود الألوان، المقسّمات، مقاومة الموصل، الطاقة، أقصى قدرة</td><td data-th="الرابط"><a href="tools.html">الحاسبات</a></td></tr>
+        <tr><td data-th="المكوّن">اسأل المدرّب</td><td data-th="ماذا يقدّم">مساعد يجيب عن أكثر من 50 سؤالاً من المقرر ويحل مسائل أوم والقدرة من نص السؤال</td><td data-th="الرابط"><a href="ask.html">المساعد</a></td></tr>
+        <tr><td data-th="المكوّن">الاختبار الشامل</td><td data-th="ماذا يقدّم">21 سؤالاً عشوائياً (3 من كل وحدة) مع تحليل نقاط الضعف</td><td data-th="الرابط"><a href="quiz.html">الاختبار</a></td></tr>
+        <tr><td data-th="المكوّن">السلامة الكهربائية</td><td data-th="ماذا يقدّم">قواعد العمل الآمن في المعمل، وبطاقة سلامة في كل تجربة</td><td data-th="الرابط"><a href="safety.html">السلامة</a></td></tr>
+        <tr><td data-th="المكوّن">قاموس المصطلحات</td><td data-th="ماذا يقدّم">مصطلحات المقرر عربي/إنجليزي مع الرمز والوحدة</td><td data-th="الرابط"><a href="glossary.html">القاموس</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>

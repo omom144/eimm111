@@ -1,0 +1,61 @@
+<!--{"title":"عن المشروع","desc":"عن مشروع موقع مقرر هندسة كهربائية (1) EIMM 111: بيانات المتدرب، المسابقة، المصادر، والمكتبات وتراخيصها.","section":"about","scripts":[]}-->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">عن المشروع</span></nav>
+    <p class="eyebrow">{{COURSE_CODE}}</p>
+    <h1>عن المشروع</h1>
+  </div>
+</section>
+<div class="wrap content">
+  <div class="two-col">
+    <section class="block reveal">
+      <h2 class="block-title">{{icon:info}}بيانات المتدرب</h2>
+      <ul class="kv">
+        <li><span>الاسم</span><b>{{STUDENT_NAME}}</b></li>
+        <li><span>الرقم التدريبي</span><b dir="ltr">{{STUDENT_ID}}</b></li>
+        <li><span>الكلية</span><b>{{COLLEGE}}</b></li>
+        <li><span>التخصص</span><b>{{SPECIALIZATION}}</b></li>
+        <li><span>المقرر</span><b>{{COURSE_NAME}} — <span dir="ltr">{{COURSE_CODE}}</span></b></li>
+      </ul>
+    </section>
+    <section class="block reveal">
+      <h2 class="block-title">{{icon:target}}المسابقة</h2>
+      <ul class="kv">
+        <li><span>الجهة</span><b>المؤسسة العامة للتدريب التقني والمهني</b></li>
+        <li><span>المسابقة</span><b>مسابقة التقنية الإلكترونية التخصصية</b></li>
+        <li><span>المطلوب</span><b>تصميم موقع لأحد مقررات القسم باستخدام تطبيقات الذكاء الاصطناعي</b></li>
+        <li><span>الشرط</span><b>استخدام الوحدات النظرية والعملية للمقرر من الخطة التدريبية</b></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:book}}فكرة الموقع</h2>
+    <p>موقع تعليمي تفاعلي يغطي مقرر {{COURSE_NAME}} نظرياً وعملياً كما في الخطة التدريبية: شرح مبسّط بالرسوم، وأمثلة تُحل خطوة بخطوة، ومعمل افتراضي يتحرك فيه التيار فعلياً ويتحقق من قراءات المتدرب، وحاسبات هندسية، ومساعد ذكي يعمل دون إنترنت، واختبارات بتصحيح فوري. لا يحتاج تسجيل دخول، ويعمل على الجوال أولاً، ويُحفظ للاستخدام دون اتصال بعد أول زيارة.</p>
+  </section>
+
+  <section class="block reveal sources">
+    <h2 class="block-title">{{icon:source}}المصادر العلمية</h2>
+    <ol>
+      <li>{{PLAN_TITLE}} — المؤسسة العامة للتدريب التقني والمهني، الإدارة العامة للمناهج.</li>
+      <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016.</li>
+      <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017.</li>
+      <li dir="ltr">BIPM. <i>The International System of Units (SI Brochure)</i>, 9th ed., 2019.</li>
+      <li dir="ltr">IEC 60617 — Graphical symbols for diagrams · IEC 60062 — Marking codes for resistors · IEC 60028 — Resistance of copper.</li>
+      <li dir="ltr">IEC 61010-1 — Safety of measurement equipment · IEC TS 60479-1 — Effects of current on human beings.</li>
+    </ol>
+  </section>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:tool}}المكتبات والتراخيص</h2>
+    <div class="table-wrap"><table class="data stack">
+      <thead><tr><th>المكوّن</th><th>الإصدار</th><th>الترخيص</th><th>الاستخدام</th></tr></thead>
+      <tbody>
+        <tr><td data-th="المكوّن">anime.js</td><td data-th="الإصدار" dir="ltr">4.5.0</td><td data-th="الترخيص">MIT</td><td data-th="الاستخدام">حركة التيار على مسارات الأسلاك، ورسم دائرة الصفحة الرئيسية</td></tr>
+        <tr><td data-th="المكوّن">Motion</td><td data-th="الإصدار" dir="ltr">14.14.0</td><td data-th="الترخيص">MIT</td><td data-th="الاستخدام">الظهور مع التمرير، والقائمة، والعدادات، ومؤشر الحاسبات</td></tr>
+        <tr><td data-th="المكوّن">IBM Plex Sans Arabic</td><td data-th="الإصدار">—</td><td data-th="الترخيص">SIL Open Font License 1.1</td><td data-th="الاستخدام">الخط العربي (محفوظ محلياً)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted small">المكتبات والخطوط محفوظة داخل الموقع (<span dir="ltr">assets/vendor</span> و<span dir="ltr">assets/fonts</span>) ليعمل دون اعتماد على خدمات خارجية. تأثيرات التوهج والبطاقات مبنية بـ CSS خالص دون مكتبات واجهات إضافية، حفاظاً على السرعة.</p>
+  </section>
+</div>

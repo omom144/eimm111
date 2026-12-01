@@ -1,0 +1,70 @@
+<!--{"title":"التجربة 2: التحقق العملي من قانون أوم","desc":"معمل افتراضي: قياس التيار عند جهود مختلفة لمقاومة ثابتة، رسم منحنى I–V، واستنتاج المقاومة من الميل والتحقق من قانون أوم.","section":"labs","id":"lab-02","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدر قدرة مستمر متغير (0 – 12 V).</li>
+    <li>جهازا ملتيميتر: واحد فولتميتر وآخر أميتر (أو جهاز واحد تنقله بين الوضعين).</li>
+    <li>مقاومات ثابتة: <span class="m">220 Ω</span>، <span class="m">470 Ω</span>، <span class="m">1 kΩ</span>، <span class="m">2.2 kΩ</span> (¼ W).</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li>ابدأ بجهد المصدر عند <b>الصفر</b> ثم ارفعه تدريجياً، واضبط حد التيار في المصدر إن وُجد.</li>
+    <li>تأكد قبل التشغيل أن الجهد الأقصى لن يتجاوز القدرة المقننة: لمقاومة <span class="m">220 Ω</span> بقدرة ¼ W أقصى جهد ≈ <span class="m">7.4 V</span>.</li>
+    <li>افصل المصدر قبل تبديل المقاومة.</li>
+    <li>لا تلمس المقاومة أثناء التشغيل فقد تكون ساخنة.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>الأميتر (A) على التوالي مع المقاومة، والفولتميتر (V) على التوازي معها.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <p>القيمة الفعلية للمقاومة في المحاكاة تختلف قليلاً عن الاسمية (ضمن السماحية) كما في المعمل الحقيقي. استنتجها أنت من قراءاتك.</p>
+  <div data-sim="ohm"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>صِل الدائرة كما في المخطط، والمصدر على 0 V.</li>
+    <li>اختر المقاومة <span class="m">1 kΩ</span>.</li>
+    <li>ارفع الجهد إلى <span class="m">2 V</span> وسجّل قراءتي الفولتميتر والأميتر.</li>
+    <li>كرر عند <span class="m">4، 6، 8، 10 V</span>.</li>
+    <li>احسب <span class="m">R = V/I</span> لكل صف ولاحظ ثباتها.</li>
+    <li>ارسم <span class="m">I</span> مقابل <span class="m">V</span> (تظهر النقاط على المنحنى في المحاكاة)، واحسب الميل ثم <span class="m">R = 1/الميل</span>.</li>
+    <li>كرر بمقاومة أخرى وقارن ميلي الخطين.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>هل منحنى I–V خط مستقيم يمر بنقطة الأصل؟ ماذا يعني ذلك؟
+      <details><summary>إجابة مقترحة</summary><p>نعم، وهذا يعني أن التيار يتناسب طردياً مع الجهد وأن المقاومة ثابتة (أومية)، وهو نص قانون أوم.</p></details></li>
+    <li>لماذا نحسب المقاومة من الميل بدل قراءة واحدة؟
+      <details><summary>إجابة مقترحة</summary><p>الميل يعتمد على عدة قراءات، فيقلل أثر الخطأ العشوائي في أي قراءة منفردة.</p></details></li>
+    <li>أي المقاومتين ميل خطها أكبر: <span class="m">470 Ω</span> أم <span class="m">2.2 kΩ</span>؟
+      <details><summary>إجابة مقترحة</summary><p><span class="m">470 Ω</span>، لأن الميل يساوي <span class="m">1/R</span>، فالمقاومة الأصغر ميلها أكبر.</p></details></li>
+    <li>احسب نسبة الخطأ بين المقاومة المستنتجة والقيمة الاسمية. هل هي ضمن السماحية؟</li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر (ص 9) وملحق تجهيزات المعامل (ص 79).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Ohm's Law, plotting Ohm's law).</li>
+  </ol>
+</section>
+</div>

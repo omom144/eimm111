@@ -1,0 +1,120 @@
+<!--{"title":"الوحدة 4: قوانين القدرة والطاقة الكهربائية","desc":"القدرة P = VI = I²R = V²/R، الطاقة بالجول والكيلوواط ساعة، القدرة المقننة للمقاومات، توازن القدرة والكفاءة — أمثلة ومحاكاة.","section":"units","id":"unit-04","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+  <h3>القدرة الكهربائية <span class="m c-p"><var>P</var></span></h3>
+  <p>القدرة هي <b>معدّل تحويل الطاقة</b> (أو استهلاكها) في الزمن، ووحدتها <b>الواط (W)</b>: <span class="m">1 W = 1 J/s</span>. في المقاومة تتحول الطاقة الكهربائية إلى <b>حرارة</b>، ولذلك تسخن المقاومات عند مرور التيار.</p>
+  <p>لأن الجهد طاقة لكل كولوم (<span class="m">J/C</span>) والتيار كولومات لكل ثانية (<span class="m">C/s</span>)، فإن حاصل ضربهما يعطي جولات لكل ثانية، أي واطات:</p>
+  <div class="eq"><var class="c-p">P</var><span class="op">=</span><var class="c-v">V</var><var class="c-i">I</var></div>
+  <p>وبالتعويض من قانون أوم نحصل على صيغتين إضافيتين مفيدتين عندما لا نعرف الجهد أو التيار:</p>
+  <div class="eq-grid">
+    <div class="eq sm"><var class="c-p">P</var><span class="op">=</span><var class="c-i">I</var><sup>2</sup><var class="c-r">R</var></div>
+    <div class="eq sm"><var class="c-p">P</var><span class="op">=</span><span class="frac"><span><var class="c-v">V</var><sup>2</sup></span><span><var class="c-r">R</var></span></span></div>
+  </div>
+
+  <h3>الطاقة الكهربائية <span class="m"><var>W</var></span></h3>
+  <p>الطاقة = القدرة × الزمن. بالوحدات الدولية: <span class="m"><var>W</var> (J) = <var>P</var> (W) × <var>t</var> (s)</span>. ولأن الجول وحدة صغيرة جداً، تقيس شركات الكهرباء الاستهلاك بـ <b>الكيلوواط ساعة (kWh)</b>، وهي الطاقة التي يستهلكها جهاز قدرته <span class="m">1000 W</span> في ساعة واحدة:</p>
+  <div class="eq sm"><var>W</var> (kWh)<span class="op">=</span><span class="frac"><span><var class="c-p">P</var> (W) × <var>t</var> (h)</span><span>1000</span></span><span class="op">،</span>1 kWh<span class="op">=</span>3.6 × 10<sup>6</sup> J</div>
+
+  <h3>القدرة المقننة للمقاومة (Power Rating)</h3>
+  <p>لكل مقاومة قدرة قصوى تتحملها دون أن تحترق، وأشهر قيمة في المعامل <span class="m">¼ W</span>. إذا تجاوزت القدرة المحسوبة القدرة المقننة سخنت المقاومة وتغيّرت قيمتها أو احترقت. لذلك نحسب قبل التوصيل أقصى جهد وتيار آمنين:</p>
+  <div class="eq-grid">
+    <div class="eq sm"><var class="c-v">V</var><sub>max</sub><span class="op">=</span>√(<var class="c-p">P</var><sub>rated</sub> · <var class="c-r">R</var>)</div>
+    <div class="eq sm"><var class="c-i">I</var><sub>max</sub><span class="op">=</span>√(<var class="c-p">P</var><sub>rated</sub> / <var class="c-r">R</var>)</div>
+  </div>
+
+  <h3>توازن القدرة والكفاءة</h3>
+  <p>في أي دائرة، <b>القدرة التي يعطيها المصدر تساوي مجموع القدرات المستهلكة</b> في العناصر (حفظ الطاقة)، وهذا اختبار ممتاز لصحة حلّك. أما <b>الكفاءة</b> <span class="m"><var>η</var></span> فهي نسبة القدرة المفيدة الخارجة إلى القدرة الداخلة، وتكون دائماً أقل من 100% في الأجهزة الحقيقية:</p>
+  <div class="eq sm"><var>η</var><span class="op">=</span><span class="frac"><span><var class="c-p">P</var><sub>out</sub></span><span><var class="c-p">P</var><sub>in</sub></span></span><span class="op">×</span>100%</div>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}المعادلات</h2>
+  <div class="eq-grid three">
+    <div class="eq-card"><div class="eq sm"><var class="c-p">P</var> = <var class="c-v">V</var><var class="c-i">I</var></div><dl><dt>P</dt><dd>القدرة — واط (W)</dd><dt>متى؟</dt><dd>عندما نعرف الجهد والتيار</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var class="c-p">P</var> = <var class="c-i">I</var>²<var class="c-r">R</var></div><dl><dt>متى؟</dt><dd>عندما نعرف التيار والمقاومة (مثل عناصر التوالي)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var class="c-p">P</var> = <var class="c-v">V</var>²/<var class="c-r">R</var></div><dl><dt>متى؟</dt><dd>عندما نعرف الجهد والمقاومة (مثل عناصر التوازي)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>W</var> = <var class="c-p">P</var><var>t</var></div><dl><dt>W</dt><dd>الطاقة — جول (J) أو kWh</dd><dt>t</dt><dd>الزمن — s أو h</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>η</var> = <var>P</var><sub>out</sub>/<var>P</var><sub>in</sub></div><dl><dt>η</dt><dd>الكفاءة — بدون وحدة (%)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var class="c-p">P</var><sub>S</sub> = Σ<var class="c-p">P</var><sub>R</sub></div><dl><dt>المعنى</dt><dd>قدرة المصدر = مجموع قدرات العناصر</dd></dl></div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>القدرة من الجهد والتيار</div>
+    <p>جهاز يعمل على <span class="m">12 V</span> ويسحب <span class="m">2 A</span>. ما قدرته؟</p>
+    <ol class="steps"><li><span class="m"><var>P</var> = <var>V</var><var>I</var> = 12 × 2</span></li><li class="final"><span class="m c-p"><var>P</var> = 24 W</span></li></ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>القدرة من التيار والمقاومة</div>
+    <p>يمر تيار <span class="m">0.5 A</span> في مقاومة <span class="m">100 Ω</span>. ما القدرة المبددة فيها؟</p>
+    <ol class="steps"><li><span class="m"><var>P</var> = <var>I</var>²<var>R</var> = (0.5)² × 100 = 0.25 × 100</span></li><li class="final"><span class="m c-p"><var>P</var> = 25 W</span></li></ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>حدود مقاومة ¼ واط</div>
+    <p>مقاومة <span class="m">1 kΩ</span> قدرتها المقننة <span class="m">0.25 W</span>. ما أقصى جهد وتيار يمكن تطبيقه عليها؟</p>
+    <ol class="steps">
+      <li><span class="m"><var>V</var><sub>max</sub> = √(0.25 × 1000) = √250</span></li>
+      <li><span class="m"><var>V</var><sub>max</sub> ≈ 15.8 V</span></li>
+      <li><span class="m"><var>I</var><sub>max</sub> = √(0.25 / 1000) = √(2.5 × 10<sup>−4</sup>)</span></li>
+      <li class="final"><span class="m"><var>V</var><sub>max</sub> ≈ 15.8 V</span>، <span class="m"><var>I</var><sub>max</sub> ≈ 15.8 mA</span>. أي جهد أعلى من ذلك يعرّضها للتلف.</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>الطاقة المستهلكة</div>
+    <p>سخان قدرته <span class="m">2000 W</span> يعمل 3 ساعات يومياً. كم الطاقة المستهلكة يومياً بالـ kWh؟</p>
+    <ol class="steps">
+      <li><span class="m"><var>W</var> = <var>P</var> × <var>t</var> / 1000 = 2000 × 3 / 1000</span></li>
+      <li class="final"><span class="m"><var>W</var> = 6 kWh</span> يومياً. اضربها في سعر الكيلوواط ساعة في فاتورتك لتعرف التكلفة، وجرّب ذلك في <a href="../tools.html#energy">حاسبة الطاقة</a>.</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 5</span>توازن القدرة في الدائرة المختلطة</div>
+    <p>في الدائرة المختلطة من الوحدة 3 (<span class="m">24 V</span>، <span class="m"><var>R</var><sub>1</sub> = 4 Ω</span>، <span class="m"><var>R</var><sub>2</sub> = 6 Ω</span> ∥ <span class="m"><var>R</var><sub>3</sub> = 12 Ω</span>) حيث <span class="m"><var>I</var><sub>T</sub> = 3 A</span>، <span class="m"><var>I</var><sub>2</sub> = 2 A</span>، <span class="m"><var>I</var><sub>3</sub> = 1 A</span>: تحقق من توازن القدرة.</p>
+    <ol class="steps">
+      <li>قدرة المصدر: <span class="m"><var>P</var><sub>S</sub> = 24 × 3 = 72 W</span></li>
+      <li><span class="m"><var>P</var><sub>1</sub> = 3² × 4 = 36 W</span>، <span class="m"><var>P</var><sub>2</sub> = 2² × 6 = 24 W</span>، <span class="m"><var>P</var><sub>3</sub> = 1² × 12 = 12 W</span></li>
+      <li class="final"><span class="m">36 + 24 + 12 = 72 W = <var>P</var><sub>S</sub> ✓</span></li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 6</span>الكفاءة</div>
+    <p>جهاز يأخذ <span class="m">500 W</span> ويعطي قدرة مفيدة <span class="m">425 W</span>. ما كفاءته؟ وأين ذهب الباقي؟</p>
+    <ol class="steps"><li><span class="m"><var>η</var> = 425 / 500 = 0.85</span></li><li class="final"><span class="m"><var>η</var> = 85%</span>، والفاقد <span class="m">75 W</span> يتحول غالباً إلى حرارة.</li></ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: متى تحترق المقاومة؟</h2>
+  <p>اختر مقاومة <span class="m">¼ W</span> وارفع الجهد تدريجياً. تتوهج المقاومة كلما اقتربت قدرتها من الحد المقنن، وتحذّرك المحاكاة عند تجاوزه.</p>
+  <div data-widget="power"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>نسيان تربيع التيار أو الجهد:</b> <span class="m"><var>P</var> = <var>I</var>²<var>R</var></span> وليس <span class="m"><var>I</var><var>R</var></span> (الأخيرة تعطي جهداً).</li>
+    <li><b>الخلط بين kW و kWh:</b> الأولى قدرة (معدل)، والثانية طاقة (كمية).</li>
+    <li><b>تجاهل القدرة المقننة:</b> مقاومة <span class="m">100 Ω</span> بقدرة ¼ W على <span class="m">12 V</span> تبدد <span class="m">1.44 W</span>، أي قرابة ستة أضعاف قدرتها، فتحترق.</li>
+    <li><b>استخدام جهد المصدر لحساب قدرة عنصر في التوالي:</b> استخدم الجهد على العنصر نفسه، أو <span class="m"><var>I</var>²<var>R</var></span>.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-04"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Power, Energy, Efficiency).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 1.5 (Power and Energy).</li>
+    <li dir="ltr">BIPM. <i>The International System of Units (SI Brochure)</i>, 9th ed., 2019 — watt, joule (1 kWh = 3.6 MJ).</li>
+  </ol>
+</section>
+</div>

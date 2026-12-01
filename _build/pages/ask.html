@@ -1,0 +1,41 @@
+<!--{"title":"اسأل المدرّب — المساعد الذكي","desc":"مساعد ذكي يجيب عن أسئلة مقرر هندسة كهربائية (1) بالعربية ويحل مسائل قانون أوم والقدرة والمقاومة المكافئة من نص السؤال — يعمل دون إنترنت ودون مفاتيح API.","section":"ask","scripts":["calc","ask-data","ask"]}-->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">اسأل المدرّب</span></nav>
+    <p class="eyebrow">مساعد ذكي داخل الموقع</p>
+    <h1>اسأل المدرّب</h1>
+    <p style="color:var(--text-2);max-width:46em">اكتب سؤالك بالعربية أو الإنجليزية، أو اكتب مسألة بالأرقام مثل «جهد 12 فولت ومقاومة 4 أوم كم التيار؟». يفهم المساعد اختلاف الإملاء (أ/ا، ة/ه) والأخطاء الإملائية البسيطة، ويعمل دون إنترنت.</p>
+  </div>
+</section>
+<div class="wrap content">
+  <section class="block">
+    <div class="chat" data-chat aria-live="polite">
+      <div class="msg bot"><h4>أهلاً بك 👋</h4><p>أنا مساعد مقرر <b>هندسة كهربائية (1)</b>. أجيب عن أكثر من 60 سؤالاً في المفاهيم، وقوانين أوم وكيرشوف والقدرة، والمقسّمات، وطرق التحليل والنظريات، والقياس والسلامة. وأحل المسائل العددية مباشرة.</p>
+        <div class="also">
+          <button type="button" class="chip" data-ask="جهد 12 فولت ومقاومة 4 أوم كم التيار؟">جهد 12 فولت ومقاومة 4 أوم كم التيار؟</button>
+          <button type="button" class="chip" data-ask="مقاومات 100 و220 و330 أوم على التوالي">مقاومات 100 و220 و330 أوم على التوالي</button>
+          <button type="button" class="chip" data-ask="ما هي نظرية ثفنن؟">ما هي نظرية ثفنن؟</button>
+          <button type="button" class="chip" data-ask="كيف أقيس التيار بالملتيميتر؟">كيف أقيس التيار بالملتيميتر؟</button>
+          <button type="button" class="chip" data-ask="ما الفرق بين القدرة والطاقة؟">ما الفرق بين القدرة والطاقة؟</button>
+          <button type="button" class="chip" data-ask="مقسم الجهد">مقسم الجهد</button>
+        </div>
+      </div>
+    </div>
+    <form class="chat-form" data-ask-form autocomplete="off">
+      <label for="ask-in" class="visually-hidden">سؤالك</label>
+      <input id="ask-in" type="search" placeholder="اكتب سؤالك هنا…" enterkeyhint="send">
+      <button class="btn btn-primary" type="submit">اسأل</button>
+    </form>
+  </section>
+
+  <section class="block reveal">
+    <h2 class="block-title">{{icon:ai}}كيف يعمل المساعد؟</h2>
+    <ol>
+      <li><b>تطبيع النص العربي:</b> توحيد الهمزات (أ إ آ ← ا)، والتاء المربوطة، وحذف التشكيل، وتحويل الأرقام العربية (١٢ ← 12).</li>
+      <li><b>فهم المفاهيم:</b> قاموس مرادفات يربط الكلمات بالمفاهيم (مثل: أفوميتر = ملتيميتر، ثيفنن = ثفنن)، مع مطابقة تقريبية تتسامح مع الأخطاء الإملائية.</li>
+      <li><b>ترتيب الإجابات:</b> يختار أقرب سؤال من بنك من 62 سؤالاً موثّقاً بمصادره، ويقترح أسئلة قريبة.</li>
+      <li><b>حل المسائل:</b> يستخرج القيم والوحدات والبادئات من سؤالك (k، m، µ، M) ويحل بقانون أوم والقدرة أو يحسب المقاومة المكافئة، بنفس المحرك الحسابي المختبَر في الحاسبات.</li>
+    </ol>
+    <div class="callout info">{{icon:info}}<p>هذا المساعد <b>ليس نموذج لغة متصلاً بالإنترنت</b>. هو محرّك بحث دلالي خفيف صُمّم وبُني بمساعدة الذكاء الاصطناعي، وإجاباته مكتوبة ومراجعة مسبقاً. لذلك لا يخترع معلومات، ولا يحتاج مفتاح API (وضع مفتاح في موقع ثابت يكشفه للجميع).</p></div>
+  </section>
+</div>

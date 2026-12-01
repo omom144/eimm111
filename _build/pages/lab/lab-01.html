@@ -1,0 +1,73 @@
+<!--{"title":"التجربة 1: القياسات الكهربائية بالملتيميتر وقراءة كود الألوان","desc":"معمل افتراضي: قياس الجهد والتيار والمقاومة بالملتيميتر بطريقة التوصيل الصحيحة، ومحاكاة الأخطاء الشائعة، وتمرين قراءة كود ألوان المقاومات.","section":"labs","id":"lab-01","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>جهاز ملتيميتر رقمي (قياس الجهد/التيار/المقاومة).</li>
+    <li>مصدر قدرة مستمر (مضبوط على 9 V).</li>
+    <li>مقاومات ثابتة بقيم مختلفة (منها <span class="m">1 kΩ</span>، ¼ W).</li>
+    <li>لوحة توصيل (Breadboard) وأسلاك توصيل.</li>
+  </ul>
+  <p class="muted small">الأجهزة مطابقة لقائمة «معمل هندسة كهربائية» في ملحق تجهيزات المعامل بالخطة (ص 79).</p>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li>اختر <b>الوظيفة والمدى</b> في الملتيميتر <b>قبل</b> لمس الدائرة، وابدأ بأعلى مدى إذا لم تعرف القيمة المتوقعة.</li>
+    <li><b>لا توصل الأميتر على التوازي أبداً</b>؛ فهو قصر يحرق المصهر وقد يتلف المصدر.</li>
+    <li><b>افصل المصدر</b> قبل قياس المقاومة، وقبل تغيير أي توصيلة.</li>
+    <li>عند قياس التيار انقل الطرف الأحمر إلى مقبس التيار (A أو mA)، وأعده إلى مقبس الجهد بعد الانتهاء.</li>
+    <li>امسك المجسات من المقابض المعزولة، ولا تلمس الأطراف المعدنية.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>مصدر 9 V يغذي مقاومة 1 kΩ، والملتيميتر على التوازي مع المقاومة (قياس الجهد). رموز IEC: المقاومة مستطيل، والمصدر خطان متوازيان.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <p>اختر وظيفة الجهاز وطريقة التوصيل، وشغّل المصدر أو افصله. جرّب <b>التوصيلات الخاطئة أيضاً</b> لتعرف ماذا يحدث فيها دون أن تتلف جهازاً حقيقياً.</p>
+  <div data-sim="multimeter"></div>
+  <h3 style="margin-top:18px">جدول القراءات: قراءة كود الألوان والتحقق بالقياس</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>اقرأ قيمة المقاومة من ألوانها وسجّلها مع سماحيتها.</li>
+    <li>والمصدر مفصول، اختر وظيفة <b>Ω</b> وضع المجسين على طرفي المقاومة، وسجّل القراءة.</li>
+    <li>احسب نسبة الخطأ: <span class="m">|المقيسة − الاسمية| ÷ الاسمية × 100</span>، وتأكد أنها ضمن السماحية.</li>
+    <li>وصّل المقاومة بالمصدر واضبطه على <span class="m">9 V</span>.</li>
+    <li>اختر وظيفة <b>V</b> وضع الجهاز <b>على التوازي</b> مع المقاومة، وسجّل الجهد.</li>
+    <li>افصل المصدر، وافتح الدائرة في نقطة واحدة، وأدخل الجهاز <b>على التوالي</b> بوظيفة <b>A</b>، ثم شغّل المصدر وسجّل التيار.</li>
+    <li>تحقق من القراءات بقانون أوم: <span class="m">I = V/R</span>.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>لماذا يجب أن تكون مقاومة الفولتميتر الداخلية كبيرة جداً، ومقاومة الأميتر صغيرة جداً؟
+      <details><summary>إجابة مقترحة</summary><p>الفولتميتر يوصل على التوازي، فإذا كانت مقاومته كبيرة لا يسحب تياراً يُذكر ولا يغيّر الجهد الذي يقيسه. والأميتر يوصل على التوالي، فإذا كانت مقاومته صغيرة لا يضيف هبوط جهد يُذكر ولا يغيّر التيار.</p></details></li>
+    <li>ماذا يحدث إذا وصلت الفولتميتر على التوالي؟ ولماذا لا يتلف؟
+      <details><summary>إجابة مقترحة</summary><p>يقرأ تقريباً جهد المصدر كاملاً لأن معظم الجهد يقع على مقاومته الكبيرة، ويكاد التيار ينعدم فتتوقف الدائرة عملياً. لا يتلف لأن التيار المار فيه صغير جداً.</p></details></li>
+    <li>قيست مقاومة اسمها 4.7 kΩ ±5% فكانت 4.52 kΩ. هل هي مقبولة؟
+      <details><summary>إجابة مقترحة</summary><p>المدى المقبول من 4465 Ω إلى 4935 Ω، والقراءة 4520 Ω داخله، إذن هي مقبولة (الخطأ ≈ 3.8%).</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر (ص 9) وملحق تجهيزات معمل الهندسة الكهربائية (ص 79).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Sec. 2.8 &amp; 3.11 (Ammeters, Voltmeters, Ohmmeters).</li>
+    <li dir="ltr">IEC 61010-1. <i>Safety requirements for electrical equipment for measurement, control, and laboratory use</i>.</li>
+    <li dir="ltr">IEC 60062. <i>Marking codes for resistors and capacitors</i>.</li>
+  </ol>
+</section>
+</div>

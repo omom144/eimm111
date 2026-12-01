@@ -1,0 +1,128 @@
+<!--{"title":"الوحدة 2: قانون أوم","desc":"قانون أوم V = I R، منحنى التيار والجهد واستنتاج المقاومة من الميل، مع أمثلة محلولة ومحاكاة تفاعلية يتحرك فيها التيار.","section":"units","id":"unit-02","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+  <p>اكتشف العالم الألماني <b>جورج سيمون أوم</b> عام 1827 أن التيار المار في موصل يتناسب <b>طردياً</b> مع الجهد المطبّق عليه، و<b>عكسياً</b> مع مقاومته، ما دامت درجة الحرارة ثابتة.</p>
+  <div class="eq"><var class="c-v">V</var><span class="op">=</span><var class="c-i">I</var><span class="op">×</span><var class="c-r">R</var></div>
+  <p>من هذه الصيغة نحصل على الصيغتين الأخريين:</p>
+  <div class="eq-grid three">
+    <div class="eq sm"><var class="c-i">I</var><span class="op">=</span><span class="frac"><span><var class="c-v">V</var></span><span><var class="c-r">R</var></span></span></div>
+    <div class="eq sm"><var class="c-r">R</var><span class="op">=</span><span class="frac"><span><var class="c-v">V</var></span><span><var class="c-i">I</var></span></span></div>
+    <div class="eq sm"><var class="c-v">V</var><span class="op">=</span><var class="c-i">I</var><var class="c-r">R</var></div>
+  </div>
+
+  <h3>معنى القانون عملياً</h3>
+  <ul>
+    <li>إذا <b>ضاعفت الجهد</b> على مقاومة ثابتة، <b>يتضاعف التيار</b>.</li>
+    <li>إذا <b>ضاعفت المقاومة</b> مع ثبات الجهد، <b>ينخفض التيار إلى النصف</b>.</li>
+    <li>المقاومة التي تحقق هذا التناسب تسمى <b>مقاومة أومية (خطية)</b>.</li>
+  </ul>
+
+  <h3>منحنى التيار–الجهد (I–V)</h3>
+  <div class="two-col">
+    <div>
+      <p>عند رسم التيار (على المحور الرأسي) مقابل الجهد (على المحور الأفقي) لمقاومة أومية نحصل على <b>خط مستقيم يمر بنقطة الأصل</b>.</p>
+      <p><b>ميل الخط</b> يساوي <span class="m">Δ<var>I</var> / Δ<var>V</var> = 1/<var>R</var></span>، أي أن الخط الأكثر انحداراً يمثل مقاومة أصغر. ولهذا نستطيع حساب المقاومة عملياً من قراءات متعددة بدل قراءة واحدة، فتقل أخطاء القياس.</p>
+      <p class="muted small">ملاحظة: بعض العناصر <b>ليست أومية</b>، مثل مصباح الفتيل (تزداد مقاومته مع السخونة) والثنائي (الدايود)، فمنحناها ليس خطاً مستقيماً.</p>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 320 230" class="plot" role="img" aria-label="منحنى التيار مقابل الجهد لمقاومتين: الأصغر ميلها أكبر">
+        <line x1="40" y1="200" x2="305" y2="200" class="axis"/><line x1="40" y1="200" x2="40" y2="15" class="axis"/>
+        <text x="300" y="218" class="ttl" text-anchor="end" direction="ltr">V (V)</text>
+        <text x="46" y="20" class="ttl" text-anchor="start" direction="ltr">I (mA)</text>
+        <path d="M40 200 L290 40" class="line-i"/>
+        <path d="M40 200 L290 120" class="line-i" style="stroke:var(--r)"/>
+        <text x="220" y="70" class="ttl" fill="var(--i)" style="fill:var(--i)" direction="ltr">R صغيرة</text>
+        <text x="230" y="150" class="ttl" style="fill:var(--r)" direction="ltr">R كبيرة</text>
+      </svg>
+      <figcaption>كلما صغرت المقاومة زاد ميل الخط (تيار أكبر لنفس الجهد).</figcaption>
+    </figure>
+  </div>
+  <div class="callout tip">{{icon:target}}<p><b>مثلث أوم:</b> غطِّ الكمية المطلوبة بإصبعك. ضع <span class="m">V</span> في الأعلى و<span class="m">I × R</span> في الأسفل: إذا غطيت <span class="m">I</span> يبقى <span class="m">V/R</span>، وإذا غطيت <span class="m">V</span> يبقى <span class="m">I × R</span>.</p></div>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}المعادلات والرموز</h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>الرمز</th><th>الكمية</th><th>الوحدة</th><th>اللون في الموقع</th></tr></thead>
+    <tbody>
+      <tr><td class="n"><span class="m c-v"><var>V</var></span></td><td>الجهد (فرق الجهد)</td><td>فولت (V)</td><td><span class="c-v">■ كهرماني</span></td></tr>
+      <tr><td class="n"><span class="m c-i"><var>I</var></span></td><td>التيار</td><td>أمبير (A)</td><td><span class="c-i">■ سماوي</span></td></tr>
+      <tr><td class="n"><span class="m c-r"><var>R</var></span></td><td>المقاومة</td><td>أوم (Ω)</td><td><span class="c-r">■ بنفسجي</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">نلتزم بنفس اللون لكل كمية في كل صفحات الموقع والمحاكاة، ليسهل الربط بين المعادلة والرسم.</p>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>حساب التيار</div>
+    <p>مقاومة <span class="m">4 Ω</span> موصلة بمصدر <span class="m">12 V</span>. احسب التيار.</p>
+    <ol class="steps">
+      <li><span class="m"><var>I</var> = <var>V</var> / <var>R</var></span></li>
+      <li><span class="m"><var>I</var> = 12 / 4</span></li>
+      <li class="final"><span class="m c-i"><var>I</var> = 3 A</span></li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>الانتباه للبادئات</div>
+    <p>يمر تيار <span class="m">2 mA</span> في مقاومة <span class="m">4.7 kΩ</span>. ما الجهد عليها؟</p>
+    <ol class="steps">
+      <li>حوّل للوحدات الأساسية: <span class="m"><var>I</var> = 2 × 10<sup>−3</sup> A</span>، <span class="m"><var>R</var> = 4.7 × 10<sup>3</sup> Ω</span></li>
+      <li><span class="m"><var>V</var> = <var>I</var> <var>R</var> = 2 × 10<sup>−3</sup> × 4.7 × 10<sup>3</sup></span></li>
+      <li>لاحظ أن <span class="m">10<sup>−3</sup> × 10<sup>3</sup> = 1</span>، أي أن <span class="m">mA × kΩ = V</span> مباشرة</li>
+      <li class="final"><span class="m c-v"><var>V</var> = 9.4 V</span></li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>حساب المقاومة</div>
+    <p>عند توصيل عنصر بمصدر <span class="m">9 V</span> قاس الأميتر <span class="m">30 mA</span>. احسب مقاومته.</p>
+    <ol class="steps">
+      <li><span class="m"><var>R</var> = <var>V</var> / <var>I</var></span>، و <span class="m">30 mA = 0.03 A</span></li>
+      <li><span class="m"><var>R</var> = 9 / 0.03</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> = 300 Ω</span></li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>المقاومة من ميل المنحنى</div>
+    <p>في تجربة، عند <span class="m">2 V</span> كان التيار <span class="m">4 mA</span>، وعند <span class="m">4 V</span> كان <span class="m">8 mA</span>. احسب المقاومة من الميل.</p>
+    <ol class="steps">
+      <li><span class="m">Δ<var>V</var> = 4 − 2 = 2 V</span>، و <span class="m">Δ<var>I</var> = 8 − 4 = 4 mA = 0.004 A</span></li>
+      <li><span class="m"><var>R</var> = Δ<var>V</var> / Δ<var>I</var> = 2 / 0.004</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> = 500 Ω</span>، والتناسب الطردي (ضعف الجهد ← ضعف التيار) يؤكد أنها أومية.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: قانون أوم مباشرة</h2>
+  <p>حرّك منزلقي الجهد والمقاومة. سرعة الشحنات في الدائرة تتناسب مع شدة التيار، والنقطة على المنحنى تتحرك معك.</p>
+  <div data-widget="ohm"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>التعويض بالبادئات دون تحويل:</b> كتابة <span class="m">I = 12/4.7</span> مع أن المقاومة <span class="m">4.7 kΩ</span> يعطي أمبيرات بدل ملّي أمبيرات.</li>
+    <li><b>استخدام جهد المصدر بدل جهد العنصر:</b> في الدوائر المركبة طبّق القانون على كل عنصر بجهده هو وتياره هو.</li>
+    <li><b>قياس المقاومة والدائرة موصولة بالمصدر:</b> يعطي قراءة خاطئة وقد يتلف الجهاز. افصل المصدر أولاً.</li>
+    <li><b>تطبيق قانون أوم على عنصر غير أومي:</b> مثل المصباح الساخن، فقيمة <span class="m">V/I</span> عنده تتغير مع التيار.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-02"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Ohm's Law, Power, and Energy).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 2.2 (Ohm's Law).</li>
+  </ol>
+</section>
+</div>

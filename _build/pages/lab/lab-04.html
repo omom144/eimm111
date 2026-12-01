@@ -1,0 +1,66 @@
+<!--{"title":"التجربة 4: التحقق العملي من قانوني كيرشوف","desc":"معمل افتراضي: قياس تيارات الفروع وجهود العناصر في دائرة مختلطة والتحقق من قانون كيرشوف للتيار وللجهد.","section":"labs","id":"lab-04","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدر قدرة مستمر متغير.</li>
+    <li>ملتيميتر رقمي (أو ثلاثة أميترات وفولتميتر).</li>
+    <li>ثلاث مقاومات (افتراضياً <span class="m">1 kΩ</span>، <span class="m">2.2 kΩ</span>، <span class="m">4.7 kΩ</span>).</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li>لقياس تيار فرع: <b>افصل المصدر</b>، افتح الفرع، أدخل الأميتر على التوالي، ثم شغّل.</li>
+    <li>انتبه لقطبية الأجهزة: الطرف الأحمر نحو الجهد الأعلى؛ القراءة السالبة تعني أن التوصيل معكوس.</li>
+    <li>أعد مجس الجهاز إلى مقبس الجهد بعد قياس التيار.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>R₁ على التوالي مع R₂ ∥ R₃، مع أميتر في كل فرع.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <div data-sim="kirchhoff"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>صِل الدائرة واضبط <span class="m">E = 12 V</span>.</li>
+    <li>قِس التيار الكلي <span class="m">I<sub>T</sub></span> وتياري الفرعين <span class="m">I₂</span> و<span class="m">I₃</span>.</li>
+    <li>قِس الجهد على <span class="m">R₁</span> والجهد على مجموعة التوازي.</li>
+    <li>تحقق من KCL عند العقدة: <span class="m">I₂ + I₃ = I<sub>T</sub></span>.</li>
+    <li>تحقق من KVL في الحلقة: <span class="m">V₁ + V₂ = E</span>.</li>
+    <li>غيّر الجهد أو إحدى المقاومات وكرر مرتين.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>هل تحقق قانونا كيرشوف في كل الحالات رغم تغيير القيم؟ ماذا تستنتج؟
+      <details><summary>إجابة مقترحة</summary><p>نعم، لأن القانونين نتيجة لحفظ الشحنة والطاقة، فينطبقان على أي دائرة بأي قيم.</p></details></li>
+    <li>في أي الفرعين المتوازيين مر التيار الأكبر؟ ولماذا؟
+      <details><summary>إجابة مقترحة</summary><p>في الفرع ذي المقاومة الأصغر، لأن الجهد واحد على الفرعين و <span class="m">I = V/R</span>.</p></details></li>
+    <li>إذا كان مجموع الجهود المقيسة لا يساوي جهد المصدر تماماً، فما الأسباب المحتملة؟
+      <details><summary>إجابة مقترحة</summary><p>دقة الجهاز، ومقاومة الأسلاك والتلامس، وتأثير الأجهزة على الدائرة (مقاومة الأميتر الداخلية مثلاً).</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر (ص 9).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Sec. 2.4.</li>
+  </ol>
+</section>
+</div>

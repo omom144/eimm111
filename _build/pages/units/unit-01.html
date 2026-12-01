@@ -1,0 +1,192 @@
+<!--{"title":"الوحدة 1: المفاهيم الأساسية والكميات الكهربائية","desc":"الشحنة والتيار والجهد والمقاومة والمواصلة، ومقاومة الموصل R=ρL/A، والبادئات، وكود ألوان المقاومات — مع أمثلة محلولة ومحاكاة تفاعلية.","section":"units","id":"unit-01","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+
+  <h3>1) من أين تأتي الكهرباء؟ تركيب المادة</h3>
+  <p>تتكوّن الذرة من نواة موجبة (بروتونات ونيوترونات) تدور حولها <b>إلكترونات سالبة</b>. الإلكترونات في المدار الخارجي (إلكترونات التكافؤ) هي المسؤولة عن السلوك الكهربائي للمادة:</p>
+  <ul>
+    <li><b>الموصلات</b> مثل النحاس والألومنيوم: إلكترونها الخارجي ضعيف الارتباط بالنواة، فيتحرك بحرية بين الذرات (إلكترونات حرة)، ولذلك تسمح بمرور التيار بسهولة.</li>
+    <li><b>العوازل</b> مثل المطاط والبلاستيك والزجاج: إلكتروناتها مرتبطة بقوة، فلا تسمح بمرور تيار يُذكر في الظروف العادية.</li>
+    <li><b>أشباه الموصلات</b> مثل السيليكون: موصليتها بين الموصلات والعوازل، وهي أساس العناصر الإلكترونية التي ستدرسها لاحقاً.</li>
+  </ul>
+
+  <h3>2) الشحنة الكهربائية <span class="m"><var>Q</var></span></h3>
+  <p>الشحنة خاصية أساسية للمادة، ووحدتها <b>الكولوم (C)</b>. شحنة الإلكترون الواحد مقدارها <span class="m">1.602 × 10<sup>−19</sup> C</span> (سالبة)، أي أن الكولوم الواحد يعادل تقريباً <span class="m">6.24 × 10<sup>18</sup></span> إلكتروناً.</p>
+
+  <h3>3) التيار الكهربائي <span class="m c-i"><var>I</var></span></h3>
+  <p>التيار هو <b>معدّل مرور الشحنة</b> عبر مقطع الموصل، ووحدته <b>الأمبير (A)</b>. عندما يمر كولوم واحد في ثانية واحدة يكون التيار أمبيراً واحداً: <span class="m">1 A = 1 C/s</span>.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 600 170" class="ckt" role="img" aria-label="موصل تتحرك فيه الإلكترونات من الطرف السالب إلى الموجب بينما التيار الاصطلاحي من الموجب إلى السالب">
+      <rect x="70" y="60" width="460" height="50" rx="25" fill="color-mix(in srgb, var(--brand) 22%, var(--surface))" stroke="var(--brand)" stroke-width="2"/>
+      <g fill="#60a5fa"><circle cx="120" cy="78" r="5"/><circle cx="175" cy="94" r="5"/><circle cx="230" cy="76" r="5"/><circle cx="285" cy="95" r="5"/><circle cx="340" cy="79" r="5"/><circle cx="395" cy="93" r="5"/><circle cx="450" cy="77" r="5"/><circle cx="495" cy="92" r="5"/></g>
+      <text x="40" y="92" class="lbl v" font-size="26">+</text>
+      <text x="560" y="92" class="lbl" font-size="26">−</text>
+      <path d="M180 38 H420" stroke="var(--i)" stroke-width="3" marker-end="url(#ar-i)"/>
+      <text x="300" y="28" class="lbl i">التيار الاصطلاحي: من + إلى −</text>
+      <path d="M420 136 H180" stroke="#60a5fa" stroke-width="3" marker-end="url(#ar-e)"/>
+      <text x="300" y="160" class="lbl" fill="#60a5fa" style="fill:#60a5fa">حركة الإلكترونات: من − إلى +</text>
+      <defs>
+        <marker id="ar-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--i)"/></marker>
+        <marker id="ar-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+      </defs>
+    </svg>
+    <figcaption>نعتمد في المقرر <b>الاتجاه الاصطلاحي</b> للتيار (من الطرف الموجب إلى السالب خارج المصدر)، وهو عكس اتجاه حركة الإلكترونات الفعلية.</figcaption>
+  </figure>
+
+  <h3>4) الجهد الكهربائي (فرق الجهد) <span class="m c-v"><var>V</var></span></h3>
+  <p>الجهد هو <b>الطاقة اللازمة لنقل وحدة الشحنة</b> بين نقطتين، ووحدته <b>الفولت (V)</b>: <span class="m">1 V = 1 J/C</span>. الجهد يُقاس دائماً <b>بين نقطتين</b>، ولذلك يُسمّى «فرق الجهد». المصدر (البطارية أو مصدر القدرة) يوفّر <b>القوة الدافعة الكهربائية</b> التي تدفع الشحنات في الدائرة.</p>
+
+  <h3>5) المقاومة <span class="m c-r"><var>R</var></span> والمواصلة <span class="m"><var>G</var></span></h3>
+  <p>المقاومة هي <b>معارضة المادة لمرور التيار</b>، ووحدتها <b>الأوم (Ω)</b>. تعتمد مقاومة موصل منتظم على أربعة عوامل:</p>
+  <ul>
+    <li><b>نوع المادة</b>: يعبَّر عنه بالمقاومية <span class="m"><var>ρ</var></span> (رو) بوحدة <span class="m">Ω·m</span>. للنحاس عند 20°C تقريباً <span class="m">1.72 × 10<sup>−8</sup> Ω·m</span>، وللألومنيوم <span class="m">2.83 × 10<sup>−8</sup> Ω·m</span>.</li>
+    <li><b>الطول</b> <span class="m"><var>L</var></span>: تتناسب المقاومة طردياً مع الطول.</li>
+    <li><b>مساحة المقطع</b> <span class="m"><var>A</var></span>: تتناسب المقاومة عكسياً مع المساحة، فالسلك الأسمك مقاومته أقل.</li>
+    <li><b>درجة الحرارة</b>: مقاومة الفلزات (المعادن) تزداد بارتفاع درجة الحرارة.</li>
+  </ul>
+  <p>أما <b>المواصلة</b> (Conductance) فهي مقلوب المقاومة، أي مقياس لسهولة مرور التيار، ووحدتها <b>السيمنز (S)</b>.</p>
+
+  <h3>6) التيار المستمر والتيار المتردد</h3>
+  <p><b>التيار المستمر (DC)</b> ثابت الاتجاه، ومصادره البطاريات ومصادر القدرة المستمرة في المعمل، وهو موضوع هذا المقرر كله. أما <b>التيار المتردد (AC)</b> فيعكس اتجاهه دورياً، وتدرسه في مقرر «هندسة كهربائية (2)».</p>
+
+  <h3>7) البادئات في النظام الدولي SI</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>البادئة</th><th>الرمز</th><th>المعامل</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>ميجا</td><td class="n"><span class="m">M</span></td><td><span class="m">10<sup>6</sup></span></td><td><span class="m">2.2 MΩ = 2 200 000 Ω</span></td></tr>
+      <tr><td>كيلو</td><td class="n"><span class="m">k</span></td><td><span class="m">10<sup>3</sup></span></td><td><span class="m">4.7 kΩ = 4700 Ω</span></td></tr>
+      <tr><td>ملّي</td><td class="n"><span class="m">m</span></td><td><span class="m">10<sup>−3</sup></span></td><td><span class="m">25 mA = 0.025 A</span></td></tr>
+      <tr><td>ميكرو</td><td class="n"><span class="m">µ</span></td><td><span class="m">10<sup>−6</sup></span></td><td><span class="m">50 µA = 0.000 05 A</span></td></tr>
+      <tr><td>نانو</td><td class="n"><span class="m">n</span></td><td><span class="m">10<sup>−9</sup></span></td><td><span class="m">100 nA = 10<sup>−7</sup> A</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8) كود ألوان المقاومات</h3>
+  <p>تُكتب قيمة المقاومة الصغيرة على شكل حلقات ملوّنة. في المقاومة ذات <b>الأربع حلقات</b>: الحلقتان الأولى والثانية رقمان، والثالثة <b>المضاعف</b> (عدد الأصفار)، والرابعة <b>السماحية</b> (نسبة الخطأ المسموح). تُقرأ من الطرف الأقرب للحلقات، وحلقة السماحية (غالباً ذهبية أو فضية) تكون في الطرف الآخر.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>اللون</th><th class="n">الرقم</th><th>المضاعف</th><th>السماحية</th></tr></thead>
+    <tbody>
+      <tr><td><i class="swatch" style="background:#111"></i>أسود</td><td class="n">0</td><td><span class="m">×1</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#7b3f12"></i>بني</td><td class="n">1</td><td><span class="m">×10</span></td><td><span class="m">±1%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#d42020"></i>أحمر</td><td class="n">2</td><td><span class="m">×100</span></td><td><span class="m">±2%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#f07a12"></i>برتقالي</td><td class="n">3</td><td><span class="m">×1 k</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#f4d20c"></i>أصفر</td><td class="n">4</td><td><span class="m">×10 k</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#1f9d3a"></i>أخضر</td><td class="n">5</td><td><span class="m">×100 k</span></td><td><span class="m">±0.5%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#1f5fd6"></i>أزرق</td><td class="n">6</td><td><span class="m">×1 M</span></td><td><span class="m">±0.25%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#7b3fd0"></i>بنفسجي</td><td class="n">7</td><td><span class="m">×10 M</span></td><td><span class="m">±0.1%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#8a8a8a"></i>رمادي</td><td class="n">8</td><td><span class="m">×100 M</span></td><td><span class="m">±0.05%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#f5f5f5"></i>أبيض</td><td class="n">9</td><td><span class="m">×1 G</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#c9a43a"></i>ذهبي</td><td class="n">—</td><td><span class="m">×0.1</span></td><td><span class="m">±5%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#b8bcc4"></i>فضي</td><td class="n">—</td><td><span class="m">×0.01</span></td><td><span class="m">±10%</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">جرّب قراءة أي مقاومة بنفسك في <a href="../tools.html#color">حاسبة كود الألوان</a> أو في <a href="../lab/lab-01.html">التجربة 1</a>.</p>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}المعادلات</h2>
+  <div class="eq-grid">
+    <div class="eq-card"><div class="eq"><var class="c-i">I</var><span class="op">=</span><span class="frac"><span><var>Q</var></span><span><var>t</var></span></span></div>
+      <dl><dt>I</dt><dd>التيار — أمبير (A)</dd><dt>Q</dt><dd>الشحنة — كولوم (C)</dd><dt>t</dt><dd>الزمن — ثانية (s)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var class="c-v">V</var><span class="op">=</span><span class="frac"><span><var>W</var></span><span><var>Q</var></span></span></div>
+      <dl><dt>V</dt><dd>الجهد — فولت (V)</dd><dt>W</dt><dd>الطاقة — جول (J)</dd><dt>Q</dt><dd>الشحنة — كولوم (C)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var class="c-r">R</var><span class="op">=</span><span class="frac"><span><var>ρ</var> <var>L</var></span><span><var>A</var></span></span></div>
+      <dl><dt>R</dt><dd>مقاومة الموصل — أوم (Ω)</dd><dt>ρ</dt><dd>المقاومية — أوم·متر (Ω·m)</dd><dt>L</dt><dd>الطول — متر (m)</dd><dt>A</dt><dd>مساحة المقطع — متر مربع (m²)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var>G</var><span class="op">=</span><span class="frac"><span>1</span><span><var class="c-r">R</var></span></span></div>
+      <dl><dt>G</dt><dd>المواصلة — سيمنز (S)</dd><dt>R</dt><dd>المقاومة — أوم (Ω)</dd></dl></div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>حساب التيار من الشحنة</div>
+    <p>تمر شحنة مقدارها <span class="m">12 C</span> عبر مقطع سلك خلال <span class="m">4 s</span>. احسب التيار.</p>
+    <ol class="steps">
+      <li>المعطيات: <span class="m"><var>Q</var> = 12 C</span>، <span class="m"><var>t</var> = 4 s</span>. المطلوب: <span class="m"><var>I</var></span>.</li>
+      <li>القانون: <span class="m"><var>I</var> = <var>Q</var> / <var>t</var></span></li>
+      <li>التعويض: <span class="m"><var>I</var> = 12 / 4</span></li>
+      <li class="final">النتيجة: <span class="m c-i"><var>I</var> = 3 A</span></li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>الشحنة وعدد الإلكترونات</div>
+    <p>يمر تيار شدته <span class="m">0.5 A</span> لمدة دقيقتين. احسب الشحنة المارّة وعدد الإلكترونات المكافئ لها.</p>
+    <ol class="steps">
+      <li>حوّل الزمن إلى ثوانٍ: <span class="m"><var>t</var> = 2 × 60 = 120 s</span></li>
+      <li><span class="m"><var>Q</var> = <var>I</var> × <var>t</var> = 0.5 × 120 = 60 C</span></li>
+      <li>عدد الإلكترونات = الشحنة ÷ شحنة الإلكترون: <span class="m"><var>n</var> = 60 / (1.602 × 10<sup>−19</sup>)</span></li>
+      <li class="final"><span class="m"><var>Q</var> = 60 C</span>، و <span class="m"><var>n</var> ≈ 3.75 × 10<sup>20</sup></span> إلكترون</li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>الجهد من الطاقة</div>
+    <p>يبذل مصدر طاقة مقدارها <span class="m">60 J</span> لنقل شحنة <span class="m">5 C</span> عبر دائرة. ما جهد المصدر؟</p>
+    <ol class="steps">
+      <li>القانون: <span class="m"><var>V</var> = <var>W</var> / <var>Q</var></span></li>
+      <li>التعويض: <span class="m"><var>V</var> = 60 / 5</span></li>
+      <li class="final"><span class="m c-v"><var>V</var> = 12 V</span></li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>مقاومة سلك نحاسي</div>
+    <p>سلك نحاس طوله <span class="m">100 m</span> ومساحة مقطعه <span class="m">1.5 mm²</span>. احسب مقاومته عند 20°C علماً بأن <span class="m"><var>ρ</var> = 1.72 × 10<sup>−8</sup> Ω·m</span>.</p>
+    <ol class="steps">
+      <li>حوّل المساحة إلى m²: <span class="m">1 mm² = 10<sup>−6</sup> m²</span>، إذن <span class="m"><var>A</var> = 1.5 × 10<sup>−6</sup> m²</span></li>
+      <li>القانون: <span class="m"><var>R</var> = <var>ρ</var> <var>L</var> / <var>A</var></span></li>
+      <li>التعويض: <span class="m"><var>R</var> = (1.72 × 10<sup>−8</sup> × 100) / (1.5 × 10<sup>−6</sup>)</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> ≈ 1.15 Ω</span>. لاحظ: لو نسيت تحويل mm² لظهر الناتج أصغر بمليون مرة.</li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 5</span>قراءة كود الألوان</div>
+    <p>مقاومة حلقاتها: أصفر، بنفسجي، أحمر، ذهبي. ما قيمتها ومدى قيمتها الفعلية المقبولة؟</p>
+    <ol class="steps">
+      <li>الرقمان: أصفر = 4، بنفسجي = 7، أي <span class="m">47</span></li>
+      <li>المضاعف: أحمر = <span class="m">×100</span>، إذن <span class="m">47 × 100 = 4700 Ω = 4.7 kΩ</span></li>
+      <li>السماحية: ذهبي = <span class="m">±5%</span>، أي <span class="m">±235 Ω</span></li>
+      <li class="final">القيمة <span class="m c-r">4.7 kΩ ± 5%</span>، والقيمة المقيسة المقبولة بين <span class="m">4465 Ω</span> و <span class="m">4935 Ω</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: الشحنة والزمن والتيار</h2>
+  <p>غيّر كمية الشحنة المارّة والزمن، ولاحظ كيف تتغير شدة التيار وسرعة حركة الشحنات في السلك.</p>
+  <div data-widget="charge"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>الخلط بين الاتجاهين:</b> التيار الاصطلاحي من + إلى − خارج المصدر، والإلكترونات تتحرك بعكسه. الحسابات لا تتأثر، لكن الرسم والإشارات يجب أن تكون متسقة.</li>
+    <li><b>نسيان تحويل الوحدات:</b> <span class="m">1 mm² = 10<sup>−6</sup> m²</span> وليس <span class="m">10<sup>−3</sup></span>، و<span class="m">1 min = 60 s</span>.</li>
+    <li><b>الخلط بين m و M:</b> <span class="m">1 mΩ</span> (ملّي) أصغر من <span class="m">1 MΩ</span> (ميجا) بمليار مرة.</li>
+    <li><b>اعتبار الجهد قيمة عند نقطة واحدة:</b> الجهد فرق بين نقطتين دائماً، حتى لو كانت إحداهما الأرضي المرجعي.</li>
+    <li><b>قراءة كود الألوان بالمقلوب:</b> لا تبدأ أبداً بالحلقة الذهبية أو الفضية، فهما لا تمثلان أرقاماً.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-01"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 2 (Voltage and Current) &amp; Ch. 3 (Resistance).</li>
+    <li dir="ltr">BIPM. <i>The International System of Units (SI Brochure)</i>, 9th ed., 2019 — elementary charge and SI prefixes.</li>
+    <li dir="ltr">IEC 60028. <i>International standard of resistance for copper</i> — ρ = 1/58 Ω·mm²/m ≈ 1.7241 × 10⁻⁸ Ω·m at 20 °C.</li>
+    <li dir="ltr">IEC 60062. <i>Marking codes for resistors and capacitors</i> — resistor colour code.</li>
+  </ol>
+</section>
+</div>

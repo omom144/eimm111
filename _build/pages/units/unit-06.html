@@ -1,0 +1,134 @@
+<!--{"title":"الوحدة 6: طرق تحليل الدوائر الكهربائية","desc":"تحليل الدوائر متعددة المصادر بطريقة تيارات الحلقات (Mesh) وجهود العقد (Nodal)، حل المعادلات الآنية بقاعدة كرامر، والتحقق بقانون كيرشوف وتوازن القدرة.","section":"units","id":"unit-06","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+  <p>طرق التبسيط (توالي/توازي) لا تكفي عندما تحتوي الدائرة على <b>أكثر من مصدر</b> في فروع مختلفة. هنا نحتاج طرقاً منهجية تحوّل الدائرة إلى <b>معادلات آنية</b> مبنية على قانوني كيرشوف وقانون أوم. سنحلل الدائرة التالية بطريقتين ونتأكد أنهما تعطيان النتيجة نفسها.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 520 260" class="ckt" role="img" aria-label="دائرة بمصدرين: E1 يساوي 20 فولت مع R1 يساوي 4 أوم، وR3 يساوي 4 أوم في المنتصف، وE2 يساوي 6 فولت مع R2 يساوي 2 أوم">
+      <path d="M60 130 V40 H460 V220 H60 Z M260 40 V220" class="wire"/>
+      <rect x="42" y="120" width="36" height="20" fill="var(--surface-2)"/>
+      <line x1="45" y1="124" x2="75" y2="124" class="src-long"/><line x1="52" y1="136" x2="68" y2="136" class="src-short"/>
+      <text x="38" y="135" class="lbl v" text-anchor="end" direction="ltr">E₁ = 20 V</text>
+      <rect x="442" y="120" width="36" height="20" fill="var(--surface-2)"/>
+      <line x1="445" y1="124" x2="475" y2="124" class="src-long"/><line x1="452" y1="136" x2="468" y2="136" class="src-short"/>
+      <text x="482" y="135" class="lbl v" text-anchor="start" direction="ltr">E₂ = 6 V</text>
+      <rect x="130" y="29" width="60" height="22" rx="2" class="res"/><text x="160" y="22" class="lbl r" direction="ltr">R₁ = 4 Ω</text>
+      <rect x="330" y="29" width="60" height="22" rx="2" class="res"/><text x="360" y="22" class="lbl r" direction="ltr">R₂ = 2 Ω</text>
+      <rect x="249" y="100" width="22" height="60" rx="2" class="res"/><text x="280" y="135" class="lbl r" text-anchor="start" direction="ltr">R₃ = 4 Ω</text>
+      <circle cx="260" cy="40" r="5" class="node"/><text x="260" y="70" class="lbl" direction="ltr">A</text>
+      <circle cx="260" cy="220" r="5" class="node"/><text x="260" y="246" class="lbl sm" direction="ltr">B (المرجع 0 V)</text>
+      <path d="M140 150 a32 32 0 1 1 1 0" fill="none" stroke="var(--i)" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M141 150 l9 -6 l-1 10z" fill="var(--i)"/>
+      <text x="160" y="122" class="lbl i" direction="ltr">I<tspan font-size="11" dy="4">a</tspan></text>
+      <path d="M360 150 a32 32 0 1 1 1 0" fill="none" stroke="var(--i)" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M361 150 l9 -6 l-1 10z" fill="var(--i)"/>
+      <text x="380" y="122" class="lbl i" direction="ltr">I<tspan font-size="11" dy="4">b</tspan></text>
+    </svg>
+    <figcaption>الدائرة المرجعية لهذه الوحدة والوحدة 7 والتجربة 7. الطرف الموجب لكل مصدر في الأعلى.</figcaption>
+  </figure>
+
+  <h3>الطريقة الأولى: تيارات الحلقات (Mesh Analysis)</h3>
+  <ol>
+    <li>افترض <b>تيار حلقة</b> لكل نافذة في الدائرة (ويُفضَّل أن تكون كلها في اتجاه عقارب الساعة).</li>
+    <li>اكتب <b>KVL</b> لكل حلقة. المقاومة المشتركة بين حلقتين يمر فيها الفرق بين تياري الحلقتين.</li>
+    <li>حل المعادلات الآنية، ثم احسب تيار كل فرع من تيارات الحلقات.</li>
+  </ol>
+  <p class="muted small">عدد المعادلات = عدد النوافذ (الحلقات المستقلة).</p>
+
+  <h3>الطريقة الثانية: جهود العقد (Nodal Analysis)</h3>
+  <ol>
+    <li>اختر <b>عقدة مرجعية</b> (أرضي، 0 V)، وغالباً تكون العقدة التي تتصل بأكبر عدد من العناصر.</li>
+    <li>سمِّ جهد كل عقدة أخرى مجهولاً (<span class="m"><var>V</var><sub>A</sub></span>، …).</li>
+    <li>اكتب <b>KCL</b> لكل عقدة مجهولة، مع التعبير عن كل تيار فرع بقانون أوم: <span class="m">(<var>V</var><sub>من</sub> − <var>V</var><sub>إلى</sub>) / <var>R</var></span>.</li>
+    <li>حل لإيجاد جهود العقد، ثم احسب التيارات.</li>
+  </ol>
+  <p class="muted small">عدد المعادلات = عدد العقد الأساسية − 1.</p>
+
+  <h3>أي الطريقتين أختار؟</h3>
+  <p>اختر الطريقة التي تعطي <b>معادلات أقل</b>. في دائرتنا: الحلقات تحتاج معادلتين (نافذتان)، بينما العقد تحتاج معادلة واحدة فقط (عقدتان أساسيتان A وB). لذلك العقد هنا أسرع، لكننا سنحل بالطريقتين للمقارنة.</p>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}أدوات الحل</h2>
+  <div class="eq-grid">
+    <div class="eq-card">
+      <div class="eq sm"><var>a</var><sub>11</sub><var>x</var> + <var>a</var><sub>12</sub><var>y</var> = <var>b</var><sub>1</sub>، <var>a</var><sub>21</sub><var>x</var> + <var>a</var><sub>22</sub><var>y</var> = <var>b</var><sub>2</sub></div>
+      <dl><dt>المحدد</dt><dd><span class="m"><var>D</var> = <var>a</var><sub>11</sub><var>a</var><sub>22</sub> − <var>a</var><sub>12</sub><var>a</var><sub>21</sub></span></dd>
+          <dt>قاعدة كرامر</dt><dd><span class="m"><var>x</var> = (<var>b</var><sub>1</sub><var>a</var><sub>22</sub> − <var>a</var><sub>12</sub><var>b</var><sub>2</sub>)/<var>D</var></span>، <span class="m"><var>y</var> = (<var>a</var><sub>11</sub><var>b</var><sub>2</sub> − <var>b</var><sub>1</sub><var>a</var><sub>21</sub>)/<var>D</var></span></dd></dl>
+    </div>
+    <div class="eq-card">
+      <div class="eq sm"><var class="c-i">I</var><sub>فرع</sub> = (<var class="c-v">V</var><sub>a</sub> − <var class="c-v">V</var><sub>b</sub>) / <var class="c-r">R</var></div>
+      <dl><dt>الاستخدام</dt><dd>كتابة تيار أي فرع بدلالة جهدي طرفيه في طريقة العقد</dd>
+          <dt>إشارة سالبة؟</dt><dd>تعني أن التيار الحقيقي عكس الاتجاه المفترض، والقيمة صحيحة</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>الحل بتيارات الحلقات</div>
+    <p>حل الدائرة المرجعية أعلاه (E₁ = 20 V، R₁ = 4 Ω، R₃ = 4 Ω، R₂ = 2 Ω، E₂ = 6 V) بطريقة الحلقات.</p>
+    <ol class="steps">
+      <li>تيارا الحلقتين <span class="m"><var>I</var><sub>a</sub></span> (يسار) و <span class="m"><var>I</var><sub>b</sub></span> (يمين) مع عقارب الساعة.</li>
+      <li>KVL للحلقة اليسرى: <span class="m">20 − 4<var>I</var><sub>a</sub> − 4(<var>I</var><sub>a</sub> − <var>I</var><sub>b</sub>) = 0 ⇒ 8<var>I</var><sub>a</sub> − 4<var>I</var><sub>b</sub> = 20</span></li>
+      <li>KVL للحلقة اليمنى (نمر على E₂ من + إلى − فهو هبوط): <span class="m">−4(<var>I</var><sub>b</sub> − <var>I</var><sub>a</sub>) − 2<var>I</var><sub>b</sub> − 6 = 0 ⇒ 4<var>I</var><sub>a</sub> − 6<var>I</var><sub>b</sub> = 6</span></li>
+      <li>كرامر: <span class="m"><var>D</var> = 8(−6) − (−4)(4) = −32</span></li>
+      <li><span class="m"><var>I</var><sub>a</sub> = [20(−6) − (−4)(6)] / (−32) = −96 / −32 = 3 A</span></li>
+      <li><span class="m"><var>I</var><sub>b</sub> = [8(6) − 20(4)] / (−32) = −32 / −32 = 1 A</span></li>
+      <li class="final">تيارات الفروع: <span class="m"><var>I</var><sub>R1</sub> = 3 A</span>، <span class="m"><var>I</var><sub>R3</sub> = <var>I</var><sub>a</sub> − <var>I</var><sub>b</sub> = 2 A</span> (للأسفل)، <span class="m"><var>I</var><sub>R2</sub> = 1 A</span> (نحو E₂)</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>الحل بجهود العقد</div>
+    <p>حل الدائرة نفسها بطريقة العقد، مع اختيار B مرجعاً (0 V).</p>
+    <ol class="steps">
+      <li>المجهول الوحيد: <span class="m"><var>V</var><sub>A</sub></span></li>
+      <li>KCL عند A (مجموع التيارات الخارجة = صفر): <span class="m">(<var>V</var><sub>A</sub> − 20)/4 + <var>V</var><sub>A</sub>/4 + (<var>V</var><sub>A</sub> − 6)/2 = 0</span></li>
+      <li>نضرب في 4: <span class="m">(<var>V</var><sub>A</sub> − 20) + <var>V</var><sub>A</sub> + 2(<var>V</var><sub>A</sub> − 6) = 0 ⇒ 4<var>V</var><sub>A</sub> = 32</span></li>
+      <li><span class="m c-v"><var>V</var><sub>A</sub> = 8 V</span></li>
+      <li class="final"><span class="m"><var>I</var><sub>1</sub> = (20 − 8)/4 = 3 A</span>، <span class="m"><var>I</var><sub>3</sub> = 8/4 = 2 A</span>، <span class="m"><var>I</var><sub>2</sub> = (8 − 6)/2 = 1 A</span>. النتيجة نفسها بالطريقتين ✓</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>التحقق بتوازن القدرة</div>
+    <p>تأكد من الحل بحساب القدرات.</p>
+    <ol class="steps">
+      <li>E₁ يعطي: <span class="m">20 × 3 = 60 W</span></li>
+      <li>E₂ <b>يمتص</b> قدرة لأن التيار يدخل من طرفه الموجب: <span class="m">6 × 1 = 6 W</span> (كبطارية تُشحن)</li>
+      <li>المقاومات: <span class="m">3² × 4 = 36 W</span>، <span class="m">1² × 2 = 2 W</span>، <span class="m">2² × 4 = 16 W</span></li>
+      <li class="final"><span class="m">36 + 2 + 16 + 6 = 60 W</span> = قدرة E₁ ✓</li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: محلّل الدائرة بمصدرين</h2>
+  <p>غيّر قيم المصادر والمقاومات. يكتب لك المحلّل معادلتي الحلقات بالأرقام، ويحلها بكرامر، ويقارنها بنتيجة طريقة العقد، ويحرك التيارات على الرسم.</p>
+  <div data-widget="network"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>نسيان التيار المشترك:</b> في المقاومة المشتركة يكون التيار <span class="m">(<var>I</var><sub>a</sub> − <var>I</var><sub>b</sub>)</span> وليس <span class="m"><var>I</var><sub>a</sub></span> فقط.</li>
+    <li><b>الخطأ في إشارة المصدر:</b> عند المرور على المصدر من − إلى + يكون ارتفاعاً (+E)، ومن + إلى − هبوطاً (−E).</li>
+    <li><b>الخوف من النتيجة السالبة:</b> التيار السالب يعني فقط أن اتجاهه الحقيقي عكس المفترض.</li>
+    <li><b>نسيان العقدة المرجعية:</b> جهود العقد تُقاس دائماً بالنسبة للمرجع.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-06"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 8 (Methods of Analysis: Branch-Current, Mesh, Nodal).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 3 (Nodal and Mesh Analysis).</li>
+  </ol>
+</section>
+</div>

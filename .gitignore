@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+# duplicate copies of the plan PDF
+*النصفي (1).pdf
+*النصفي (2).pdf

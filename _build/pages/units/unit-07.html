@@ -1,0 +1,145 @@
+<!--{"title":"الوحدة 7: نظريات الدوائر الكهربائية","desc":"نظرية التراكب، مكافئ ثفنن ونورتن، ونظرية نقل أقصى قدرة — أمثلة محلولة متحقق منها حسابياً ومحاكاة لمنحنى القدرة.","section":"units","id":"unit-07","scripts":["calc","circuit","widgets","quiz-data","quiz"]}-->
+{{UNIT_HEADER}}
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title">{{icon:book}}الشرح</h2>
+  <p>نظريات الدوائر أدوات تختصر التحليل في الدوائر <b>الخطية</b> (التي عناصرها مقاومات ومصادر ثابتة). سندرس أربع نظريات أساسية.</p>
+
+  <h3>1) نظرية التراكب (Superposition)</h3>
+  <p>في دائرة خطية بها أكثر من مصدر، <b>التيار (أو الجهد) في أي عنصر يساوي المجموع الجبري لتأثيرات كل مصدر منفرداً</b>.</p>
+  <ol>
+    <li>أبقِ مصدراً واحداً فعّالاً، و<b>أطفئ</b> الباقي: مصدر الجهد يُستبدل بـ<b>قصر</b> (سلك)، ومصدر التيار يُستبدل بـ<b>دائرة مفتوحة</b>.</li>
+    <li>احسب التيار المطلوب مع تحديد اتجاهه.</li>
+    <li>كرر لكل مصدر، ثم اجمع النتائج جبرياً (مع مراعاة الاتجاه).</li>
+  </ol>
+  <div class="callout warn">{{icon:info}}<p>التراكب لا ينطبق على <b>القدرة</b> مباشرة، لأن القدرة تتناسب مع مربع التيار. اجمع التيارات أولاً ثم احسب القدرة.</p></div>
+
+  <h3>2) نظرية ثفنن (Thevenin)</h3>
+  <div class="two-col">
+    <div>
+      <p><b>أي دائرة خطية ثنائية الطرف يمكن استبدالها بمصدر جهد واحد <span class="m"><var>V</var><sub>Th</sub></span> على التوالي مع مقاومة واحدة <span class="m"><var>R</var><sub>Th</sub></span>.</b> هذا مفيد جداً عندما نريد تجربة أحمال مختلفة على نفس الطرفين دون إعادة حل الدائرة كل مرة.</p>
+      <ol>
+        <li>افصل الحِمل وسمِّ الطرفين a وb.</li>
+        <li><span class="m"><var>V</var><sub>Th</sub></span> = جهد الدائرة المفتوحة بين a وb.</li>
+        <li><span class="m"><var>R</var><sub>Th</sub></span> = المقاومة المرئية من a وb بعد إطفاء المصادر.</li>
+        <li>أعد توصيل الحِمل بالمكافئ: <span class="m"><var>I</var><sub>L</sub> = <var>V</var><sub>Th</sub> / (<var>R</var><sub>Th</sub> + <var>R</var><sub>L</sub>)</span>.</li>
+      </ol>
+    </div>
+    <figure class="figure">
+      <svg viewBox="0 0 280 200" class="ckt" role="img" aria-label="مكافئ ثفنن: مصدر جهد على التوالي مع مقاومة وطرفان a و b">
+        <path d="M50 100 V30 H200 M50 100 V170 H200" class="wire"/>
+        <rect x="32" y="90" width="36" height="20" fill="var(--surface-2)"/>
+        <line x1="35" y1="94" x2="65" y2="94" class="src-long"/><line x1="42" y1="106" x2="58" y2="106" class="src-short"/>
+        <text x="30" y="105" class="lbl v" text-anchor="end" direction="ltr">V<tspan font-size="11" dy="4">Th</tspan></text>
+        <rect x="100" y="19" width="56" height="22" rx="2" class="res"/><text x="128" y="62" class="lbl r" direction="ltr">R<tspan font-size="11" dy="4">Th</tspan></text>
+        <circle cx="205" cy="30" r="6" class="comp" style="fill:var(--surface)"/><circle cx="205" cy="170" r="6" class="comp" style="fill:var(--surface)"/>
+        <text x="222" y="35" class="lbl" text-anchor="start" direction="ltr">a</text><text x="222" y="175" class="lbl" text-anchor="start" direction="ltr">b</text>
+      </svg>
+      <figcaption>مكافئ ثفنن لأي دائرة خطية.</figcaption>
+    </figure>
+  </div>
+
+  <h3>3) نظرية نورتن (Norton)</h3>
+  <p>الدائرة نفسها يمكن تمثيلها بـ<b>مصدر تيار</b> <span class="m"><var>I</var><sub>N</sub></span> على <b>التوازي</b> مع <span class="m"><var>R</var><sub>N</sub></span>، حيث <span class="m"><var>I</var><sub>N</sub></span> هو تيار القصر بين a وb، و <span class="m"><var>R</var><sub>N</sub> = <var>R</var><sub>Th</sub></span>. التحويل بينهما بسيط:</p>
+  <div class="eq sm"><var class="c-i">I</var><sub>N</sub><span class="op">=</span><span class="frac"><span><var class="c-v">V</var><sub>Th</sub></span><span><var class="c-r">R</var><sub>Th</sub></span></span><span class="op">،</span><var class="c-r">R</var><sub>N</sub><span class="op">=</span><var class="c-r">R</var><sub>Th</sub></div>
+
+  <h3>4) نظرية نقل أقصى قدرة (Maximum Power Transfer)</h3>
+  <p><b>تنتقل أقصى قدرة من الدائرة إلى الحِمل عندما تتساوى مقاومة الحِمل مع مقاومة ثفنن.</b></p>
+  <div class="eq"><var class="c-r">R</var><sub>L</sub><span class="op">=</span><var class="c-r">R</var><sub>Th</sub><span class="op">⇒</span><var class="c-p">P</var><sub>max</sub><span class="op">=</span><span class="frac"><span><var class="c-v">V</var><sub>Th</sub><sup>2</sup></span><span>4<var class="c-r">R</var><sub>Th</sub></span></span></div>
+  <p>عند هذه النقطة تكون الكفاءة <b>50%</b> فقط (نصف القدرة يضيع في <span class="m"><var>R</var><sub>Th</sub></span>). لذلك نستخدم هذا الشرط في دوائر الإشارة والاتصالات حيث يهمنا أكبر قدرة للحِمل، ولا نستخدمه في نقل الطاقة الكبيرة حيث تهمنا الكفاءة.</p>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title">{{icon:calc}}المعادلات</h2>
+  <div class="eq-grid">
+    <div class="eq-card"><div class="eq sm"><var>I</var> = Σ<var>I</var><sub>k</sub></div><dl><dt>التراكب</dt><dd>التيار الكلي = مجموع تيارات المصادر منفردة (جبرياً)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>I</var><sub>L</sub> = <var>V</var><sub>Th</sub>/(<var>R</var><sub>Th</sub> + <var>R</var><sub>L</sub>)</div><dl><dt>ثفنن</dt><dd>تيار أي حِمل على الطرفين (A)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>I</var><sub>N</sub> = <var>V</var><sub>Th</sub>/<var>R</var><sub>Th</sub></div><dl><dt>نورتن</dt><dd>تيار القصر بين الطرفين (A)</dd></dl></div>
+    <div class="eq-card"><div class="eq sm"><var>P</var><sub>max</sub> = <var>V</var><sub>Th</sub>²/(4<var>R</var><sub>Th</sub>)</div><dl><dt>أقصى قدرة</dt><dd>عند <span class="m">R<sub>L</sub> = R<sub>Th</sub></span> (W)</dd></dl></div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title">{{icon:steps}}أمثلة محلولة خطوة بخطوة</h2>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>التراكب على دائرة الوحدة 6</div>
+    <p>باستخدام التراكب أوجد تيار <span class="m"><var>R</var><sub>3</sub></span> في الدائرة المرجعية (E₁ = 20 V، R₁ = 4 Ω، R₃ = 4 Ω، R₂ = 2 Ω، E₂ = 6 V).</p>
+    <ol class="steps">
+      <li><b>E₁ وحده</b> (E₂ قصر): <span class="m"><var>R</var><sub>2</sub> ∥ <var>R</var><sub>3</sub> = (2 × 4)/(2 + 4) = 4/3 Ω</span>، <span class="m"><var>R</var><sub>T</sub> = 4 + 4/3 = 16/3 Ω</span></li>
+      <li><span class="m"><var>I</var>′ = 20 ÷ (16/3) = 3.75 A</span>، <span class="m"><var>V</var><sub>A</sub>′ = 3.75 × 4/3 = 5 V</span>، <span class="m"><var>I</var><sub>3</sub>′ = 5/4 = 1.25 A ↓</span></li>
+      <li><b>E₂ وحده</b> (E₁ قصر): <span class="m"><var>R</var><sub>1</sub> ∥ <var>R</var><sub>3</sub> = 2 Ω</span>، <span class="m"><var>R</var><sub>T</sub> = 2 + 2 = 4 Ω</span></li>
+      <li><span class="m"><var>I</var>″ = 6/4 = 1.5 A</span>، <span class="m"><var>V</var><sub>A</sub>″ = 1.5 × 2 = 3 V</span>، <span class="m"><var>I</var><sub>3</sub>″ = 3/4 = 0.75 A ↓</span></li>
+      <li class="final"><span class="m c-i"><var>I</var><sub>3</sub> = 1.25 + 0.75 = 2 A ↓</span>، و <span class="m"><var>V</var><sub>A</sub> = 5 + 3 = 8 V</span>، وهي النتيجة نفسها من الوحدة 6 ✓</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>لماذا لا نجمع القدرات؟</div>
+    <p>احسب قدرة <span class="m"><var>R</var><sub>3</sub></span> صحيحاً، ثم بجمع قدرتي الحالتين، وقارن.</p>
+    <ol class="steps">
+      <li>الصحيح: <span class="m"><var>P</var><sub>3</sub> = 2² × 4 = 16 W</span></li>
+      <li>الخاطئ: <span class="m">1.25² × 4 + 0.75² × 4 = 6.25 + 2.25 = 8.5 W</span></li>
+      <li class="final">النتيجتان مختلفتان، لأن <span class="m">(<var>a</var> + <var>b</var>)² ≠ <var>a</var>² + <var>b</var>²</span>. التراكب للتيار والجهد فقط.</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>مكافئ ثفنن ونورتن</div>
+    <p>مصدر <span class="m">12 V</span> على التوالي مع <span class="m"><var>R</var><sub>1</sub> = 6 Ω</span>، و<span class="m"><var>R</var><sub>2</sub> = 3 Ω</span> بين الطرفين a وb. أوجد مكافئ ثفنن ونورتن، ثم تيار حِمل <span class="m">2 Ω</span> و<span class="m">6 Ω</span>.</p>
+    <ol class="steps">
+      <li><span class="m"><var>V</var><sub>Th</sub></span> (مقسّم جهد): <span class="m">12 × 3/(6 + 3) = 4 V</span></li>
+      <li><span class="m"><var>R</var><sub>Th</sub></span> (المصدر قصر): <span class="m">6 ∥ 3 = 18/9 = 2 Ω</span></li>
+      <li>نورتن: <span class="m"><var>I</var><sub>N</sub> = 4/2 = 2 A</span>. تحقق: قصر a وb يجعل <span class="m"><var>I</var> = 12/6 = 2 A ✓</span></li>
+      <li><span class="m"><var>R</var><sub>L</sub> = 2 Ω: <var>I</var> = 4/(2 + 2) = 1 A</span>، <span class="m"><var>P</var> = 1² × 2 = 2 W</span></li>
+      <li class="final"><span class="m"><var>R</var><sub>L</sub> = 6 Ω: <var>I</var> = 4/(2 + 6) = 0.5 A</span>، <span class="m"><var>P</var> = 0.5² × 6 = 1.5 W</span></li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>نقل أقصى قدرة</div>
+    <p>للدائرة في المثال 3: ما قيمة الحِمل التي تأخذ أقصى قدرة؟ وكم تساوي؟</p>
+    <ol class="steps">
+      <li>الشرط: <span class="m"><var>R</var><sub>L</sub> = <var>R</var><sub>Th</sub> = 2 Ω</span></li>
+      <li><span class="m"><var>P</var><sub>max</sub> = 4² / (4 × 2) = 16/8</span></li>
+      <li class="final"><span class="m c-p"><var>P</var><sub>max</sub> = 2 W</span>، وهي أكبر من قدرة الحِمل <span class="m">6 Ω</span> (1.5 W) ومن قدرة الحِمل <span class="m">1 Ω</span> (≈ 1.78 W).</li>
+    </ol>
+  </div>
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 5</span>الطريقة الثالثة لدائرة الوحدة 6: ثفنن</div>
+    <p>أوجد تيار <span class="m"><var>R</var><sub>3</sub></span> في الدائرة المرجعية باستخدام ثفنن بالنسبة لطرفي <span class="m"><var>R</var><sub>3</sub></span>.</p>
+    <ol class="steps">
+      <li>افصل R₃: يمر في الحلقة الخارجية <span class="m">(20 − 6)/(4 + 2) = 7/3 A</span></li>
+      <li><span class="m"><var>V</var><sub>Th</sub> = 20 − 4 × 7/3 = 32/3 ≈ 10.67 V</span></li>
+      <li><span class="m"><var>R</var><sub>Th</sub> = 4 ∥ 2 = 4/3 ≈ 1.33 Ω</span></li>
+      <li class="final"><span class="m"><var>I</var><sub>3</sub> = (32/3)/(4/3 + 4) = (32/3)/(16/3) = 2 A ✓</span>، ثلاث طرق ونتيجة واحدة.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title">{{icon:flask}}جرّب بنفسك: ابحث عن أقصى قدرة</h2>
+  <p>غيّر مقاومة الحِمل وراقب القدرة على المنحنى. القمة تحدث دائماً عند <span class="m"><var>R</var><sub>L</sub> = <var>R</var><sub>Th</sub></span>.</p>
+  <div data-widget="mpt"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title">{{icon:shield}}أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>إزالة مصدر الجهد بدل قصره:</b> عند الإطفاء يُستبدل مصدر الجهد بسلك (0 V)، وليس دائرة مفتوحة.</li>
+    <li><b>حساب <span class="m">R<sub>Th</sub></span> والحِمل ما زال موصولاً:</b> يجب فصل الحِمل أولاً.</li>
+    <li><b>جمع القدرات في التراكب:</b> اجمع التيارات ثم احسب القدرة.</li>
+    <li><b>ظن أن أقصى قدرة تعني أعلى كفاءة:</b> عند <span class="m">R<sub>L</sub> = R<sub>Th</sub></span> تكون الكفاءة 50% فقط.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title">{{icon:quiz}}اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-07"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف مقرر {{COURSE_NAME}} (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 9 (Network Theorems: Superposition, Thévenin, Norton, Maximum Power Transfer).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 4 (Circuit Theorems).</li>
+  </ol>
+</section>
+</div>

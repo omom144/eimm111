@@ -1,0 +1,66 @@
+<!--{"title":"التجربة 5: قياس القدرة الكهربائية والتحقق من قوانينها","desc":"معمل افتراضي: حساب القدرة من قراءات الجهد والتيار ومقارنة P = VI و I²R، ومراقبة القدرة المقننة للمقاومة حتى الاحتراق.","section":"labs","id":"lab-05","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدر قدرة مستمر متغير (0 – 15 V).</li>
+    <li>فولتميتر وأميتر (ملتيميتر رقمي).</li>
+    <li>مقاومات ¼ W: <span class="m">100 Ω</span>، <span class="m">220 Ω</span>، <span class="m">470 Ω</span>، <span class="m">1 kΩ</span>.</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li><b>احسب أقصى جهد آمن قبل التشغيل:</b> <span class="m">V<sub>max</sub> = √(P<sub>rated</sub> · R)</span>. مثلاً <span class="m">100 Ω</span> بقدرة ¼ W: <span class="m">5 V</span> فقط.</li>
+    <li>المقاومة التي تتجاوز قدرتها تسخن بشدة وقد تحرق الجلد أو تحترق وتطلق دخاناً. لا تلمسها، وافصل المصدر فوراً إذا شممت رائحة احتراق.</li>
+    <li>استخدم حد التيار في مصدر القدرة كحماية إضافية.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>مصدر قدرة متغير، مقاومة ¼ W، وأميتر على التوالي. يُقاس الجهد على المقاومة بالفولتميتر.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <p>ارفع الجهد وراقب حرارة المقاومة. إذا تجاوزت القدرة ضعف المقنن <b>تحترق المقاومة</b> في المحاكاة وتصبح دائرة مفتوحة، وهذا ما يحدث في الواقع.</p>
+  <div data-sim="power"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>اختر <span class="m">470 Ω</span> واحسب أقصى جهد آمن لها (≈ <span class="m">10.8 V</span>).</li>
+    <li>اضبط الجهد على <span class="m">2، 4، 6، 8 V</span> وسجّل الجهد والتيار في كل مرة.</li>
+    <li>احسب القدرة <span class="m">P = VI</span> ثم <span class="m">P = I²R</span> وقارن بينهما.</li>
+    <li>لاحظ أن مضاعفة الجهد تضاعف القدرة أربع مرات (لأن <span class="m">P = V²/R</span>).</li>
+    <li>(في المحاكاة فقط) اختر <span class="m">100 Ω</span> وارفع الجهد فوق <span class="m">5 V</span> ولاحظ ما يحدث.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>عند مضاعفة الجهد على نفس المقاومة، كم مرة تتضاعف القدرة؟ ولماذا؟
+      <details><summary>إجابة مقترحة</summary><p>أربع مرات، لأن <span class="m">P = V²/R</span>؛ ضعف الجهد يعطي ضعف التيار، وحاصل ضربهما أربعة أضعاف.</p></details></li>
+    <li>لماذا قد تختلف قيمتا <span class="m">VI</span> و<span class="m">I²R</span> قليلاً في جدولك؟
+      <details><summary>إجابة مقترحة</summary><p>إذا استخدمت القيمة الاسمية للمقاومة في <span class="m">I²R</span> بدل الفعلية (التي تختلف ضمن السماحية) يظهر فرق صغير. <span class="m">VI</span> من القراءات المباشرة أدق.</p></details></li>
+    <li>صمّم: ما أقل قدرة مقننة لمقاومة <span class="m">220 Ω</span> ستعمل على <span class="m">12 V</span>؟
+      <details><summary>إجابة مقترحة</summary><p><span class="m">P = 144/220 ≈ 0.65 W</span>، فنختار مقاومة 1 W (مع هامش أمان).</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر: «قوانين القدرة … وتحقيقها عملياً» (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Power, power ratings of resistors).</li>
+  </ol>
+</section>
+</div>

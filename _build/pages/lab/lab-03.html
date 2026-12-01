@@ -1,0 +1,66 @@
+<!--{"title":"التجربة 3: توصيل المقاومات على التوالي والتوازي والمختلط","desc":"معمل افتراضي: توصيل ثلاث مقاومات بطرق مختلفة وقياس المقاومة المكافئة بالأوميتر ومقارنتها بالقيمة المحسوبة، ومشاهدة توزيع التيار.","section":"labs","id":"lab-03","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>ملتيميتر رقمي (وضع الأوميتر والأميتر).</li>
+    <li>مصدر قدرة مستمر (10 V لمشاهدة توزيع التيار).</li>
+    <li>ثلاث مقاومات ثابتة من قيم مختلفة (¼ W).</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li><b>قِس المقاومة المكافئة والمصدر مفصول</b> تماماً عن الدائرة.</li>
+    <li>عند التوازي يزداد التيار الكلي؛ احسبه قبل التشغيل وتأكد أنه ضمن قدرة المقاومات والمصدر.</li>
+    <li>تأكد من عدم تلامس أطراف المقاومات في لوحة التوصيل (قصر غير مقصود).</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>توصيل التوالي (الحالة الابتدائية). بدّل في المحاكاة إلى التوازي والمختلط.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <div data-sim="resistors"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>اقرأ قيم المقاومات الثلاث من ألوانها، وقِس كل واحدة منفردة.</li>
+    <li>صِلها على <b>التوالي</b>، واحسب <span class="m">R<sub>T</sub></span> نظرياً، ثم قِسها بالأوميتر بين الطرفين.</li>
+    <li>كرر للتوصيل على <b>التوازي</b>.</li>
+    <li>كرر للتوصيل <b>المختلط</b>: <span class="m">R₁ + (R₂ ∥ R₃)</span>.</li>
+    <li>شغّل المصدر (10 V) في كل حالة ولاحظ: في التوالي تيار واحد، وفي التوازي يتوزع التيار، والفرع الأصغر مقاومة يأخذ التيار الأكبر.</li>
+    <li>احسب نسبة الخطأ بين المحسوب والمقيس في كل حالة.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>قارن <span class="m">R<sub>T</sub></span> للتوالي بأكبر مقاومة، و<span class="m">R<sub>T</sub></span> للتوازي بأصغر مقاومة. ماذا تلاحظ؟
+      <details><summary>إجابة مقترحة</summary><p>مكافئة التوالي أكبر من أكبر مقاومة، ومكافئة التوازي أصغر من أصغر مقاومة.</p></details></li>
+    <li>لماذا تختلف القيمة المقيسة قليلاً عن المحسوبة؟
+      <details><summary>إجابة مقترحة</summary><p>لأن كل مقاومة تختلف عن قيمتها الاسمية ضمن سماحيتها، إضافة إلى دقة الجهاز ومقاومة الأسلاك ونقاط التلامس.</p></details></li>
+    <li>في المنازل تُوصل الأجهزة على التوازي. لماذا؟
+      <details><summary>إجابة مقترحة</summary><p>ليحصل كل جهاز على نفس الجهد، ويعمل أو يُطفأ مستقلاً عن غيره.</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر: «وتحقيقها عملياً من خلال توصيل المقاومات بطرق مختلفة وعمل القياسات اللازمة» (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 5–7.</li>
+  </ol>
+</section>
+</div>

@@ -1,0 +1,65 @@
+<!--{"title":"التجربة 6: مقسّم الجهد ومقسّم التيار","desc":"معمل افتراضي: بناء مقسّم جهد ومقسّم تيار، التحقق من القاعدتين بالقياس، وملاحظة أثر التحميل على جهد الخرج.","section":"labs","id":"lab-06","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدر قدرة مستمر متغير.</li>
+    <li>ملتيميتر رقمي (فولتميتر وأميتر).</li>
+    <li>مقاومات ثابتة، ومقاومة حِمل <span class="m">2.2 kΩ</span>، ومقاومة متغيرة (بوتنشيوميتر).</li>
+    <li>لوحة توصيل وأسلاك.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li>لا تضبط المقاومة المتغيرة على صفر وهي على التوالي مع المصدر دون مقاومة حماية، فقد يمر تيار كبير.</li>
+    <li>عند قياس تيارات الفروع افصل المصدر قبل إدخال الأميتر.</li>
+    <li>ابدأ بجهد منخفض وتأكد من القدرة المقننة للمقاومات.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>مقسّم الجهد: R₁ وR₂ على التوالي، والخرج على R₂، مع حِمل اختياري R<sub>L</sub>.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <div data-sim="divider"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li><b>مقسّم الجهد:</b> صِل R₁ وR₂ على التوالي مع <span class="m">12 V</span> وقِس الجهد على R₂.</li>
+    <li>احسب <span class="m">V<sub>out</sub> = E · R₂/(R₁ + R₂)</span> بالقيم المقيسة للمقاومات وقارنه بالقراءة.</li>
+    <li>صِل الحِمل <span class="m">2.2 kΩ</span> على الخرج وسجّل الجهد الجديد، وفسّر الانخفاض.</li>
+    <li><b>مقسّم التيار:</b> صِل R₁ وR₂ على التوازي مع المصدر، وقِس <span class="m">I<sub>T</sub></span> و<span class="m">I₁</span> و<span class="m">I₂</span>.</li>
+    <li>احسب <span class="m">I₁ = I<sub>T</sub> · R₂/(R₁ + R₂)</span> وقارنه بالقراءة.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>لماذا انخفض جهد الخرج عند توصيل الحِمل؟
+      <details><summary>إجابة مقترحة</summary><p>لأن الحِمل على التوازي مع R₂ يقلل المقاومة السفلية المكافئة، فتقل حصتها من الجهد.</p></details></li>
+    <li>كيف تقلل أثر التحميل في التصميم؟
+      <details><summary>إجابة مقترحة</summary><p>نختار R₁ وR₂ صغيرتين مقارنة بالحِمل (الحِمل ≥ 10 × R₂)، مع الانتباه إلى أن ذلك يزيد تيار المقسّم والقدرة المستهلكة.</p></details></li>
+    <li>في مقسّم التيار، لماذا مر التيار الأكبر في المقاومة الأصغر؟
+      <details><summary>إجابة مقترحة</summary><p>لأن الجهد واحد على الفرعين، فالتيار <span class="m">V/R</span> أكبر حيث المقاومة أصغر.</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر: «مقسم الجهد والتيار وتحقيقها عملياً» (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Sec. 5.7, 6.6, 7.6 (loaded voltage dividers).</li>
+  </ol>
+</section>
+</div>

@@ -1,0 +1,67 @@
+<!--{"title":"التجربة 7: دائرة بمصدرين — نظرية التراكب ونتائج طرق التحليل","desc":"معمل افتراضي: إطفاء كل مصدر واستبداله بقصر، قياس تيار الفرع المشترك في كل حالة، والتحقق من نظرية التراكب ومن نتائج طريقتي الحلقات والعقد.","section":"labs","id":"lab-07","scripts":["calc","circuit","widgets","sims"]}-->
+{{LAB_HEADER}}
+
+<section class="block reveal" id="tools">
+  <h2 class="block-title">{{icon:tool}}الأدوات والأجهزة</h2>
+  <ul>
+    <li>مصدرا جهد مستمر (أو مصدر قدرة بمخرجين مستقلين).</li>
+    <li>ملتيميتر رقمي.</li>
+    <li>مقاومات: <span class="m">R₁ = 1 kΩ</span>، <span class="m">R₂ = 2.2 kΩ</span>، <span class="m">R₃ = 1 kΩ</span>.</li>
+    <li>سلك توصيل قصير لاستبدال المصدر عند إطفائه، ولوحة توصيل.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="safety">
+  <h2 class="block-title">{{icon:shield}}بطاقة السلامة</h2>
+  <div class="callout safety">{{icon:shield}}<ul>
+    <li><b>لا تقصر طرفي مصدر وهو موصول ومشغّل!</b> «إطفاء المصدر» يعني: افصله من الدائرة أولاً، ثم ضع سلكاً مكانه بين النقطتين.</li>
+    <li>انتبه لقطبية كل مصدر كما في المخطط، فعكس القطبية يغيّر النتائج.</li>
+    <li>افصل المصدرين قبل أي تعديل في التوصيلات.</li>
+  </ul></div>
+</section>
+
+<section class="block reveal" id="diagram">
+  <h2 class="block-title">{{icon:map}}مخطط التوصيل</h2>
+  <figure class="figure"><div data-diagram></div><figcaption>نفس تركيب الدائرة المرجعية في الوحدتين 6 و7 بقيم معملية.</figcaption></figure>
+</section>
+
+<section class="block tryit reveal" id="sim">
+  <h2 class="block-title">{{icon:flask}}المحاكاة التفاعلية</h2>
+  <p>أطفئ أي مصدر بالمفتاح: يختفي ويحل محله خط قصر أحمر. القراءات الموجبة تعني أن التيار في الاتجاه المرجعي المكتوب.</p>
+  <div data-sim="superposition"></div>
+  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <div data-readings></div>
+</section>
+
+<section class="block reveal" id="steps">
+  <h2 class="block-title">{{icon:steps}}خطوات التنفيذ</h2>
+  <ol>
+    <li>صِل الدائرة بالمصدرين (<span class="m">E₁ = 12 V</span>، <span class="m">E₂ = 3 V</span>) وقِس <span class="m">I₃</span> و<span class="m">V<sub>A</sub></span>.</li>
+    <li>احسب نفس القيم نظرياً بطريقة العقد (الوحدة 6) بالقيم الاسمية، وقارن.</li>
+    <li>أطفئ <span class="m">E₂</span> (افصله وضع قصراً مكانه)، وقِس <span class="m">I₃′</span>.</li>
+    <li>أعد <span class="m">E₂</span> وأطفئ <span class="m">E₁</span>، وقِس <span class="m">I₃″</span>.</li>
+    <li>تحقق: <span class="m">I₃′ + I₃″ = I₃</span>.</li>
+    <li>(إضافي) احسب قدرة R₃ في الحالات الثلاث وتأكد أن القدرات <b>لا</b> تُجمع.</li>
+  </ol>
+</section>
+
+<section class="block reveal" id="analysis">
+  <h2 class="block-title">{{icon:target}}تحليل النتائج وأسئلة المناقشة</h2>
+  <ol>
+    <li>هل تحقق التراكب؟ وما شرط تطبيقه؟
+      <details><summary>إجابة مقترحة</summary><p>نعم. شرطه أن تكون الدائرة خطية (مقاومات ثابتة ومصادر مستقلة).</p></details></li>
+    <li>إذا ظهر تيار سالب لأحد الفروع، فماذا يعني؟
+      <details><summary>إجابة مقترحة</summary><p>أن اتجاهه الفعلي عكس الاتجاه المرجعي المكتوب. في التجربة قد يكون <span class="m">I₂</span> سالباً، أي أن E₂ يعطي تياراً بدل أن يستقبله.</p></details></li>
+    <li>قارن النتائج المقيسة بنتائج الحلقات والعقد. ما سبب الفروق الصغيرة؟
+      <details><summary>إجابة مقترحة</summary><p>الحسابات تستخدم القيم الاسمية للمقاومات، بينما القيم الفعلية تختلف ضمن السماحية.</p></details></li>
+  </ol>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title">{{icon:source}}المصادر</h2>
+  <ol>
+    <li>{{PLAN_TITLE}} — وصف المقرر: «نظريات وطرق تحليل الدوائر الكهربائية ويتأكد من تحقيقها عملياً» (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 8–9.</li>
+  </ol>
+</section>
+</div>

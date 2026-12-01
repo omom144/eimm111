@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة 1: المفاهيم الأساسية والكميات الكهربائية | هندسة كهربائية (1)</title>
+<meta name="description" content="الشحنة والتيار والجهد والمقاومة والمواصلة، ومقاومة الموصل R=ρL/A، والبادئات، وكود ألوان المقاومات — مع أمثلة محلولة ومحاكاة تفاعلية.">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="الوحدة 1: المفاهيم الأساسية والكميات الكهربائية | هندسة كهربائية (1)">
+<meta property="og:description" content="الشحنة والتيار والجهد والمقاومة والمواصلة، ومقاومة الموصل R=ρL/A، والبادئات، وكود ألوان المقاومات — مع أمثلة محلولة ومحاكاة تفاعلية.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
+</head>
+<body class="page-units" data-root="../" data-page="unit-01">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html" aria-label="الصفحة الرئيسية — هندسة كهربائية (1)">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="10" class="logo-bg"/><path d="M8 20h6M26 20h6" class="logo-wire"/><rect x="14" y="16" width="12" height="8" rx="1" class="logo-res"/><circle cx="8" cy="20" r="2.2" class="logo-node"/><circle cx="32" cy="20" r="2.2" class="logo-node"/></svg>
+      <span class="brand-text"><b>هندسة كهربائية (1)</b><small dir="ltr">EIMM 111</small></span>
+    </a>
+    <nav class="top-nav" aria-label="التنقل الرئيسي">
+      <a href="../plan.html">خريطة الخطة</a>
+      <a href="../index.html#units">الوحدات</a>
+      <a href="../index.html#labs">المعمل</a>
+      <a href="../tools.html">الحاسبات</a>
+      <a href="../ask.html">اسأل المدرّب</a>
+      <a href="../quiz.html">الاختبار</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الليلي/النهاري"><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn" type="button" data-menu-open aria-label="فتح القائمة" aria-controls="drawer" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="progress-line" aria-hidden="true"><span data-progress-line></span></div>
+</header>
+<div class="drawer-backdrop" data-menu-close hidden></div>
+<aside class="drawer" id="drawer" aria-label="القائمة الكاملة" hidden>
+  <div class="drawer-head"><b>القائمة</b><button class="icon-btn" type="button" data-menu-close aria-label="إغلاق القائمة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="drawer-nav"><a href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="../plan.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>خريطة الخطة</span></a><a href="../index.html#units"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg><span>الوحدات</span></a><a href="../index.html#labs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg><span>المعمل الافتراضي</span></a><a href="../tools.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8.5 14h.01M12 14h.01M15.5 14h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>الحاسبات</span></a><a href="../ask.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12zM8 10.5h8M8 14h5"/></svg><span>اسأل المدرّب</span></a><a href="../quiz.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>الاختبار الشامل</span></a><a href="../safety.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg><span>السلامة</span></a><a href="../glossary.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>المصطلحات</span></a><a href="../ai.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>الذكاء الاصطناعي</span></a><a href="../about.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16v-5M12 8h.01"/></svg><span>عن المشروع</span></a></nav>
+  <h3 class="drawer-title">الوحدات النظرية</h3>
+  <nav class="drawer-list"><a href="../units/unit-01.html"><b>1</b>المفاهيم الأساسية والكميات الكهربائية</a><a href="../units/unit-02.html"><b>2</b>قانون أوم</a><a href="../units/unit-03.html"><b>3</b>قوانين كيرشوف وتوصيل المقاومات</a><a href="../units/unit-04.html"><b>4</b>قوانين القدرة والطاقة الكهربائية</a><a href="../units/unit-05.html"><b>5</b>مقسّم الجهد ومقسّم التيار</a><a href="../units/unit-06.html"><b>6</b>طرق تحليل الدوائر الكهربائية</a><a href="../units/unit-07.html"><b>7</b>نظريات الدوائر الكهربائية</a></nav>
+  <h3 class="drawer-title">التجارب العملية</h3>
+  <nav class="drawer-list"><a href="../lab/lab-01.html"><b>1</b>القياسات الكهربائية بالملتيميتر وقراءة كود الألوان</a><a href="../lab/lab-02.html"><b>2</b>التحقق العملي من قانون أوم</a><a href="../lab/lab-03.html"><b>3</b>توصيل المقاومات على التوالي والتوازي والمختلط</a><a href="../lab/lab-04.html"><b>4</b>التحقق العملي من قانوني كيرشوف للتيار والجهد</a><a href="../lab/lab-05.html"><b>5</b>قياس القدرة الكهربائية والتحقق من قوانينها</a><a href="../lab/lab-06.html"><b>6</b>مقسّم الجهد ومقسّم التيار</a><a href="../lab/lab-07.html"><b>7</b>دائرة بمصدرين: نظرية التراكب ونتائج طرق التحليل</a><a href="../lab/lab-08.html"><b>8</b>نظرية ثفنن ونورتن ونقل أقصى قدرة</a></nav>
+</aside>
+<nav class="tabbar" aria-label="تنقل سريع"><a href="../index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></a><a href="../index.html#units"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg><span>الوحدات</span></a><a href="../index.html#labs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg><span>المعمل</span></a><a href="../ask.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12zM8 10.5h8M8 14h5"/></svg><span>اسأل</span></a><a href="../quiz.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg><span>اختبر</span></a></nav>
+<main id="main" tabindex="-1">
+<section class="page-hero unit-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#units">الوحدات</a><span>/</span><span aria-current="page">الوحدة 1</span></nav>
+    <p class="eyebrow">الوحدة 1 من 7 · نظري</p>
+    <h1>المفاهيم الأساسية والكميات الكهربائية</h1>
+    <p class="plan-quote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>من وصف المقرر في الخطة: «التعرف على المفاهيم الأساسية في الكهرباء والكميات الكهربائية»</span></p>
+    <div class="chips"><a class="chip chip-lab" href="../lab/lab-01.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>تجربة 1: الملتيميتر وكود الألوان</a></div>
+  </div>
+</section>
+<div class="wrap content">
+<section class="block reveal" id="objectives">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>أهداف الوحدة</h2>
+  <p class="muted small">صيغت الأهداف بمعنى وصف المقرر في الخطة التدريبية (ص 9).</p>
+  <ol class="objectives"><li>يميّز بين الموصلات والعوازل وأشباه الموصلات من حيث سهولة حركة الشحنات.</li><li>يعرّف الشحنة والتيار والجهد والمقاومة والموصلية، ويذكر رمز ووحدة كل كمية في النظام الدولي SI.</li><li>يحسب التيار من الشحنة والزمن، والجهد من الطاقة والشحنة.</li><li>يحسب مقاومة موصل من مقاوميته وطوله ومساحة مقطعه.</li><li>يحوّل بين الوحدات باستخدام البادئات (µ ،m ،k ،M).</li><li>يقرأ قيمة المقاومة وسماحيتها من كود الألوان.</li></ol>
+</section>
+
+<section class="block reveal" id="explain">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الشرح</h2>
+
+  <h3>1) من أين تأتي الكهرباء؟ تركيب المادة</h3>
+  <p>تتكوّن الذرة من نواة موجبة (بروتونات ونيوترونات) تدور حولها <b>إلكترونات سالبة</b>. الإلكترونات في المدار الخارجي (إلكترونات التكافؤ) هي المسؤولة عن السلوك الكهربائي للمادة:</p>
+  <ul>
+    <li><b>الموصلات</b> مثل النحاس والألومنيوم: إلكترونها الخارجي ضعيف الارتباط بالنواة، فيتحرك بحرية بين الذرات (إلكترونات حرة)، ولذلك تسمح بمرور التيار بسهولة.</li>
+    <li><b>العوازل</b> مثل المطاط والبلاستيك والزجاج: إلكتروناتها مرتبطة بقوة، فلا تسمح بمرور تيار يُذكر في الظروف العادية.</li>
+    <li><b>أشباه الموصلات</b> مثل السيليكون: موصليتها بين الموصلات والعوازل، وهي أساس العناصر الإلكترونية التي ستدرسها لاحقاً.</li>
+  </ul>
+
+  <h3>2) الشحنة الكهربائية <span class="m"><var>Q</var></span></h3>
+  <p>الشحنة خاصية أساسية للمادة، ووحدتها <b>الكولوم (C)</b>. شحنة الإلكترون الواحد مقدارها <span class="m">1.602 × 10<sup>−19</sup> C</span> (سالبة)، أي أن الكولوم الواحد يعادل تقريباً <span class="m">6.24 × 10<sup>18</sup></span> إلكتروناً.</p>
+
+  <h3>3) التيار الكهربائي <span class="m c-i"><var>I</var></span></h3>
+  <p>التيار هو <b>معدّل مرور الشحنة</b> عبر مقطع الموصل، ووحدته <b>الأمبير (A)</b>. عندما يمر كولوم واحد في ثانية واحدة يكون التيار أمبيراً واحداً: <span class="m">1 A = 1 C/s</span>.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 600 170" class="ckt" role="img" aria-label="موصل تتحرك فيه الإلكترونات من الطرف السالب إلى الموجب بينما التيار الاصطلاحي من الموجب إلى السالب">
+      <rect x="70" y="60" width="460" height="50" rx="25" fill="color-mix(in srgb, var(--brand) 22%, var(--surface))" stroke="var(--brand)" stroke-width="2"/>
+      <g fill="#60a5fa"><circle cx="120" cy="78" r="5"/><circle cx="175" cy="94" r="5"/><circle cx="230" cy="76" r="5"/><circle cx="285" cy="95" r="5"/><circle cx="340" cy="79" r="5"/><circle cx="395" cy="93" r="5"/><circle cx="450" cy="77" r="5"/><circle cx="495" cy="92" r="5"/></g>
+      <text x="40" y="92" class="lbl v" font-size="26">+</text>
+      <text x="560" y="92" class="lbl" font-size="26">−</text>
+      <path d="M180 38 H420" stroke="var(--i)" stroke-width="3" marker-end="url(#ar-i)"/>
+      <text x="300" y="28" class="lbl i">التيار الاصطلاحي: من + إلى −</text>
+      <path d="M420 136 H180" stroke="#60a5fa" stroke-width="3" marker-end="url(#ar-e)"/>
+      <text x="300" y="160" class="lbl" fill="#60a5fa" style="fill:#60a5fa">حركة الإلكترونات: من − إلى +</text>
+      <defs>
+        <marker id="ar-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--i)"/></marker>
+        <marker id="ar-e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#60a5fa"/></marker>
+      </defs>
+    </svg>
+    <figcaption>نعتمد في المقرر <b>الاتجاه الاصطلاحي</b> للتيار (من الطرف الموجب إلى السالب خارج المصدر)، وهو عكس اتجاه حركة الإلكترونات الفعلية.</figcaption>
+  </figure>
+
+  <h3>4) الجهد الكهربائي (فرق الجهد) <span class="m c-v"><var>V</var></span></h3>
+  <p>الجهد هو <b>الطاقة اللازمة لنقل وحدة الشحنة</b> بين نقطتين، ووحدته <b>الفولت (V)</b>: <span class="m">1 V = 1 J/C</span>. الجهد يُقاس دائماً <b>بين نقطتين</b>، ولذلك يُسمّى «فرق الجهد». المصدر (البطارية أو مصدر القدرة) يوفّر <b>القوة الدافعة الكهربائية</b> التي تدفع الشحنات في الدائرة.</p>
+
+  <h3>5) المقاومة <span class="m c-r"><var>R</var></span> والمواصلة <span class="m"><var>G</var></span></h3>
+  <p>المقاومة هي <b>معارضة المادة لمرور التيار</b>، ووحدتها <b>الأوم (Ω)</b>. تعتمد مقاومة موصل منتظم على أربعة عوامل:</p>
+  <ul>
+    <li><b>نوع المادة</b>: يعبَّر عنه بالمقاومية <span class="m"><var>ρ</var></span> (رو) بوحدة <span class="m">Ω·m</span>. للنحاس عند 20°C تقريباً <span class="m">1.72 × 10<sup>−8</sup> Ω·m</span>، وللألومنيوم <span class="m">2.83 × 10<sup>−8</sup> Ω·m</span>.</li>
+    <li><b>الطول</b> <span class="m"><var>L</var></span>: تتناسب المقاومة طردياً مع الطول.</li>
+    <li><b>مساحة المقطع</b> <span class="m"><var>A</var></span>: تتناسب المقاومة عكسياً مع المساحة، فالسلك الأسمك مقاومته أقل.</li>
+    <li><b>درجة الحرارة</b>: مقاومة الفلزات (المعادن) تزداد بارتفاع درجة الحرارة.</li>
+  </ul>
+  <p>أما <b>المواصلة</b> (Conductance) فهي مقلوب المقاومة، أي مقياس لسهولة مرور التيار، ووحدتها <b>السيمنز (S)</b>.</p>
+
+  <h3>6) التيار المستمر والتيار المتردد</h3>
+  <p><b>التيار المستمر (DC)</b> ثابت الاتجاه، ومصادره البطاريات ومصادر القدرة المستمرة في المعمل، وهو موضوع هذا المقرر كله. أما <b>التيار المتردد (AC)</b> فيعكس اتجاهه دورياً، وتدرسه في مقرر «هندسة كهربائية (2)».</p>
+
+  <h3>7) البادئات في النظام الدولي SI</h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>البادئة</th><th>الرمز</th><th>المعامل</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><td>ميجا</td><td class="n"><span class="m">M</span></td><td><span class="m">10<sup>6</sup></span></td><td><span class="m">2.2 MΩ = 2 200 000 Ω</span></td></tr>
+      <tr><td>كيلو</td><td class="n"><span class="m">k</span></td><td><span class="m">10<sup>3</sup></span></td><td><span class="m">4.7 kΩ = 4700 Ω</span></td></tr>
+      <tr><td>ملّي</td><td class="n"><span class="m">m</span></td><td><span class="m">10<sup>−3</sup></span></td><td><span class="m">25 mA = 0.025 A</span></td></tr>
+      <tr><td>ميكرو</td><td class="n"><span class="m">µ</span></td><td><span class="m">10<sup>−6</sup></span></td><td><span class="m">50 µA = 0.000 05 A</span></td></tr>
+      <tr><td>نانو</td><td class="n"><span class="m">n</span></td><td><span class="m">10<sup>−9</sup></span></td><td><span class="m">100 nA = 10<sup>−7</sup> A</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8) كود ألوان المقاومات</h3>
+  <p>تُكتب قيمة المقاومة الصغيرة على شكل حلقات ملوّنة. في المقاومة ذات <b>الأربع حلقات</b>: الحلقتان الأولى والثانية رقمان، والثالثة <b>المضاعف</b> (عدد الأصفار)، والرابعة <b>السماحية</b> (نسبة الخطأ المسموح). تُقرأ من الطرف الأقرب للحلقات، وحلقة السماحية (غالباً ذهبية أو فضية) تكون في الطرف الآخر.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>اللون</th><th class="n">الرقم</th><th>المضاعف</th><th>السماحية</th></tr></thead>
+    <tbody>
+      <tr><td><i class="swatch" style="background:#111"></i>أسود</td><td class="n">0</td><td><span class="m">×1</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#7b3f12"></i>بني</td><td class="n">1</td><td><span class="m">×10</span></td><td><span class="m">±1%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#d42020"></i>أحمر</td><td class="n">2</td><td><span class="m">×100</span></td><td><span class="m">±2%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#f07a12"></i>برتقالي</td><td class="n">3</td><td><span class="m">×1 k</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#f4d20c"></i>أصفر</td><td class="n">4</td><td><span class="m">×10 k</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#1f9d3a"></i>أخضر</td><td class="n">5</td><td><span class="m">×100 k</span></td><td><span class="m">±0.5%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#1f5fd6"></i>أزرق</td><td class="n">6</td><td><span class="m">×1 M</span></td><td><span class="m">±0.25%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#7b3fd0"></i>بنفسجي</td><td class="n">7</td><td><span class="m">×10 M</span></td><td><span class="m">±0.1%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#8a8a8a"></i>رمادي</td><td class="n">8</td><td><span class="m">×100 M</span></td><td><span class="m">±0.05%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#f5f5f5"></i>أبيض</td><td class="n">9</td><td><span class="m">×1 G</span></td><td>—</td></tr>
+      <tr><td><i class="swatch" style="background:#c9a43a"></i>ذهبي</td><td class="n">—</td><td><span class="m">×0.1</span></td><td><span class="m">±5%</span></td></tr>
+      <tr><td><i class="swatch" style="background:#b8bcc4"></i>فضي</td><td class="n">—</td><td><span class="m">×0.01</span></td><td><span class="m">±10%</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">جرّب قراءة أي مقاومة بنفسك في <a href="../tools.html#color">حاسبة كود الألوان</a> أو في <a href="../lab/lab-01.html">التجربة 1</a>.</p>
+</section>
+
+<section class="block reveal" id="equations">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8.5 14h.01M12 14h.01M15.5 14h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>المعادلات</h2>
+  <div class="eq-grid">
+    <div class="eq-card"><div class="eq"><var class="c-i">I</var><span class="op">=</span><span class="frac"><span><var>Q</var></span><span><var>t</var></span></span></div>
+      <dl><dt>I</dt><dd>التيار — أمبير (A)</dd><dt>Q</dt><dd>الشحنة — كولوم (C)</dd><dt>t</dt><dd>الزمن — ثانية (s)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var class="c-v">V</var><span class="op">=</span><span class="frac"><span><var>W</var></span><span><var>Q</var></span></span></div>
+      <dl><dt>V</dt><dd>الجهد — فولت (V)</dd><dt>W</dt><dd>الطاقة — جول (J)</dd><dt>Q</dt><dd>الشحنة — كولوم (C)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var class="c-r">R</var><span class="op">=</span><span class="frac"><span><var>ρ</var> <var>L</var></span><span><var>A</var></span></span></div>
+      <dl><dt>R</dt><dd>مقاومة الموصل — أوم (Ω)</dd><dt>ρ</dt><dd>المقاومية — أوم·متر (Ω·m)</dd><dt>L</dt><dd>الطول — متر (m)</dd><dt>A</dt><dd>مساحة المقطع — متر مربع (m²)</dd></dl></div>
+    <div class="eq-card"><div class="eq"><var>G</var><span class="op">=</span><span class="frac"><span>1</span><span><var class="c-r">R</var></span></span></div>
+      <dl><dt>G</dt><dd>المواصلة — سيمنز (S)</dd><dt>R</dt><dd>المقاومة — أوم (Ω)</dd></dl></div>
+  </div>
+</section>
+
+<section class="block reveal" id="examples">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>أمثلة محلولة خطوة بخطوة</h2>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 1</span>حساب التيار من الشحنة</div>
+    <p>تمر شحنة مقدارها <span class="m">12 C</span> عبر مقطع سلك خلال <span class="m">4 s</span>. احسب التيار.</p>
+    <ol class="steps">
+      <li>المعطيات: <span class="m"><var>Q</var> = 12 C</span>، <span class="m"><var>t</var> = 4 s</span>. المطلوب: <span class="m"><var>I</var></span>.</li>
+      <li>القانون: <span class="m"><var>I</var> = <var>Q</var> / <var>t</var></span></li>
+      <li>التعويض: <span class="m"><var>I</var> = 12 / 4</span></li>
+      <li class="final">النتيجة: <span class="m c-i"><var>I</var> = 3 A</span></li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 2</span>الشحنة وعدد الإلكترونات</div>
+    <p>يمر تيار شدته <span class="m">0.5 A</span> لمدة دقيقتين. احسب الشحنة المارّة وعدد الإلكترونات المكافئ لها.</p>
+    <ol class="steps">
+      <li>حوّل الزمن إلى ثوانٍ: <span class="m"><var>t</var> = 2 × 60 = 120 s</span></li>
+      <li><span class="m"><var>Q</var> = <var>I</var> × <var>t</var> = 0.5 × 120 = 60 C</span></li>
+      <li>عدد الإلكترونات = الشحنة ÷ شحنة الإلكترون: <span class="m"><var>n</var> = 60 / (1.602 × 10<sup>−19</sup>)</span></li>
+      <li class="final"><span class="m"><var>Q</var> = 60 C</span>، و <span class="m"><var>n</var> ≈ 3.75 × 10<sup>20</sup></span> إلكترون</li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 3</span>الجهد من الطاقة</div>
+    <p>يبذل مصدر طاقة مقدارها <span class="m">60 J</span> لنقل شحنة <span class="m">5 C</span> عبر دائرة. ما جهد المصدر؟</p>
+    <ol class="steps">
+      <li>القانون: <span class="m"><var>V</var> = <var>W</var> / <var>Q</var></span></li>
+      <li>التعويض: <span class="m"><var>V</var> = 60 / 5</span></li>
+      <li class="final"><span class="m c-v"><var>V</var> = 12 V</span></li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 4</span>مقاومة سلك نحاسي</div>
+    <p>سلك نحاس طوله <span class="m">100 m</span> ومساحة مقطعه <span class="m">1.5 mm²</span>. احسب مقاومته عند 20°C علماً بأن <span class="m"><var>ρ</var> = 1.72 × 10<sup>−8</sup> Ω·m</span>.</p>
+    <ol class="steps">
+      <li>حوّل المساحة إلى m²: <span class="m">1 mm² = 10<sup>−6</sup> m²</span>، إذن <span class="m"><var>A</var> = 1.5 × 10<sup>−6</sup> m²</span></li>
+      <li>القانون: <span class="m"><var>R</var> = <var>ρ</var> <var>L</var> / <var>A</var></span></li>
+      <li>التعويض: <span class="m"><var>R</var> = (1.72 × 10<sup>−8</sup> × 100) / (1.5 × 10<sup>−6</sup>)</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> ≈ 1.15 Ω</span>. لاحظ: لو نسيت تحويل mm² لظهر الناتج أصغر بمليون مرة.</li>
+    </ol>
+  </div>
+
+  <div class="example stepper">
+    <div class="example-head"><span class="tag">مثال 5</span>قراءة كود الألوان</div>
+    <p>مقاومة حلقاتها: أصفر، بنفسجي، أحمر، ذهبي. ما قيمتها ومدى قيمتها الفعلية المقبولة؟</p>
+    <ol class="steps">
+      <li>الرقمان: أصفر = 4، بنفسجي = 7، أي <span class="m">47</span></li>
+      <li>المضاعف: أحمر = <span class="m">×100</span>، إذن <span class="m">47 × 100 = 4700 Ω = 4.7 kΩ</span></li>
+      <li>السماحية: ذهبي = <span class="m">±5%</span>، أي <span class="m">±235 Ω</span></li>
+      <li class="final">القيمة <span class="m c-r">4.7 kΩ ± 5%</span>، والقيمة المقيسة المقبولة بين <span class="m">4465 Ω</span> و <span class="m">4935 Ω</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block tryit reveal" id="tryit">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>جرّب بنفسك: الشحنة والزمن والتيار</h2>
+  <p>غيّر كمية الشحنة المارّة والزمن، ولاحظ كيف تتغير شدة التيار وسرعة حركة الشحنات في السلك.</p>
+  <div data-widget="charge"></div>
+</section>
+
+<section class="block reveal" id="mistakes">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg>أخطاء شائعة</h2>
+  <ul class="mistakes">
+    <li><b>الخلط بين الاتجاهين:</b> التيار الاصطلاحي من + إلى − خارج المصدر، والإلكترونات تتحرك بعكسه. الحسابات لا تتأثر، لكن الرسم والإشارات يجب أن تكون متسقة.</li>
+    <li><b>نسيان تحويل الوحدات:</b> <span class="m">1 mm² = 10<sup>−6</sup> m²</span> وليس <span class="m">10<sup>−3</sup></span>، و<span class="m">1 min = 60 s</span>.</li>
+    <li><b>الخلط بين m و M:</b> <span class="m">1 mΩ</span> (ملّي) أصغر من <span class="m">1 MΩ</span> (ميجا) بمليار مرة.</li>
+    <li><b>اعتبار الجهد قيمة عند نقطة واحدة:</b> الجهد فرق بين نقطتين دائماً، حتى لو كانت إحداهما الأرضي المرجعي.</li>
+    <li><b>قراءة كود الألوان بالمقلوب:</b> لا تبدأ أبداً بالحلقة الذهبية أو الفضية، فهما لا تمثلان أرقاماً.</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="quiz">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>اختبر نفسك (5 أسئلة)</h2>
+  <div data-quiz="unit-01"></div>
+</section>
+
+<section class="block reveal sources" id="sources">
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h11l5 5v11H4zM15 4v5h5M8 13h8M8 17h5"/></svg>المصادر</h2>
+  <ol>
+    <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف مقرر هندسة كهربائية (1) (ص 9).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 2 (Voltage and Current) &amp; Ch. 3 (Resistance).</li>
+    <li dir="ltr">BIPM. <i>The International System of Units (SI Brochure)</i>, 9th ed., 2019 — elementary charge and SI prefixes.</li>
+    <li dir="ltr">IEC 60028. <i>International standard of resistance for copper</i> — ρ = 1/58 Ω·mm²/m ≈ 1.7241 × 10⁻⁸ Ω·m at 20 °C.</li>
+    <li dir="ltr">IEC 60062. <i>Marking codes for resistors and capacitors</i> — resistor colour code.</li>
+  </ol>
+</section>
+</div>
+</main>
+<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><span></span><a class="pn pn-next" href="../units/unit-02.html"><span><small>الوحدة التالية</small>قانون أوم</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand footer-brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="37" rx="10" class="logo-bg"/><path d="M8 20h6M26 20h6" class="logo-wire"/><rect x="14" y="16" width="12" height="8" rx="1" class="logo-res"/><circle cx="8" cy="20" r="2.2" class="logo-node"/><circle cx="32" cy="20" r="2.2" class="logo-node"/></svg><span class="brand-text"><b>هندسة كهربائية (1)</b><small dir="ltr">EIMM 111 · 111 اجدق</small></span></div>
+      <p class="muted">موقع تعليمي تفاعلي لمقرر هندسة كهربائية (1) — تخصص تقنية الإلكترونيات وأنظمة التحكم، قسم التقنية الإلكترونية. المحتوى مبني على وصف المقرر في الخطة التدريبية المعتمدة.</p>
+    </div>
+    <div>
+      <h3>إعداد المتدرب</h3>
+      <ul class="kv">
+        <li><span>الاسم</span><b><span class="pending">[الاسم الكامل]</span></b></li>
+        <li><span>الرقم التدريبي</span><b dir="ltr"><span class="pending">[الرقم التدريبي]</span></b></li>
+        <li><span>الكلية</span><b>الكلية التقنية بالطائف</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3>روابط</h3>
+      <ul class="footer-links">
+        <li><a href="../plan.html">خريطة تغطية الخطة</a></li>
+        <li><a href="../ai.html">كيف بُني الموقع بالذكاء الاصطناعي</a></li>
+        <li><a href="../safety.html">السلامة الكهربائية</a></li>
+        <li><a href="../about.html">عن المشروع والمصادر</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-note">مسابقة التقنية الإلكترونية التخصصية — المؤسسة العامة للتدريب التقني والمهني — 1448هـ</div>
+</footer>
+<script src="../assets/vendor/anime.umd.min.js" defer></script>
+<script src="../assets/vendor/motion.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/calc.js" defer></script>
+<script src="../assets/js/circuit.js" defer></script>
+<script src="../assets/js/widgets.js" defer></script>
+<script src="../assets/data/quiz.js" defer></script>
+<script src="../assets/js/quiz.js" defer></script>
+</body>
+</html>
