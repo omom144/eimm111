@@ -108,7 +108,7 @@ export const S5Lab: React.FC<{ dur: number; climax: number }> = ({ dur, climax }
         </g>
       </svg>
       {/* meter LCD + slider */}
-      <div style={{ position: "absolute", top: 1420, right: 96, left: 96, display: "flex", gap: 28, alignItems: "center", opacity: 1 - banner, ...rise(f, 26) }}>
+      <div style={{ position: "absolute", top: 1420, right: 96, left: 96, display: "flex", gap: 28, alignItems: "center", ...rise(f, 26), opacity: tw(f, 26, 40) * (shorted ? 1 - tw(f, climax, climax + 5) : 1) }}>
         <div dir="ltr" style={{ padding: "18px 30px", borderRadius: 18, background: C.lcd_bg, border: `3px solid ${C.line_strong}`, fontFamily: MONO, fontSize: 52, fontWeight: 700, color: C.lcd_text, minWidth: 380, textAlign: "center" }}>
           {par > 0.5 && f >= climax && !fixed ? "OL" : `I = ${mA.toFixed(2)} mA`}
         </div>
@@ -121,7 +121,7 @@ export const S5Lab: React.FC<{ dur: number; climax: number }> = ({ dur, climax }
         </div>
       </div>
       {/* warning banner (real text from lab-01) */}
-      <div style={{ position: "absolute", top: 1420, right: 96, left: 96, padding: "28px 36px", ...card, background: "#2a0d12f2", borderColor: C.bad, opacity: banner, transform: `translateY(${(1 - banner) * 60}px)` }}>
+      <div style={{ position: "absolute", top: 1420, right: 96, left: 96, padding: "28px 36px", ...card, background: "#2a0d12", borderColor: C.bad, opacity: banner, transform: `translateY(${(1 - banner) * 60}px)` }}>
         <div style={{ fontSize: 50, fontWeight: 700, color: C.bad }}>⚠ خطأ خطير</div>
         <div style={{ fontSize: 38, color: C.text, marginTop: 8, lineHeight: 1.5 }}>الأميتر على التوازي يعمل كـ<b>قصر</b>، ويحرق مصهر الجهاز.</div>
         <div style={{ fontSize: 34, color: C.text_2, marginTop: 6 }}>افصل فوراً، ووصّل الأميتر على التوالي.</div>
@@ -150,7 +150,7 @@ export const S6Ask: React.FC<{ dur: number; typeStart: number; typeEnd: number }
     <AbsoluteFill style={{ fontFamily: FONT, direction: "rtl", opacity: sceneFade(f, dur) }}>
       <Title f={f} kicker="مساعد ذكي داخل الموقع" title={<>اسأل <span style={{ color: C.brand }}>المدرّب</span></>} />
       <div style={{ position: "absolute", top: 205, left: 96, padding: "10px 24px", borderRadius: 999, border: `2px solid ${C.ok}`, color: C.ok, fontSize: 30, fontWeight: 700, opacity: tw(f, 10, 20) * offline }}>يعمل دون إنترنت</div>
-      <div style={{ position: "absolute", top: 400, bottom: 230, right: 96, left: 96, ...card, padding: 36, display: "flex", flexDirection: "column", gap: 26, ...rise(f, 4, 50) }}>
+      <div style={{ position: "absolute", top: 400, bottom: 360, right: 96, left: 96, ...card, padding: 36, display: "flex", flexDirection: "column", gap: 26, ...rise(f, 4, 50) }}>
         {sent && (
           <div style={{ alignSelf: "flex-start", maxWidth: "88%", padding: "22px 30px", borderRadius: "30px 30px 30px 8px", background: `${C.brand}26`, border: `2px solid ${C.brand}66`, color: C.text, fontSize: 40, ...pop(f, typeEnd + 6, 10) }}>{q}</div>
         )}
@@ -164,7 +164,7 @@ export const S6Ask: React.FC<{ dur: number; typeStart: number; typeEnd: number }
             <div style={{ fontSize: 36, color: C.text_2, ...rise(f, ans + 2, 16) }}>حسب قانون أوم:</div>
             <Eq size={52} style={{ marginTop: 14, ...rise(f, ans + 10, 16) }}><span style={{ color: I }}>I</span> = <span style={{ color: V }}>V</span> ÷ <span style={{ color: R }}>R</span></Eq>
             <Eq size={52} style={{ marginTop: 10, ...rise(f, ans + 20, 16) }}><span style={{ color: I }}>I</span> = <span style={{ color: V }}>12 V</span> ÷ <span style={{ color: R }}>4 Ω</span></Eq>
-            <Eq size={92} style={{ marginTop: 20, color: I, textShadow: `0 0 30px ${I}66`, display: "inline-block", ...pop(f, ans + 34, 16) }}>{FACTS.ask_demo.answer}</Eq>
+            <Eq size={92} style={{ marginTop: 20, color: I, textShadow: `0 0 30px ${I}66`, ...pop(f, ans + 34, 16), transformOrigin: "0% 50%" }}>{FACTS.ask_demo.answer}</Eq>
           </div>
         )}
         <div style={{ marginTop: "auto", display: "flex", gap: 18 }}>

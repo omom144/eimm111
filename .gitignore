@@ -11,3 +11,4 @@ video/remotion/out/
 video/remotion/public/audio/
 video/*.mp4
 video/remotion/build/
+video/remotion/.venv/

@@ -83,7 +83,8 @@ export const Charges: React.FC<{ d: string; t: number; count: number; color?: st
 
 export const drawPath = (d: string, progress: number) => {
   const { strokeDasharray, strokeDashoffset } = evolvePath(Math.max(0.0001, progress), d);
-  return { strokeDasharray, strokeDashoffset };
+  // hide the round-cap dot that would otherwise show before drawing starts
+  return { strokeDasharray, strokeDashoffset, strokeOpacity: progress > 0.002 ? 1 : 0 };
 };
 
 /* ---------- logo (built in reference-1 build order) ---------- */
@@ -97,7 +98,7 @@ export const Logo: React.FC<{ size: number; f: number; at?: number; glow?: numbe
       <rect width="64" height="64" rx="14" fill={C.bg_2} stroke={C.line_strong} strokeWidth={0.6} opacity={box} />
       <path d="M10 32h11" stroke={C.brand} strokeWidth="4" strokeLinecap="round" fill="none" {...drawPath("M21 32H10", lead)} />
       <path d="M43 32h11" stroke={C.brand} strokeWidth="4" strokeLinecap="round" fill="none" {...drawPath("M43 32h11", lead)} />
-      <rect x="21" y="25" width="22" height="14" rx="2" fill="none" stroke={Q.R_resistance} strokeWidth="3.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - body} />
+      <rect x="21" y="25" width="22" height="14" rx="2" fill="none" stroke={Q.R_resistance} strokeWidth="3.5" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - body} opacity={body > 0.01 ? 1 : 0} />
       <circle cx="10" cy="32" r={4 * term} fill={Q.I_current} />
       <circle cx="54" cy="32" r={4 * term} fill={Q.I_current} />
     </svg>
