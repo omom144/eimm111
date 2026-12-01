@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>التجربة 5: قياس القدرة الكهربائية والتحقق من قوانينها | هندسة كهربائية (1)</title>
-<meta name="description" content="معمل افتراضي: حساب القدرة من قراءات الجهد والتيار ومقارنة P = VI و I²R، ومراقبة القدرة المقننة للمقاومة حتى الاحتراق.">
+<title>التجربة 4: التحقق العملي من قانوني كيرشوف | هندسة كهربائية (1)</title>
+<meta name="description" content="معمل افتراضي: قياس تيارات الفروع وجهود العناصر في دائرة مختلطة والتحقق من قانون كيرشوف للتيار وللجهد.">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="التجربة 5: قياس القدرة الكهربائية والتحقق من قوانينها | هندسة كهربائية (1)">
-<meta property="og:description" content="معمل افتراضي: حساب القدرة من قراءات الجهد والتيار ومقارنة P = VI و I²R، ومراقبة القدرة المقننة للمقاومة حتى الاحتراق.">
+<meta property="og:title" content="التجربة 4: التحقق العملي من قانوني كيرشوف | هندسة كهربائية (1)">
+<meta property="og:description" content="معمل افتراضي: قياس تيارات الفروع وجهود العناصر في دائرة مختلطة والتحقق من قانون كيرشوف للتيار وللجهد.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/css/main.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
 </head>
-<body class="page-labs" data-root="../" data-page="lab-05">
+<body class="page-labs" data-root="../" data-page="lab-04">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -52,25 +52,25 @@
 <main id="main" tabindex="-1">
 <section class="page-hero lab-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#labs">المعمل</a><span>/</span><span aria-current="page">التجربة 5</span></nav>
-    <p class="eyebrow">التجربة 5 من 8 · عملي (معمل افتراضي)</p>
-    <h1>قياس القدرة الكهربائية والتحقق من قوانينها</h1>
-    <div class="chips"><a class="chip" href="../units/unit-04.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الوحدة 4: القدرة والطاقة</a></div>
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#labs">المعمل</a><span>/</span><span aria-current="page">التجربة 4</span></nav>
+    <p class="eyebrow">التجربة 4 من 8 · عملي (معمل افتراضي)</p>
+    <h1>التحقق العملي من قانوني كيرشوف للتيار والجهد</h1>
+    <div class="chips"><a class="chip" href="../units/unit-03.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الوحدة 3: كيرشوف والتوصيل</a></div>
   </div>
 </section>
 <div class="wrap content">
 <section class="block reveal" id="goal">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>هدف التجربة والجدارة</h2>
-  <p><b>الجدارة المستهدفة:</b> يحسب القدرة من قراءات الجهد والتيار ويقارن الصيغ الثلاث، ويلتزم بالقدرة المقننة للمقاومة.</p>
+  <p><b>الجدارة المستهدفة:</b> يقيس تيارات الفروع وجهود العناصر في دائرة مختلطة ويتحقق من قانوني كيرشوف.</p>
   <p class="muted small">الجدارة مشتقة من نص وصف المقرر: «وتحقيقها عملياً من خلال توصيل المقاومات بطرق مختلفة وعمل القياسات اللازمة».</p>
 </section>
 
 <section class="block reveal" id="tools">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>الأدوات والأجهزة</h2>
   <ul>
-    <li>مصدر قدرة مستمر متغير (0 – 15 V).</li>
-    <li>فولتميتر وأميتر (ملتيميتر رقمي).</li>
-    <li>مقاومات ¼ W: <span class="m">100 Ω</span>، <span class="m">220 Ω</span>، <span class="m">470 Ω</span>، <span class="m">1 kΩ</span>.</li>
+    <li>مصدر قدرة مستمر متغير.</li>
+    <li>ملتيميتر رقمي (أو ثلاثة أميترات وفولتميتر).</li>
+    <li>ثلاث مقاومات (افتراضياً <span class="m">1 kΩ</span>، <span class="m">2.2 kΩ</span>، <span class="m">4.7 kΩ</span>).</li>
     <li>لوحة توصيل وأسلاك.</li>
   </ul>
 </section>
@@ -78,21 +78,20 @@
 <section class="block reveal" id="safety">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg>بطاقة السلامة</h2>
   <div class="callout safety"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg><ul>
-    <li><b>احسب أقصى جهد آمن قبل التشغيل:</b> <span class="m">V<sub>max</sub> = √(P<sub>rated</sub> · R)</span>. مثلاً <span class="m">100 Ω</span> بقدرة ¼ W: <span class="m">5 V</span> فقط.</li>
-    <li>المقاومة التي تتجاوز قدرتها تسخن بشدة وقد تحرق الجلد أو تحترق وتطلق دخاناً. لا تلمسها، وافصل المصدر فوراً إذا شممت رائحة احتراق.</li>
-    <li>استخدم حد التيار في مصدر القدرة كحماية إضافية.</li>
+    <li>لقياس تيار فرع: <b>افصل المصدر</b>، افتح الفرع، أدخل الأميتر على التوالي، ثم شغّل.</li>
+    <li>انتبه لقطبية الأجهزة: الطرف الأحمر نحو الجهد الأعلى؛ القراءة السالبة تعني أن التوصيل معكوس.</li>
+    <li>أعد مجس الجهاز إلى مقبس الجهد بعد قياس التيار.</li>
   </ul></div>
 </section>
 
 <section class="block reveal" id="diagram">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>مخطط التوصيل</h2>
-  <figure class="figure"><div data-diagram></div><figcaption>مصدر قدرة متغير، مقاومة ¼ W، وأميتر على التوالي. يُقاس الجهد على المقاومة بالفولتميتر.</figcaption></figure>
+  <figure class="figure"><div data-diagram></div><figcaption>R₁ على التوالي مع R₂ ∥ R₃، مع أميتر في كل فرع.</figcaption></figure>
 </section>
 
 <section class="block tryit reveal" id="sim">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>المحاكاة التفاعلية</h2>
-  <p>ارفع الجهد وراقب حرارة المقاومة. إذا تجاوزت القدرة ضعف المقنن <b>تحترق المقاومة</b> في المحاكاة وتصبح دائرة مفتوحة، وهذا ما يحدث في الواقع.</p>
-  <div data-sim="power"></div>
+  <div data-sim="kirchhoff"></div>
   <h3 style="margin-top:18px">جدول القراءات</h3>
   <div data-readings></div>
 </section>
@@ -100,36 +99,37 @@
 <section class="block reveal" id="steps">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>خطوات التنفيذ</h2>
   <ol>
-    <li>اختر <span class="m">470 Ω</span> واحسب أقصى جهد آمن لها (≈ <span class="m">10.8 V</span>).</li>
-    <li>اضبط الجهد على <span class="m">2، 4، 6، 8 V</span> وسجّل الجهد والتيار في كل مرة.</li>
-    <li>احسب القدرة <span class="m">P = VI</span> ثم <span class="m">P = I²R</span> وقارن بينهما.</li>
-    <li>لاحظ أن مضاعفة الجهد تضاعف القدرة أربع مرات (لأن <span class="m">P = V²/R</span>).</li>
-    <li>(في المحاكاة فقط) اختر <span class="m">100 Ω</span> وارفع الجهد فوق <span class="m">5 V</span> ولاحظ ما يحدث.</li>
+    <li>صِل الدائرة واضبط <span class="m">E = 12 V</span>.</li>
+    <li>قِس التيار الكلي <span class="m">I<sub>T</sub></span> وتياري الفرعين <span class="m">I₂</span> و<span class="m">I₃</span>.</li>
+    <li>قِس الجهد على <span class="m">R₁</span> والجهد على مجموعة التوازي.</li>
+    <li>تحقق من KCL عند العقدة: <span class="m">I₂ + I₃ = I<sub>T</sub></span>.</li>
+    <li>تحقق من KVL في الحلقة: <span class="m">V₁ + V₂ = E</span>.</li>
+    <li>غيّر الجهد أو إحدى المقاومات وكرر مرتين.</li>
   </ol>
 </section>
 
 <section class="block reveal" id="analysis">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>تحليل النتائج وأسئلة المناقشة</h2>
   <ol>
-    <li>عند مضاعفة الجهد على نفس المقاومة، كم مرة تتضاعف القدرة؟ ولماذا؟
-      <details><summary>إجابة مقترحة</summary><p>أربع مرات، لأن <span class="m">P = V²/R</span>؛ ضعف الجهد يعطي ضعف التيار، وحاصل ضربهما أربعة أضعاف.</p></details></li>
-    <li>لماذا قد تختلف قيمتا <span class="m">VI</span> و<span class="m">I²R</span> قليلاً في جدولك؟
-      <details><summary>إجابة مقترحة</summary><p>إذا استخدمت القيمة الاسمية للمقاومة في <span class="m">I²R</span> بدل الفعلية (التي تختلف ضمن السماحية) يظهر فرق صغير. <span class="m">VI</span> من القراءات المباشرة أدق.</p></details></li>
-    <li>صمّم: ما أقل قدرة مقننة لمقاومة <span class="m">220 Ω</span> ستعمل على <span class="m">12 V</span>؟
-      <details><summary>إجابة مقترحة</summary><p><span class="m">P = 144/220 ≈ 0.65 W</span>، فنختار مقاومة 1 W (مع هامش أمان).</p></details></li>
+    <li>هل تحقق قانونا كيرشوف في كل الحالات رغم تغيير القيم؟ ماذا تستنتج؟
+      <details><summary>إجابة مقترحة</summary><p>نعم، لأن القانونين نتيجة لحفظ الشحنة والطاقة، فينطبقان على أي دائرة بأي قيم.</p></details></li>
+    <li>في أي الفرعين المتوازيين مر التيار الأكبر؟ ولماذا؟
+      <details><summary>إجابة مقترحة</summary><p>في الفرع ذي المقاومة الأصغر، لأن الجهد واحد على الفرعين و <span class="m">I = V/R</span>.</p></details></li>
+    <li>إذا كان مجموع الجهود المقيسة لا يساوي جهد المصدر تماماً، فما الأسباب المحتملة؟
+      <details><summary>إجابة مقترحة</summary><p>دقة الجهاز، ومقاومة الأسلاك والتلامس، وتأثير الأجهزة على الدائرة (مقاومة الأميتر الداخلية مثلاً).</p></details></li>
   </ol>
 </section>
 
 <section class="block reveal sources" id="sources">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h11l5 5v11H4zM15 4v5h5M8 13h8M8 17h5"/></svg>المصادر</h2>
   <ol>
-    <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف المقرر: «قوانين القدرة … وتحقيقها عملياً» (ص 9).</li>
-    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Power, power ratings of resistors).</li>
+    <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف المقرر (ص 9).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Sec. 2.4.</li>
   </ol>
 </section>
 </div>
 </main>
-<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><a class="pn pn-prev" href="../lab/lab-04.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>التجربة السابقة</small>التحقق العملي من قانوني كيرشوف للتيار والجهد</span></a><a class="pn pn-next" href="../lab/lab-06.html"><span><small>التجربة التالية</small>مقسّم الجهد ومقسّم التيار</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
+<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><a class="pn pn-prev" href="../lab/lab-03.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>التجربة السابقة</small>توصيل المقاومات على التوالي والتوازي والمختلط</span></a><a class="pn pn-next" href="../lab/lab-05.html"><span><small>التجربة التالية</small>قياس القدرة الكهربائية والتحقق من قوانينها</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
@@ -139,8 +139,8 @@
     <div>
       <h3>إعداد المتدرب</h3>
       <ul class="kv">
-        <li><span>الاسم</span><b><span class="pending">[الاسم الكامل]</span></b></li>
-        <li><span>الرقم التدريبي</span><b dir="ltr"><span class="pending">[الرقم التدريبي]</span></b></li>
+        <li><span>الاسم</span><b>محمد ساعد الربيعي</b></li>
+        <li><span>الرقم التدريبي</span><b dir="ltr">446254730</b></li>
         <li><span>الكلية</span><b>الكلية التقنية بالطائف</b></li>
       </ul>
     </div>

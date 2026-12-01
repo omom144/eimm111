@@ -2,7 +2,7 @@
 """Static site builder for the EIMM 111 learning site.
 
 Reads page fragments from _build/pages/, wraps them in the shared layout and
-writes finished HTML into site/. Course structure (units, labs, plan mapping)
+writes finished HTML into docs/. Course structure (units, labs, plan mapping)
 lives in course.json so the coverage map, navigation and page headers always
 agree. Run:  python3 _build/build.py
 """
@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SITE = os.path.join(ROOT, "site")
+SITE = os.path.join(ROOT, "docs")
 PAGES = os.path.join(HERE, "pages")
 
 COURSE = json.load(open(os.path.join(HERE, "course.json"), encoding="utf-8"))

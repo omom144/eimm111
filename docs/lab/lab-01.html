@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>التجربة 6: مقسّم الجهد ومقسّم التيار | هندسة كهربائية (1)</title>
-<meta name="description" content="معمل افتراضي: بناء مقسّم جهد ومقسّم تيار، التحقق من القاعدتين بالقياس، وملاحظة أثر التحميل على جهد الخرج.">
+<title>التجربة 1: القياسات الكهربائية بالملتيميتر وقراءة كود الألوان | هندسة كهربائية (1)</title>
+<meta name="description" content="معمل افتراضي: قياس الجهد والتيار والمقاومة بالملتيميتر بطريقة التوصيل الصحيحة، ومحاكاة الأخطاء الشائعة، وتمرين قراءة كود ألوان المقاومات.">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="التجربة 6: مقسّم الجهد ومقسّم التيار | هندسة كهربائية (1)">
-<meta property="og:description" content="معمل افتراضي: بناء مقسّم جهد ومقسّم تيار، التحقق من القاعدتين بالقياس، وملاحظة أثر التحميل على جهد الخرج.">
+<meta property="og:title" content="التجربة 1: القياسات الكهربائية بالملتيميتر وقراءة كود الألوان | هندسة كهربائية (1)">
+<meta property="og:description" content="معمل افتراضي: قياس الجهد والتيار والمقاومة بالملتيميتر بطريقة التوصيل الصحيحة، ومحاكاة الأخطاء الشائعة، وتمرين قراءة كود ألوان المقاومات.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/css/main.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
 </head>
-<body class="page-labs" data-root="../" data-page="lab-06">
+<body class="page-labs" data-root="../" data-page="lab-01">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -52,83 +52,91 @@
 <main id="main" tabindex="-1">
 <section class="page-hero lab-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#labs">المعمل</a><span>/</span><span aria-current="page">التجربة 6</span></nav>
-    <p class="eyebrow">التجربة 6 من 8 · عملي (معمل افتراضي)</p>
-    <h1>مقسّم الجهد ومقسّم التيار</h1>
-    <div class="chips"><a class="chip" href="../units/unit-05.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الوحدة 5: مقسّم الجهد والتيار</a></div>
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#labs">المعمل</a><span>/</span><span aria-current="page">التجربة 1</span></nav>
+    <p class="eyebrow">التجربة 1 من 8 · عملي (معمل افتراضي)</p>
+    <h1>القياسات الكهربائية بالملتيميتر وقراءة كود الألوان</h1>
+    <div class="chips"><a class="chip" href="../units/unit-01.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الوحدة 1: المفاهيم والكميات</a></div>
   </div>
 </section>
 <div class="wrap content">
 <section class="block reveal" id="goal">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>هدف التجربة والجدارة</h2>
-  <p><b>الجدارة المستهدفة:</b> يبني مقسّم جهد ومقسّم تيار ويتحقق من قاعدتيهما بالقياس، ويلاحظ أثر التحميل.</p>
+  <p><b>الجدارة المستهدفة:</b> يقيس الجهد والتيار والمقاومة بالملتيميتر بطريقة التوصيل الصحيحة، ويقرأ قيمة المقاومة من كود الألوان ويتحقق منها بالقياس.</p>
   <p class="muted small">الجدارة مشتقة من نص وصف المقرر: «وتحقيقها عملياً من خلال توصيل المقاومات بطرق مختلفة وعمل القياسات اللازمة».</p>
 </section>
 
 <section class="block reveal" id="tools">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>الأدوات والأجهزة</h2>
   <ul>
-    <li>مصدر قدرة مستمر متغير.</li>
-    <li>ملتيميتر رقمي (فولتميتر وأميتر).</li>
-    <li>مقاومات ثابتة، ومقاومة حِمل <span class="m">2.2 kΩ</span>، ومقاومة متغيرة (بوتنشيوميتر).</li>
-    <li>لوحة توصيل وأسلاك.</li>
+    <li>جهاز ملتيميتر رقمي (قياس الجهد/التيار/المقاومة).</li>
+    <li>مصدر قدرة مستمر (مضبوط على 9 V).</li>
+    <li>مقاومات ثابتة بقيم مختلفة (منها <span class="m">1 kΩ</span>، ¼ W).</li>
+    <li>لوحة توصيل (Breadboard) وأسلاك توصيل.</li>
   </ul>
+  <p class="muted small">الأجهزة مطابقة لقائمة «معمل هندسة كهربائية» في ملحق تجهيزات المعامل بالخطة (ص 79).</p>
 </section>
 
 <section class="block reveal" id="safety">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg>بطاقة السلامة</h2>
   <div class="callout safety"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg><ul>
-    <li>لا تضبط المقاومة المتغيرة على صفر وهي على التوالي مع المصدر دون مقاومة حماية، فقد يمر تيار كبير.</li>
-    <li>عند قياس تيارات الفروع افصل المصدر قبل إدخال الأميتر.</li>
-    <li>ابدأ بجهد منخفض وتأكد من القدرة المقننة للمقاومات.</li>
+    <li>اختر <b>الوظيفة والمدى</b> في الملتيميتر <b>قبل</b> لمس الدائرة، وابدأ بأعلى مدى إذا لم تعرف القيمة المتوقعة.</li>
+    <li><b>لا توصل الأميتر على التوازي أبداً</b>؛ فهو قصر يحرق المصهر وقد يتلف المصدر.</li>
+    <li><b>افصل المصدر</b> قبل قياس المقاومة، وقبل تغيير أي توصيلة.</li>
+    <li>عند قياس التيار انقل الطرف الأحمر إلى مقبس التيار (A أو mA)، وأعده إلى مقبس الجهد بعد الانتهاء.</li>
+    <li>امسك المجسات من المقابض المعزولة، ولا تلمس الأطراف المعدنية.</li>
   </ul></div>
 </section>
 
 <section class="block reveal" id="diagram">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>مخطط التوصيل</h2>
-  <figure class="figure"><div data-diagram></div><figcaption>مقسّم الجهد: R₁ وR₂ على التوالي، والخرج على R₂، مع حِمل اختياري R<sub>L</sub>.</figcaption></figure>
+  <figure class="figure"><div data-diagram></div><figcaption>مصدر 9 V يغذي مقاومة 1 kΩ، والملتيميتر على التوازي مع المقاومة (قياس الجهد). رموز IEC: المقاومة مستطيل، والمصدر خطان متوازيان.</figcaption></figure>
 </section>
 
 <section class="block tryit reveal" id="sim">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>المحاكاة التفاعلية</h2>
-  <div data-sim="divider"></div>
-  <h3 style="margin-top:18px">جدول القراءات</h3>
+  <p>اختر وظيفة الجهاز وطريقة التوصيل، وشغّل المصدر أو افصله. جرّب <b>التوصيلات الخاطئة أيضاً</b> لتعرف ماذا يحدث فيها دون أن تتلف جهازاً حقيقياً.</p>
+  <div data-sim="multimeter"></div>
+  <h3 style="margin-top:18px">جدول القراءات: قراءة كود الألوان والتحقق بالقياس</h3>
   <div data-readings></div>
 </section>
 
 <section class="block reveal" id="steps">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>خطوات التنفيذ</h2>
   <ol>
-    <li><b>مقسّم الجهد:</b> صِل R₁ وR₂ على التوالي مع <span class="m">12 V</span> وقِس الجهد على R₂.</li>
-    <li>احسب <span class="m">V<sub>out</sub> = E · R₂/(R₁ + R₂)</span> بالقيم المقيسة للمقاومات وقارنه بالقراءة.</li>
-    <li>صِل الحِمل <span class="m">2.2 kΩ</span> على الخرج وسجّل الجهد الجديد، وفسّر الانخفاض.</li>
-    <li><b>مقسّم التيار:</b> صِل R₁ وR₂ على التوازي مع المصدر، وقِس <span class="m">I<sub>T</sub></span> و<span class="m">I₁</span> و<span class="m">I₂</span>.</li>
-    <li>احسب <span class="m">I₁ = I<sub>T</sub> · R₂/(R₁ + R₂)</span> وقارنه بالقراءة.</li>
+    <li>اقرأ قيمة المقاومة من ألوانها وسجّلها مع سماحيتها.</li>
+    <li>والمصدر مفصول، اختر وظيفة <b>Ω</b> وضع المجسين على طرفي المقاومة، وسجّل القراءة.</li>
+    <li>احسب نسبة الخطأ: <span class="m">|المقيسة − الاسمية| ÷ الاسمية × 100</span>، وتأكد أنها ضمن السماحية.</li>
+    <li>وصّل المقاومة بالمصدر واضبطه على <span class="m">9 V</span>.</li>
+    <li>اختر وظيفة <b>V</b> وضع الجهاز <b>على التوازي</b> مع المقاومة، وسجّل الجهد.</li>
+    <li>افصل المصدر، وافتح الدائرة في نقطة واحدة، وأدخل الجهاز <b>على التوالي</b> بوظيفة <b>A</b>، ثم شغّل المصدر وسجّل التيار.</li>
+    <li>تحقق من القراءات بقانون أوم: <span class="m">I = V/R</span>.</li>
   </ol>
 </section>
 
 <section class="block reveal" id="analysis">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>تحليل النتائج وأسئلة المناقشة</h2>
   <ol>
-    <li>لماذا انخفض جهد الخرج عند توصيل الحِمل؟
-      <details><summary>إجابة مقترحة</summary><p>لأن الحِمل على التوازي مع R₂ يقلل المقاومة السفلية المكافئة، فتقل حصتها من الجهد.</p></details></li>
-    <li>كيف تقلل أثر التحميل في التصميم؟
-      <details><summary>إجابة مقترحة</summary><p>نختار R₁ وR₂ صغيرتين مقارنة بالحِمل (الحِمل ≥ 10 × R₂)، مع الانتباه إلى أن ذلك يزيد تيار المقسّم والقدرة المستهلكة.</p></details></li>
-    <li>في مقسّم التيار، لماذا مر التيار الأكبر في المقاومة الأصغر؟
-      <details><summary>إجابة مقترحة</summary><p>لأن الجهد واحد على الفرعين، فالتيار <span class="m">V/R</span> أكبر حيث المقاومة أصغر.</p></details></li>
+    <li>لماذا يجب أن تكون مقاومة الفولتميتر الداخلية كبيرة جداً، ومقاومة الأميتر صغيرة جداً؟
+      <details><summary>إجابة مقترحة</summary><p>الفولتميتر يوصل على التوازي، فإذا كانت مقاومته كبيرة لا يسحب تياراً يُذكر ولا يغيّر الجهد الذي يقيسه. والأميتر يوصل على التوالي، فإذا كانت مقاومته صغيرة لا يضيف هبوط جهد يُذكر ولا يغيّر التيار.</p></details></li>
+    <li>ماذا يحدث إذا وصلت الفولتميتر على التوالي؟ ولماذا لا يتلف؟
+      <details><summary>إجابة مقترحة</summary><p>يقرأ تقريباً جهد المصدر كاملاً لأن معظم الجهد يقع على مقاومته الكبيرة، ويكاد التيار ينعدم فتتوقف الدائرة عملياً. لا يتلف لأن التيار المار فيه صغير جداً.</p></details></li>
+    <li>قيست مقاومة اسمها 4.7 kΩ ±5% فكانت 4.52 kΩ. هل هي مقبولة؟
+      <details><summary>إجابة مقترحة</summary><p>المدى المقبول من 4465 Ω إلى 4935 Ω، والقراءة 4520 Ω داخله، إذن هي مقبولة (الخطأ ≈ 3.8%).</p></details></li>
   </ol>
 </section>
 
 <section class="block reveal sources" id="sources">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h11l5 5v11H4zM15 4v5h5M8 13h8M8 17h5"/></svg>المصادر</h2>
   <ol>
-    <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف المقرر: «مقسم الجهد والتيار وتحقيقها عملياً» (ص 9).</li>
-    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Sec. 5.7, 6.6, 7.6 (loaded voltage dividers).</li>
+    <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف المقرر (ص 9) وملحق تجهيزات معمل الهندسة الكهربائية (ص 79).</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Sec. 2.8 &amp; 3.11 (Ammeters, Voltmeters, Ohmmeters).</li>
+    <li dir="ltr">IEC 61010-1. <i>Safety requirements for electrical equipment for measurement, control, and laboratory use</i>.</li>
+    <li dir="ltr">IEC 60062. <i>Marking codes for resistors and capacitors</i>.</li>
   </ol>
 </section>
 </div>
 </main>
-<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><a class="pn pn-prev" href="../lab/lab-05.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>التجربة السابقة</small>قياس القدرة الكهربائية والتحقق من قوانينها</span></a><a class="pn pn-next" href="../lab/lab-07.html"><span><small>التجربة التالية</small>دائرة بمصدرين: نظرية التراكب ونتائج طرق التحليل</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
+<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><span></span><a class="pn pn-next" href="../lab/lab-02.html"><span><small>التجربة التالية</small>التحقق العملي من قانون أوم</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
@@ -138,8 +146,8 @@
     <div>
       <h3>إعداد المتدرب</h3>
       <ul class="kv">
-        <li><span>الاسم</span><b><span class="pending">[الاسم الكامل]</span></b></li>
-        <li><span>الرقم التدريبي</span><b dir="ltr"><span class="pending">[الرقم التدريبي]</span></b></li>
+        <li><span>الاسم</span><b>محمد ساعد الربيعي</b></li>
+        <li><span>الرقم التدريبي</span><b dir="ltr">446254730</b></li>
         <li><span>الكلية</span><b>الكلية التقنية بالطائف</b></li>
       </ul>
     </div>

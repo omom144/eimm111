@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الوحدة 5: مقسّم الجهد ومقسّم التيار | هندسة كهربائية (1)</title>
-<meta name="description" content="قاعدة مقسّم الجهد ومقسّم التيار، تصميم مقسّم جهد، وأثر التحميل على جهد الخرج — أمثلة محلولة ومحاكاة تفاعلية.">
+<title>الوحدة 2: قانون أوم | هندسة كهربائية (1)</title>
+<meta name="description" content="قانون أوم V = I R، منحنى التيار والجهد واستنتاج المقاومة من الميل، مع أمثلة محلولة ومحاكاة تفاعلية يتحرك فيها التيار.">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-<meta property="og:title" content="الوحدة 5: مقسّم الجهد ومقسّم التيار | هندسة كهربائية (1)">
-<meta property="og:description" content="قاعدة مقسّم الجهد ومقسّم التيار، تصميم مقسّم جهد، وأثر التحميل على جهد الخرج — أمثلة محلولة ومحاكاة تفاعلية.">
+<meta property="og:title" content="الوحدة 2: قانون أوم | هندسة كهربائية (1)">
+<meta property="og:description" content="قانون أوم V = I R، منحنى التيار والجهد واستنتاج المقاومة من الميل، مع أمثلة محلولة ومحاكاة تفاعلية يتحرك فيها التيار.">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="preload" href="../assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/css/main.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);document.documentElement.classList.add("js")})();</script>
 </head>
-<body class="page-units" data-root="../" data-page="unit-05">
+<body class="page-units" data-root="../" data-page="unit-02">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -52,137 +52,147 @@
 <main id="main" tabindex="-1">
 <section class="page-hero unit-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#units">الوحدات</a><span>/</span><span aria-current="page">الوحدة 5</span></nav>
-    <p class="eyebrow">الوحدة 5 من 7 · نظري</p>
-    <h1>مقسّم الجهد ومقسّم التيار</h1>
-    <p class="plan-quote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>من وصف المقرر في الخطة: «مقسم الجهد والتيار»</span></p>
-    <div class="chips"><a class="chip chip-lab" href="../lab/lab-06.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>تجربة 6: المقسّمات</a></div>
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الرئيسية</a><span>/</span><a href="../index.html#units">الوحدات</a><span>/</span><span aria-current="page">الوحدة 2</span></nav>
+    <p class="eyebrow">الوحدة 2 من 7 · نظري</p>
+    <h1>قانون أوم</h1>
+    <p class="plan-quote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>من وصف المقرر في الخطة: «التدريب على القوانين الأساسية مثل قوانين أوم»</span></p>
+    <div class="chips"><a class="chip chip-lab" href="../lab/lab-02.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>تجربة 2: قانون أوم</a></div>
   </div>
 </section>
 <div class="wrap content">
 <section class="block reveal" id="objectives">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg>أهداف الوحدة</h2>
   <p class="muted small">صيغت الأهداف بمعنى وصف المقرر في الخطة التدريبية (ص 9).</p>
-  <ol class="objectives"><li>يستنتج قاعدة مقسّم الجهد لمقاومتين أو أكثر على التوالي ويطبقها.</li><li>يستنتج قاعدة مقسّم التيار لفرعين أو أكثر على التوازي ويطبقها.</li><li>يصمّم مقسّم جهد بسيطاً للحصول على جهد مطلوب.</li><li>يفسّر أثر التحميل (Loading) على جهد خرج المقسّم.</li></ol>
+  <ol class="objectives"><li>يصوغ قانون أوم ويحسب أي كمية من الكميات الثلاث (V ،I ،R) بمعلومية الأخريين.</li><li>يرسم منحنى التيار–الجهد لمقاومة أومية ويستنتج قيمتها من الميل.</li><li>يتنبأ بأثر تغيير الجهد أو المقاومة على التيار.</li><li>يتعامل بدقة مع البادئات (mA ،kΩ) عند التعويض في القانون.</li></ol>
 </section>
 
 <section class="block reveal" id="explain">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14M8 7h8M8 11h5"/></svg>الشرح</h2>
-  <h3>مقسّم الجهد (Voltage Divider)</h3>
+  <p>اكتشف العالم الألماني <b>جورج سيمون أوم</b> عام 1827 أن التيار المار في موصل يتناسب <b>طردياً</b> مع الجهد المطبّق عليه، و<b>عكسياً</b> مع مقاومته، ما دامت درجة الحرارة ثابتة.</p>
+  <div class="eq"><var class="c-v">V</var><span class="op">=</span><var class="c-i">I</var><span class="op">×</span><var class="c-r">R</var></div>
+  <p>من هذه الصيغة نحصل على الصيغتين الأخريين:</p>
+  <div class="eq-grid three">
+    <div class="eq sm"><var class="c-i">I</var><span class="op">=</span><span class="frac"><span><var class="c-v">V</var></span><span><var class="c-r">R</var></span></span></div>
+    <div class="eq sm"><var class="c-r">R</var><span class="op">=</span><span class="frac"><span><var class="c-v">V</var></span><span><var class="c-i">I</var></span></span></div>
+    <div class="eq sm"><var class="c-v">V</var><span class="op">=</span><var class="c-i">I</var><var class="c-r">R</var></div>
+  </div>
+
+  <h3>معنى القانون عملياً</h3>
+  <ul>
+    <li>إذا <b>ضاعفت الجهد</b> على مقاومة ثابتة، <b>يتضاعف التيار</b>.</li>
+    <li>إذا <b>ضاعفت المقاومة</b> مع ثبات الجهد، <b>ينخفض التيار إلى النصف</b>.</li>
+    <li>المقاومة التي تحقق هذا التناسب تسمى <b>مقاومة أومية (خطية)</b>.</li>
+  </ul>
+
+  <h3>منحنى التيار–الجهد (I–V)</h3>
   <div class="two-col">
     <div>
-      <p>عند توصيل مقاومتين على التوالي مع مصدر، يتوزع جهد المصدر عليهما <b>بنسبة قيمتيهما</b>: المقاومة الأكبر تأخذ جهداً أكبر. من قانون أوم: <span class="m"><var>I</var> = <var>V</var><sub>in</sub> / (<var>R</var><sub>1</sub> + <var>R</var><sub>2</sub>)</span>، ومنه الجهد على <span class="m"><var>R</var><sub>2</sub></span>:</p>
-      <div class="eq"><var class="c-v">V</var><sub>out</sub><span class="op">=</span><var class="c-v">V</var><sub>in</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>2</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
-      <p>وبصورة عامة لعدة مقاومات على التوالي: <span class="m"><var>V</var><sub>x</sub> = <var>E</var> · <var>R</var><sub>x</sub> / <var>R</var><sub>T</sub></span>. ميزة القاعدة أنها تعطي الجهد مباشرة <b>دون حساب التيار</b>.</p>
-      <p><b>تطبيقات:</b> الحصول على جهد أصغر من المصدر، والمقاومة المتغيرة (البوتنشيوميتر) التي تعمل مقسّم جهد قابلاً للضبط، ودوائر الحساسات التي ستدرسها في مقرر «حساسات ومبدلات».</p>
+      <p>عند رسم التيار (على المحور الرأسي) مقابل الجهد (على المحور الأفقي) لمقاومة أومية نحصل على <b>خط مستقيم يمر بنقطة الأصل</b>.</p>
+      <p><b>ميل الخط</b> يساوي <span class="m">Δ<var>I</var> / Δ<var>V</var> = 1/<var>R</var></span>، أي أن الخط الأكثر انحداراً يمثل مقاومة أصغر. ولهذا نستطيع حساب المقاومة عملياً من قراءات متعددة بدل قراءة واحدة، فتقل أخطاء القياس.</p>
+      <p class="muted small">ملاحظة: بعض العناصر <b>ليست أومية</b>، مثل مصباح الفتيل (تزداد مقاومته مع السخونة) والثنائي (الدايود)، فمنحناها ليس خطاً مستقيماً.</p>
     </div>
     <figure class="figure">
-      <svg viewBox="0 0 260 260" class="ckt" role="img" aria-label="مقسم جهد: مصدر 12 فولت ومقاومتان 1 و2 كيلو أوم والخرج 8 فولت على المقاومة السفلية">
-        <path d="M50 130 V30 H170 V230 H50 Z" class="wire live"/>
-        <path d="M170 170 H230" class="wire"/><path d="M170 230 H230" class="wire"/>
-        <rect x="32" y="120" width="36" height="20" fill="var(--surface-2)"/>
-        <line x1="35" y1="124" x2="65" y2="124" class="src-long"/><line x1="42" y1="136" x2="58" y2="136" class="src-short"/>
-        <text x="28" y="135" class="lbl v" text-anchor="end" direction="ltr">12 V</text>
-        <rect x="159" y="55" width="22" height="50" rx="2" class="res"/><text x="190" y="85" class="lbl r" text-anchor="start" direction="ltr">R₁ 1 kΩ</text>
-        <rect x="159" y="150" width="22" height="50" rx="2" class="res"/><text x="140" y="180" class="lbl r" text-anchor="end" direction="ltr">R₂ 2 kΩ</text>
-        <circle cx="170" cy="130" r="4.5" class="node"/>
-        <circle cx="230" cy="170" r="5" class="comp" style="fill:var(--surface)"/><circle cx="230" cy="230" r="5" class="comp" style="fill:var(--surface)"/>
-        <path d="M244 175 V225" stroke="var(--v)" stroke-width="2"/><text x="248" y="205" class="lbl v" text-anchor="start" direction="ltr" font-size="13">8 V</text>
-        <text x="215" y="160" class="lbl sm" direction="ltr">Vout</text>
+      <svg viewBox="0 0 320 230" class="plot" role="img" aria-label="منحنى التيار مقابل الجهد لمقاومتين: الأصغر ميلها أكبر">
+        <line x1="40" y1="200" x2="305" y2="200" class="axis"/><line x1="40" y1="200" x2="40" y2="15" class="axis"/>
+        <text x="300" y="218" class="ttl" text-anchor="end" direction="ltr">V (V)</text>
+        <text x="46" y="20" class="ttl" text-anchor="start" direction="ltr">I (mA)</text>
+        <path d="M40 200 L290 40" class="line-i"/>
+        <path d="M40 200 L290 120" class="line-i" style="stroke:var(--r)"/>
+        <text x="220" y="70" class="ttl" fill="var(--i)" style="fill:var(--i)" direction="ltr">R صغيرة</text>
+        <text x="230" y="150" class="ttl" style="fill:var(--r)" direction="ltr">R كبيرة</text>
       </svg>
-      <figcaption><span class="m">12 × 2k/(1k + 2k) = 8 V</span></figcaption>
+      <figcaption>كلما صغرت المقاومة زاد ميل الخط (تيار أكبر لنفس الجهد).</figcaption>
     </figure>
   </div>
-
-  <h3>أثر التحميل (Loading Effect)</h3>
-  <p>القاعدة السابقة صحيحة عندما يكون الخرج <b>مفتوحاً</b>. إذا وصلنا حِملاً <span class="m"><var>R</var><sub>L</sub></span> على الخرج فإنه يصبح على التوازي مع <span class="m"><var>R</var><sub>2</sub></span>، فتقل المقاومة السفلية المكافئة <b>وينخفض جهد الخرج</b>. القاعدة العملية: ليبقى الخرج قريباً من قيمته المصممة اجعل <span class="m"><var>R</var><sub>L</sub></span> أكبر بكثير من <span class="m"><var>R</var><sub>2</sub></span> (عشرة أضعاف على الأقل).</p>
-
-  <h3>مقسّم التيار (Current Divider)</h3>
-  <p>عند تفرّع تيار كلي <span class="m"><var>I</var><sub>T</sub></span> إلى مقاومتين على التوازي، يمر <b>التيار الأكبر في المقاومة الأصغر</b>. لأن الجهد واحد على الفرعين، فإن:</p>
-  <div class="eq-grid">
-    <div class="eq sm"><var class="c-i">I</var><sub>1</sub><span class="op">=</span><var class="c-i">I</var><sub>T</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>2</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
-    <div class="eq sm"><var class="c-i">I</var><sub>2</sub><span class="op">=</span><var class="c-i">I</var><sub>T</sub><span class="op">×</span><span class="frac"><span><var class="c-r">R</var><sub>1</sub></span><span><var class="c-r">R</var><sub>1</sub> + <var class="c-r">R</var><sub>2</sub></span></span></div>
-  </div>
-  <div class="callout warn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16v-5M12 8h.01"/></svg><p>انتبه: في مقسّم التيار يظهر في البسط <b>مقاومة الفرع الآخر</b> وليس مقاومة الفرع نفسه، بعكس مقسّم الجهد. ولأكثر من فرعين استخدم المواصلة: <span class="m"><var>I</var><sub>x</sub> = <var>I</var><sub>T</sub> · <var>G</var><sub>x</sub> / <var>G</var><sub>T</sub></span>.</p></div>
+  <div class="callout tip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg><p><b>مثلث أوم:</b> غطِّ الكمية المطلوبة بإصبعك. ضع <span class="m">V</span> في الأعلى و<span class="m">I × R</span> في الأسفل: إذا غطيت <span class="m">I</span> يبقى <span class="m">V/R</span>، وإذا غطيت <span class="m">V</span> يبقى <span class="m">I × R</span>.</p></div>
 </section>
 
 <section class="block reveal" id="equations">
-  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8.5 14h.01M12 14h.01M15.5 14h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>المعادلات</h2>
-  <div class="eq-grid">
-    <div class="eq-card"><div class="eq sm"><var>V</var><sub>x</sub> = <var>E</var> · <var>R</var><sub>x</sub> / <var>R</var><sub>T</sub></div><dl><dt>V<sub>x</sub></dt><dd>جهد المقاومة <span class="m">R<sub>x</sub></span> في التوالي (V)</dd><dt>R<sub>T</sub></dt><dd>مجموع مقاومات التوالي (Ω)</dd></dl></div>
-    <div class="eq-card"><div class="eq sm"><var>I</var><sub>x</sub> = <var>I</var><sub>T</sub> · <var>G</var><sub>x</sub> / <var>G</var><sub>T</sub></div><dl><dt>I<sub>x</sub></dt><dd>تيار الفرع x في التوازي (A)</dd><dt>G</dt><dd>المواصلة <span class="m">1/R</span> (S)</dd></dl></div>
-  </div>
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v4H8zM8.5 14h.01M12 14h.01M15.5 14h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg>المعادلات والرموز</h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>الرمز</th><th>الكمية</th><th>الوحدة</th><th>اللون في الموقع</th></tr></thead>
+    <tbody>
+      <tr><td class="n"><span class="m c-v"><var>V</var></span></td><td>الجهد (فرق الجهد)</td><td>فولت (V)</td><td><span class="c-v">■ كهرماني</span></td></tr>
+      <tr><td class="n"><span class="m c-i"><var>I</var></span></td><td>التيار</td><td>أمبير (A)</td><td><span class="c-i">■ سماوي</span></td></tr>
+      <tr><td class="n"><span class="m c-r"><var>R</var></span></td><td>المقاومة</td><td>أوم (Ω)</td><td><span class="c-r">■ بنفسجي</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">نلتزم بنفس اللون لكل كمية في كل صفحات الموقع والمحاكاة، ليسهل الربط بين المعادلة والرسم.</p>
 </section>
 
 <section class="block reveal" id="examples">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>أمثلة محلولة خطوة بخطوة</h2>
   <div class="example stepper">
-    <div class="example-head"><span class="tag">مثال 1</span>مقسّم جهد</div>
-    <p><span class="m"><var>V</var><sub>in</sub> = 12 V</span>، <span class="m"><var>R</var><sub>1</sub> = 1 kΩ</span>، <span class="m"><var>R</var><sub>2</sub> = 2 kΩ</span>. احسب <span class="m"><var>V</var><sub>out</sub></span> على <span class="m"><var>R</var><sub>2</sub></span>.</p>
+    <div class="example-head"><span class="tag">مثال 1</span>حساب التيار</div>
+    <p>مقاومة <span class="m">4 Ω</span> موصلة بمصدر <span class="m">12 V</span>. احسب التيار.</p>
     <ol class="steps">
-      <li><span class="m"><var>V</var><sub>out</sub> = 12 × 2 / (1 + 2)</span> (يمكن ترك الكيلو لأنها تختصر)</li>
-      <li class="final"><span class="m c-v"><var>V</var><sub>out</sub> = 8 V</span>، والباقي <span class="m">4 V</span> على <span class="m"><var>R</var><sub>1</sub></span> (تحقق: 8 + 4 = 12 ✓)</li>
+      <li><span class="m"><var>I</var> = <var>V</var> / <var>R</var></span></li>
+      <li><span class="m"><var>I</var> = 12 / 4</span></li>
+      <li class="final"><span class="m c-i"><var>I</var> = 3 A</span></li>
     </ol>
   </div>
   <div class="example stepper">
-    <div class="example-head"><span class="tag">مثال 2</span>أثر التحميل</div>
-    <p>في المثال السابق وصلنا حِملاً <span class="m"><var>R</var><sub>L</sub> = 2 kΩ</span> على الخرج. ما جهد الخرج الجديد؟</p>
+    <div class="example-head"><span class="tag">مثال 2</span>الانتباه للبادئات</div>
+    <p>يمر تيار <span class="m">2 mA</span> في مقاومة <span class="m">4.7 kΩ</span>. ما الجهد عليها؟</p>
     <ol class="steps">
-      <li><span class="m"><var>R</var><sub>2</sub> ∥ <var>R</var><sub>L</sub> = (2 × 2)/(2 + 2) = 1 kΩ</span></li>
-      <li><span class="m"><var>V</var><sub>out</sub> = 12 × 1 / (1 + 1)</span></li>
-      <li class="final"><span class="m c-v"><var>V</var><sub>out</sub> = 6 V</span>: انخفض الخرج من 8 إلى 6 فولت بسبب التحميل.</li>
+      <li>حوّل للوحدات الأساسية: <span class="m"><var>I</var> = 2 × 10<sup>−3</sup> A</span>، <span class="m"><var>R</var> = 4.7 × 10<sup>3</sup> Ω</span></li>
+      <li><span class="m"><var>V</var> = <var>I</var> <var>R</var> = 2 × 10<sup>−3</sup> × 4.7 × 10<sup>3</sup></span></li>
+      <li>لاحظ أن <span class="m">10<sup>−3</sup> × 10<sup>3</sup> = 1</span>، أي أن <span class="m">mA × kΩ = V</span> مباشرة</li>
+      <li class="final"><span class="m c-v"><var>V</var> = 9.4 V</span></li>
     </ol>
   </div>
   <div class="example stepper">
-    <div class="example-head"><span class="tag">مثال 3</span>تصميم مقسّم جهد</div>
-    <p>نريد <span class="m">5 V</span> من مصدر <span class="m">12 V</span> باستخدام <span class="m"><var>R</var><sub>2</sub> = 1 kΩ</span> في الأسفل. ما قيمة <span class="m"><var>R</var><sub>1</sub></span>؟</p>
+    <div class="example-head"><span class="tag">مثال 3</span>حساب المقاومة</div>
+    <p>عند توصيل عنصر بمصدر <span class="m">9 V</span> قاس الأميتر <span class="m">30 mA</span>. احسب مقاومته.</p>
     <ol class="steps">
-      <li><span class="m">5 = 12 × 1 / (<var>R</var><sub>1</sub> + 1)</span> ⇒ <span class="m"><var>R</var><sub>1</sub> + 1 = 12/5 = 2.4</span></li>
-      <li class="final"><span class="m c-r"><var>R</var><sub>1</sub> = 1.4 kΩ</span>. عملياً نختار أقرب قيمة قياسية أو نستخدم مقاومة متغيرة.</li>
+      <li><span class="m"><var>R</var> = <var>V</var> / <var>I</var></span>، و <span class="m">30 mA = 0.03 A</span></li>
+      <li><span class="m"><var>R</var> = 9 / 0.03</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> = 300 Ω</span></li>
     </ol>
   </div>
   <div class="example stepper">
-    <div class="example-head"><span class="tag">مثال 4</span>مقسّم تيار</div>
-    <p>تيار كلي <span class="m">30 mA</span> يتفرع إلى <span class="m"><var>R</var><sub>1</sub> = 1 kΩ</span> و<span class="m"><var>R</var><sub>2</sub> = 2 kΩ</span> على التوازي. احسب تيار كل فرع.</p>
+    <div class="example-head"><span class="tag">مثال 4</span>المقاومة من ميل المنحنى</div>
+    <p>في تجربة، عند <span class="m">2 V</span> كان التيار <span class="m">4 mA</span>، وعند <span class="m">4 V</span> كان <span class="m">8 mA</span>. احسب المقاومة من الميل.</p>
     <ol class="steps">
-      <li><span class="m"><var>I</var><sub>1</sub> = 30 × 2/(1 + 2) = 20 mA</span></li>
-      <li><span class="m"><var>I</var><sub>2</sub> = 30 × 1/(1 + 2) = 10 mA</span></li>
-      <li class="final">المقاومة الأصغر أخذت التيار الأكبر، و <span class="m">20 + 10 = 30 mA ✓</span></li>
+      <li><span class="m">Δ<var>V</var> = 4 − 2 = 2 V</span>، و <span class="m">Δ<var>I</var> = 8 − 4 = 4 mA = 0.004 A</span></li>
+      <li><span class="m"><var>R</var> = Δ<var>V</var> / Δ<var>I</var> = 2 / 0.004</span></li>
+      <li class="final"><span class="m c-r"><var>R</var> = 500 Ω</span>، والتناسب الطردي (ضعف الجهد ← ضعف التيار) يؤكد أنها أومية.</li>
     </ol>
   </div>
 </section>
 
 <section class="block tryit reveal" id="tryit">
-  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>جرّب بنفسك: مقسّم جهد بمقاومة متغيرة</h2>
-  <p>حرّك ذراع المقاومة المتغيرة لتغيير نسبة التقسيم، ثم فعّل الحِمل ولاحظ انخفاض الجهد.</p>
-  <div data-widget="divider"></div>
+  <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6l-5.6 9.6A1.6 1.6 0 0 0 5.8 21h12.4a1.6 1.6 0 0 0 1.4-2.4L14 9V3M7.2 15h9.6"/></svg>جرّب بنفسك: قانون أوم مباشرة</h2>
+  <p>حرّك منزلقي الجهد والمقاومة. سرعة الشحنات في الدائرة تتناسب مع شدة التيار، والنقطة على المنحنى تتحرك معك.</p>
+  <div data-widget="ohm"></div>
 </section>
 
 <section class="block reveal" id="mistakes">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6zM12 8v5M12 16h.01"/></svg>أخطاء شائعة</h2>
   <ul class="mistakes">
-    <li><b>عكس البسط في مقسّم التيار:</b> <span class="m"><var>I</var><sub>1</sub></span> يُضرب في <span class="m"><var>R</var><sub>2</sub></span> (المقاومة المقابلة).</li>
-    <li><b>تطبيق مقسّم الجهد على مقاومات غير متوالية:</b> القاعدة تشترط أن يمر نفس التيار في المقاومات.</li>
-    <li><b>إهمال الحِمل:</b> جهاز القياس أو الدائرة الموصولة على الخرج تغيّر الجهد إذا كانت مقاومتها قريبة من قيم المقسّم.</li>
+    <li><b>التعويض بالبادئات دون تحويل:</b> كتابة <span class="m">I = 12/4.7</span> مع أن المقاومة <span class="m">4.7 kΩ</span> يعطي أمبيرات بدل ملّي أمبيرات.</li>
+    <li><b>استخدام جهد المصدر بدل جهد العنصر:</b> في الدوائر المركبة طبّق القانون على كل عنصر بجهده هو وتياره هو.</li>
+    <li><b>قياس المقاومة والدائرة موصولة بالمصدر:</b> يعطي قراءة خاطئة وقد يتلف الجهاز. افصل المصدر أولاً.</li>
+    <li><b>تطبيق قانون أوم على عنصر غير أومي:</b> مثل المصباح الساخن، فقيمة <span class="m">V/I</span> عنده تتغير مع التيار.</li>
   </ul>
 </section>
 
 <section class="block reveal" id="quiz">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>اختبر نفسك (5 أسئلة)</h2>
-  <div data-quiz="unit-05"></div>
+  <div data-quiz="unit-02"></div>
 </section>
 
 <section class="block reveal sources" id="sources">
   <h2 class="block-title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h11l5 5v11H4zM15 4v5h5M8 13h8M8 17h5"/></svg>المصادر</h2>
   <ol>
     <li>الخطة التدريبية لدبلوم الكليات التقنية — تقنية الإلكترونيات وأنظمة التحكم (النظام النصفي) 1446هـ / 2024م — وصف مقرر هندسة كهربائية (1) (ص 9).</li>
-    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 5.7 (Voltage Divider Rule), Ch. 6.6 (Current Divider Rule), Ch. 7 (loading).</li>
-    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 2.5–2.6.</li>
+    <li dir="ltr">Boylestad, R. L. <i>Introductory Circuit Analysis</i>, 13th ed. Pearson, 2016 — Ch. 4 (Ohm's Law, Power, and Energy).</li>
+    <li dir="ltr">Alexander, C. K., &amp; Sadiku, M. N. O. <i>Fundamentals of Electric Circuits</i>, 6th ed. McGraw-Hill, 2017 — Ch. 2.2 (Ohm's Law).</li>
   </ol>
 </section>
 </div>
 </main>
-<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><a class="pn pn-prev" href="../units/unit-04.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>الوحدة السابقة</small>قوانين القدرة والطاقة الكهربائية</span></a><a class="pn pn-next" href="../units/unit-06.html"><span><small>الوحدة التالية</small>طرق تحليل الدوائر الكهربائية</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
+<nav class="prevnext wrap" aria-label="التنقل بين الصفحات"><a class="pn pn-prev" href="../units/unit-01.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>الوحدة السابقة</small>المفاهيم الأساسية والكميات الكهربائية</span></a><a class="pn pn-next" href="../units/unit-03.html"><span><small>الوحدة التالية</small>قوانين كيرشوف وتوصيل المقاومات</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a></nav>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
@@ -192,8 +202,8 @@
     <div>
       <h3>إعداد المتدرب</h3>
       <ul class="kv">
-        <li><span>الاسم</span><b><span class="pending">[الاسم الكامل]</span></b></li>
-        <li><span>الرقم التدريبي</span><b dir="ltr"><span class="pending">[الرقم التدريبي]</span></b></li>
+        <li><span>الاسم</span><b>محمد ساعد الربيعي</b></li>
+        <li><span>الرقم التدريبي</span><b dir="ltr">446254730</b></li>
         <li><span>الكلية</span><b>الكلية التقنية بالطائف</b></li>
       </ul>
     </div>

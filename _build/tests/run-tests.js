@@ -3,7 +3,7 @@
    Run: node _build/tests/run-tests.js */
 "use strict";
 const path = require("path");
-const C = require(path.join(__dirname, "../../site/assets/js/calc.js"));
+const C = require(path.join(__dirname, "../../docs/assets/js/calc.js"));
 
 let pass = 0, fail = 0;
 function eq(name, got, want, tol = 1e-3) {
@@ -123,7 +123,7 @@ for (const [E1, R1, E2, R2, R3] of [[20, 4, 6, 2, 4], [12, 1000, 6, 2200, 1000],
 {
   const vm = require("vm"), fs = require("fs");
   const ctx = { window: {} }; vm.createContext(ctx);
-  vm.runInContext(fs.readFileSync(path.join(__dirname, "../../site/assets/data/quiz.js"), "utf8"), ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../../docs/assets/data/quiz.js"), "utf8"), ctx);
   const Q = ctx.window.QUIZ;
   eq("quiz units", Object.keys(Q).length, 7);
   for (const [u, qs] of Object.entries(Q)) {

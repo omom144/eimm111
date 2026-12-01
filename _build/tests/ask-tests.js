@@ -4,7 +4,7 @@
 const path = require("path");
 const fs = require("fs");
 const vm = require("vm");
-const site = path.join(__dirname, "../../site/assets");
+const site = path.join(__dirname, "../../docs/assets");
 const ctx = { window: {}, document: { querySelector: () => null, addEventListener() {} }, location: { search: "" }, URLSearchParams, console };
 ctx.window.Calc = require(path.join(site, "js/calc.js"));
 vm.createContext(ctx);
