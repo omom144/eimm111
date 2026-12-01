@@ -77,4 +77,12 @@ wav("hum.wav", make(0.9, (t) => (Math.sin(2 * Math.PI * 120 * t) + 0.4 * Math.si
 wav("beep.wav", make(0.42, (t) => { const on = t < 0.15 || (t > 0.22 && t < 0.37); return on ? Math.sign(Math.sin(2 * Math.PI * 880 * t)) * 0.18 : 0; }));
 wav("type.wav", make(0.03, (t) => rnd() * 0.5 * Math.exp(-t * 260)));
 wav("pop.wav", make(0.12, (t) => Math.sin(2 * Math.PI * (500 + 900 * Math.exp(-t * 40)) * t) * 0.35 * Math.exp(-t * 30)));
+// motion / UI sounds for the no-voice cut
+let lp = 0;
+wav("whoosh.wav", make(0.7, (t) => { const env = Math.sin(Math.PI * Math.min(1, t / 0.7)) ** 2; const a = 0.04 + 0.5 * (t / 0.7); lp += a * (rnd() - lp); return lp * env * 0.9; }));
+wav("tick.wav", make(0.025, (t) => (Math.sin(2 * Math.PI * 3800 * t) * 0.5 + rnd() * 0.3) * Math.exp(-t * 320)));
+wav("ding.wav", make(0.9, (t) => (Math.sin(2 * Math.PI * 1320 * t) * 0.5 + Math.sin(2 * Math.PI * 1980 * t) * 0.3 + Math.sin(2 * Math.PI * 2640 * t) * 0.12) * 0.32 * Math.min(1, t / 0.004) * Math.exp(-t * 6)));
+wav("press.wav", make(0.09, (t) => (Math.sin(2 * Math.PI * (180 + 260 * Math.exp(-t * 60)) * t) * 0.6 + rnd() * 0.2 * Math.exp(-t * 200)) * Math.exp(-t * 45)));
+let lp2 = 0;
+wav("swell.wav", make(1.4, (t) => { const p = t / 1.4; const env = p < 0.85 ? p * p : (1 - p) / 0.15 * 0.72; const a = 0.02 + 0.3 * p; lp2 += a * (rnd() - lp2); return (lp2 * 0.8 + Math.sin(2 * Math.PI * (220 + 440 * p) * t) * 0.08) * env; }));
 console.log("audio written to", OUT);
