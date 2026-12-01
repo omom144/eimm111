@@ -1,0 +1,13 @@
+{
+  "voice": "Majed (macOS draft)",
+  "clips": [
+    { "file": "audio/vo-1.wav", "frames": 101 },
+    { "file": "audio/vo-2.wav", "frames": 227 },
+    { "file": "audio/vo-3.wav", "frames": 267 },
+    { "file": "audio/vo-4.wav", "frames": 214 },
+    { "file": "audio/vo-5.wav", "frames": 231 },
+    { "file": "audio/vo-6.wav", "frames": 164 },
+    { "file": "audio/vo-7.wav", "frames": 128 },
+    { "file": "audio/vo-8.wav", "frames": 133 }
+  ]
+}

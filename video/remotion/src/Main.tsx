@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, interpolate } from "remotion";
 import { Background } from "./lib";
+import vo from "./vo.json";
 import { S1Hook, S2Logo, S3Coverage } from "./scenes1";
 import { S4Examples, S5Lab, S6Ask, S7Features, S8Outro } from "./scenes2";
 
@@ -18,8 +19,8 @@ export const SCENES = [
 export const TOTAL = 1800;
 const CLIMAX_LOCAL = 150; // S5 frame 150 = global 1095 (beat 73)
 const TYPE = { start: 8, end: 62 };
-// voice-over lengths in frames (measured from the generated files) — used for music ducking
-const VO_LEN = [101, 227, 267, 214, 231, 164, 128, 133];
+// voice-over clips + measured lengths (written by scripts/make-vo-*.{sh,mjs}) — also drive music ducking
+const VO_LEN = vo.clips.map((c) => c.frames);
 
 const sfx = (name: string, at: number, vol = 1, key?: string) => (
   <Sequence key={key ?? `${name}-${at}`} from={at} durationInFrames={45} layout="none">
@@ -53,7 +54,7 @@ export const Main: React.FC = () => {
       <Audio src={staticFile("audio/music.wav")} volume={musicVol} />
       {SCENES.map((sc, i) => (
         <Sequence key={sc.id} from={sc.from + sc.vo} durationInFrames={VO_LEN[i] + 10} layout="none">
-          <Audio src={staticFile(`audio/vo-${i + 1}.wav`)} volume={1} />
+          <Audio src={staticFile(vo.clips[i].file)} volume={1} />
         </Sequence>
       ))}
       {sfx("click", 70, 0.8)}
