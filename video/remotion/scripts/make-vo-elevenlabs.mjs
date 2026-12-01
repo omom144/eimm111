@@ -46,7 +46,7 @@ async function api(path, init = {}) {
 async function pickVoice() {
   if (process.env.ELEVENLABS_VOICE_ID) return { id: process.env.ELEVENLABS_VOICE_ID, name: "(from ELEVENLABS_VOICE_ID)" };
   const mine = (await (await api("/v1/voices")).json()).voices || [];
-  const ar = mine.find((v) => /ar|arab/i.test(`${v.labels?.language || ""} ${v.labels?.accent || ""} ${v.name}`) && !/female/i.test(v.labels?.gender || ""));
+  const ar = mine.find((v) => (v.labels?.language === "ar" || /arab|saudi|gulf|khaleeji/i.test(`${v.labels?.accent || ""} ${v.name}`)) && !/female/i.test(v.labels?.gender || ""));
   if (ar) return { id: ar.voice_id, name: ar.name };
   // search the public library for an Arabic male voice, prefer Saudi/Gulf accents
   const lib = (await (await api("/v1/shared-voices?language=ar&gender=male&page_size=40&sort=usage_character_count_1y")).json()).voices || [];
