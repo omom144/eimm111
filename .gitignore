@@ -4,3 +4,9 @@ __pycache__/
 # duplicate copies of the plan PDF
 *النصفي (1).pdf
 *النصفي (2).pdf
+
+# video production (large/generated files)
+video/remotion/node_modules/
+video/remotion/out/
+video/remotion/public/audio/
+video/*.mp4

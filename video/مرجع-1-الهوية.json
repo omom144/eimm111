@@ -1,0 +1,132 @@
+{
+  "_about": "Reference 1 for Claude: exact brand tokens, assets and verified facts for the EIMM 111 motion-graphics video. Use these values verbatim; do not invent colours, numbers or copy.",
+  "project": {
+    "title_ar": "هندسة كهربائية (1)",
+    "subtitle_ar": "دوائر التيار المستمر",
+    "course_code": "EIMM 111",
+    "specialization_ar": "تقنية الإلكترونيات وأنظمة التحكم",
+    "student_name_ar": "محمد ساعد الربيعي",
+    "student_id": "446254730",
+    "college_ar": "الكلية التقنية بالطائف",
+    "competition_ar": "مسابقة التقنية الإلكترونية التخصصية — المؤسسة العامة للتدريب التقني والمهني",
+    "url": "https://omom144.github.io/eimm111/",
+    "url_display": "omom144.github.io/eimm111"
+  },
+  "verified_facts": {
+    "units": 7,
+    "labs": 8,
+    "calculators": 8,
+    "quiz_questions": 35,
+    "automated_tests": 248,
+    "worked_examples": 32,
+    "plan_coverage_percent": 100,
+    "ask_demo": { "question_ar": "جهد 12 فولت ومقاومة 4 أوم كم التيار؟", "answer": "I = 3 A" },
+    "hero_circuit": { "E": "12 V", "R": "18 Ω", "lamp": "6 Ω", "I": "0.50 A" },
+    "lab_01_parallel_ammeter_warning_ar": "⚠ خطأ خطير: الأميتر على التوازي يعمل كقصر (مقاومته صغيرة جداً) فيمر تيار كبير يحرق مصهر الجهاز وقد يتلف المصدر. افصل فوراً، ووصّل الأميتر على التوالي.",
+    "lab_05_burnout_message_ar": "🔥 احترقت المقاومة لأن قدرتها تجاوزت ضعف القدرة المقننة. أصبحت دائرة مفتوحة والتيار صفر."
+  },
+  "color": {
+    "theme_for_video": "dark",
+    "bg": "#0a101d",
+    "bg_2": "#0d1526",
+    "surface": "#111a2c",
+    "surface_2": "#16213a",
+    "surface_3": "#1c2945",
+    "line": "#233150",
+    "line_strong": "#3a4c72",
+    "text": "#e7ecf6",
+    "text_2": "#c3cce0",
+    "muted": "#8e9bb5",
+    "brand": "#f08a3c",
+    "brand_2": "#ffb27a",
+    "brand_ink": "#1b0e04",
+    "wire": "#50638c",
+    "component": "#cdd6ea",
+    "ok": "#34d399",
+    "bad": "#f87171",
+    "warn": "#fbbf24",
+    "lcd_bg": "#0b1f17",
+    "lcd_text": "#7cf5c4",
+    "quantity": {
+      "_rule": "Every electrical quantity always uses its own colour (text, arrows, meters, moving charges).",
+      "V_voltage": "#fbbf24",
+      "I_current": "#22d3ee",
+      "R_resistance": "#a78bfa",
+      "P_power": "#fb7185"
+    },
+    "light_theme_reference": { "bg": "#f5f7fb", "surface": "#ffffff", "text": "#0f172a", "brand": "#b4531a", "V": "#a15c07", "I": "#0e7490", "R": "#6d28d9", "P": "#be123c" }
+  },
+  "background": {
+    "grid": { "cell_px": 24, "line_px": 1, "color": "rgba(148,163,184,0.055)" },
+    "glows": [
+      { "colour": "#f08a3c", "opacity": 0.16, "position": "top-right (85% 0%)", "size": "600x240" },
+      { "colour": "#22d3ee", "opacity": 0.12, "position": "bottom-left (0% 100%)", "size": "500x220" }
+    ]
+  },
+  "typography": {
+    "family": "IBM Plex Sans Arabic",
+    "weights": [400, 500, 700],
+    "files": {
+      "400": ["docs/assets/fonts/plex-arabic-arabic-400.woff2", "docs/assets/fonts/plex-arabic-latin-400.woff2"],
+      "500": ["docs/assets/fonts/plex-arabic-arabic-500.woff2", "docs/assets/fonts/plex-arabic-latin-500.woff2"],
+      "700": ["docs/assets/fonts/plex-arabic-arabic-700.woff2", "docs/assets/fonts/plex-arabic-latin-700.woff2"]
+    },
+    "mono_for_equations": "ui-monospace, SF Mono, Menlo, monospace",
+    "scale_1080x1920": { "display": 96, "title": 72, "subtitle": 48, "body": 40, "caption": 32, "min": 28 },
+    "rules": [
+      "Arabic text is RTL; equations, units and numbers are LTR and isolated (wrap in <bdi> or a dir=ltr span).",
+      "Write units with a space: 12 V, 4 Ω, 3 A, 4.7 kΩ.",
+      "Headlines weight 700, body 400-500. Never use a second typeface."
+    ]
+  },
+  "shape": { "radius": 14, "radius_sm": 10, "card_border": "1px #233150", "shadow": "0 10px 30px -12px rgba(0,0,0,0.6)" },
+  "logo": {
+    "file": "docs/assets/img/favicon.svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#0d1526\"/><path d=\"M10 32h11M43 32h11\" stroke=\"#f08a3c\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"21\" y=\"25\" width=\"22\" height=\"14\" rx=\"2\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"3.5\"/><circle cx=\"10\" cy=\"32\" r=\"4\" fill=\"#22d3ee\"/><circle cx=\"54\" cy=\"32\" r=\"4\" fill=\"#22d3ee\"/></svg>",
+    "build_order": ["copper leads draw (left & right)", "violet resistor body strokes in", "cyan terminals pop"],
+    "wordmark": "هندسة كهربائية (1) weight 700 + EIMM 111 small, muted, LTR"
+  },
+  "schematic_style": {
+    "standard": "IEC 60617",
+    "resistor": "rectangle (not zigzag), stroke #cdd6ea",
+    "source": "long + short plate, + on long side",
+    "lamp": "circle with X; glow circle #fbbf24 behind it",
+    "ammeter_voltmeter": "circle with letter A / V",
+    "wire": "#50638c, 3px, round caps; charges are 5-6px #22d3ee dots spaced evenly along the path",
+    "hero_svg_source": "docs/index.html (svg#hero-svg)"
+  },
+  "motion": {
+    "ease_out": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "ease_in_out": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "dur_fast_ms": 200,
+    "dur_ms": 320,
+    "hero_sequence": [
+      { "step": "wire loop draws itself", "ms": 1500, "ease": "inOutQuad" },
+      { "step": "components pop in", "ms": 480, "stagger_ms": 110, "ease": "outBack", "from": "scale 0.6, opacity 0" },
+      { "step": "switch lever closes", "ms": 380, "ease": "outBack", "rotate": "-30deg -> 0" },
+      { "step": "lamp glow", "ms": 700, "ease": "outExpo", "opacity": "0 -> 0.95" },
+      { "step": "ammeter counts up to I = 0.50 A", "ms": 900, "ease": "outExpo" }
+    ],
+    "charges": "move along the wire path at constant speed proportional to |I|; reverse direction when I < 0; full loop ≈ 9 s at 0.5 A",
+    "do": ["draw-on strokes", "staggered reveals", "number count-ups", "glows", "subtle 1-2px shake only on errors"],
+    "dont": ["spins", "zoom blur", "stock transitions", "bouncy overshoot > 10%", "rainbow colours outside the palette"]
+  },
+  "voice_and_tone": {
+    "language": "Arabic MSA, light Saudi flavour, short sentences",
+    "principle": "show, don't claim — every number on screen is a verified_fact",
+    "banned_words_ar": ["الأفضل", "الأول من نوعه", "ثوري"]
+  },
+  "real_screens": {
+    "how": "node _build/tests/shoot.mjs (headless Chrome, 390px mobile width) while `cd docs && python3 -m http.server 8000` runs",
+    "pages": {
+      "home": "index.html",
+      "coverage_map": "plan.html",
+      "worked_example": "units/unit-03.html",
+      "lab_ammeter": "lab/lab-01.html",
+      "lab_burnout": "lab/lab-05.html",
+      "assistant": "ask.html",
+      "calculators": "tools.html",
+      "ai_docs": "ai.html"
+    }
+  }
+}
